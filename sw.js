@@ -8,8 +8,8 @@
 // kept for as long as a tab open on that version is (each page says USING when it starts), so a tab
 // still on an old version can fetch what it had not loaded yet.
 
-const VERSION = "97f20898522198e2";
-const FILES = ["./assets/__vite-browser-external-Bri-AiNE.js","./assets/__vite-browser-external-CYDE3Eq_.js","./assets/index-CXOMRpuF.js","./assets/index-D0x0haQy.css","./assets/ps_wasm_bg-1xouL-cm.wasm","./assets/psim-PHBGetMH.wasm","./assets/rtworker-C9r6uRaq.js","./assets/worker-BiHJVwoT.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
+const VERSION = "131defe6e68c314c";
+const FILES = ["./assets/__vite-browser-external-Bri-AiNE.js","./assets/__vite-browser-external-CYDE3Eq_.js","./assets/ends-lab-dark-DvqGl3xw.svg","./assets/ends-lab-light-Dl7vRW-H.svg","./assets/index-BHXZ4mlB.css","./assets/index-C4NAEWDK.js","./assets/ps_wasm_bg-1xouL-cm.wasm","./assets/psim-PHBGetMH.wasm","./assets/rtworker-C9r6uRaq.js","./assets/worker-BiHJVwoT.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
 const PREFIX = "picospinn-studio-";
 const CACHE = PREFIX + VERSION;
 const META = PREFIX + "meta";
