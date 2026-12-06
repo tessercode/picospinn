@@ -8,8 +8,8 @@
 // kept for as long as a tab open on that version is (each page says USING when it starts), so a tab
 // still on an old version can fetch what it had not loaded yet.
 
-const VERSION = "100e3872a6c82f9f";
-const FILES = ["./assets/__vite-browser-external-Bri-AiNE.js","./assets/__vite-browser-external-CYDE3Eq_.js","./assets/index-CYZWSPgb.css","./assets/index-mCqLl-1R.js","./assets/ps_wasm_bg-1xouL-cm.wasm","./assets/psim-PHBGetMH.wasm","./assets/rtworker-C9r6uRaq.js","./assets/worker-BiHJVwoT.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
+const VERSION = "accd965c3da155a3";
+const FILES = ["./assets/__vite-browser-external-Bri-AiNE.js","./assets/__vite-browser-external-CYDE3Eq_.js","./assets/index-CYZWSPgb.css","./assets/index-oNk8SlUF.js","./assets/ps_wasm_bg-1xouL-cm.wasm","./assets/psim-PHBGetMH.wasm","./assets/rtworker-C9r6uRaq.js","./assets/worker-BiHJVwoT.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
 const PREFIX = "picospinn-studio-";
 const CACHE = PREFIX + VERSION;
 const META = PREFIX + "meta";
