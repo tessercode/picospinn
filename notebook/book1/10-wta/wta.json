@@ -1,0 +1,160 @@
+{
+ "id": 210,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "Winner-take-all microcolumn: four excitatory cells E1-E4, one per node, each with its own input current; all excite the shared inhibitory cell I, and I inhibits all four. The most strongly driven cell fires; the rest are silenced. At 250 ms E2's input is boosted and it takes over.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "E1",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "E2",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "E3",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "E4",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "I",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1,
+   "lif": {
+    "refrac": 0
+   }
+  }
+ ],
+ "projections": [
+  {
+   "from": "E1",
+   "to": "I",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 0
+  },
+  {
+   "from": "E2",
+   "to": "I",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 0
+  },
+  {
+   "from": "E3",
+   "to": "I",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 0
+  },
+  {
+   "from": "E4",
+   "to": "I",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 0
+  },
+  {
+   "from": "I",
+   "to": "E1",
+   "conn": "one_to_one",
+   "weight": -1.5,
+   "delay": 0
+  },
+  {
+   "from": "I",
+   "to": "E2",
+   "conn": "one_to_one",
+   "weight": -1.5,
+   "delay": 0
+  },
+  {
+   "from": "I",
+   "to": "E3",
+   "conn": "one_to_one",
+   "weight": -1.5,
+   "delay": 0
+  },
+  {
+   "from": "I",
+   "to": "E4",
+   "conn": "one_to_one",
+   "weight": -1.5,
+   "delay": 0
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "E1",
+   "kind": "current",
+   "at": 100,
+   "until": 450,
+   "weight": 0.06
+  },
+  {
+   "pop": "E2",
+   "kind": "current",
+   "at": 100,
+   "until": 450,
+   "weight": 0.07
+  },
+  {
+   "pop": "E3",
+   "kind": "current",
+   "at": 100,
+   "until": 450,
+   "weight": 0.08
+  },
+  {
+   "pop": "E4",
+   "kind": "current",
+   "at": 100,
+   "until": 450,
+   "weight": 0.09
+  },
+  {
+   "pop": "E2",
+   "kind": "current",
+   "at": 250,
+   "until": 450,
+   "weight": 0.04
+  }
+ ]
+}

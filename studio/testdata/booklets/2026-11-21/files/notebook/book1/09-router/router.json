@@ -1,0 +1,114 @@
+{
+ "id": 209,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "A two-way switch: the stream X goes to O1 on (1,0) and O2 on (0,1); control neuron CA vetoes O2 and CB vetoes O1, so whichever control is on picks the route.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "X",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "CA",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1
+  },
+  {
+   "name": "CB",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 3,
+   "n": 1
+  },
+  {
+   "name": "O1",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "O2",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "X",
+   "to": "O1",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 1
+  },
+  {
+   "from": "X",
+   "to": "O2",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 1
+  },
+  {
+   "from": "CA",
+   "to": "O2",
+   "conn": "one_to_one",
+   "weight": -3.0,
+   "delay": 1
+  },
+  {
+   "from": "CB",
+   "to": "O1",
+   "conn": "one_to_one",
+   "weight": -3.0,
+   "delay": 1
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "X",
+   "at": 100,
+   "period": 10,
+   "weight": 2.0
+  },
+  {
+   "pop": "CA",
+   "kind": "current",
+   "at": 90,
+   "until": 300,
+   "weight": 0.2
+  },
+  {
+   "pop": "CB",
+   "kind": "current",
+   "at": 300,
+   "until": 520,
+   "weight": 0.2
+  }
+ ]
+}

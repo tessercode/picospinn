@@ -1,0 +1,72 @@
+{
+ "id": 503,
+ "dims": [
+  2,
+  2
+ ],
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "_about": "The bug that learns, in an arena with a poison in it. Two noses smell the poison as the eyes see the light, and drive both motors through synapses that wait for a reward. A smell also slows both motors, whichever nose it comes from: that much is built in. Near the poison, the motor that turns the bug away is the one rewarded: each nose's synapses to the motor on its own side grow, and the flinch becomes a swerve.",
+ "external_populations": [
+  {"name": "EYE_L", "at": [0, 0], "pop": 1, "n": 8, "channel": 0},
+  {"name": "EYE_R", "at": [1, 0], "pop": 1, "n": 8, "channel": 1},
+  {"name": "NOSE_L", "at": [0, 0], "pop": 2, "n": 8, "channel": 2},
+  {"name": "NOSE_R", "at": [1, 0], "pop": 2, "n": 8, "channel": 3}
+ ],
+ "populations": [
+  {"name": "LEFT", "at": [0, 1], "pop": 1, "n": 8},
+  {"name": "RIGHT", "at": [1, 1], "pop": 1, "n": 8}
+ ],
+ "projections": [
+  {"from": "EYE_L", "to": "LEFT", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "EYE_L", "to": "RIGHT", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "EYE_R", "to": "LEFT", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "EYE_R", "to": "RIGHT", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "NOSE_L", "to": "LEFT", "conn": "all_to_all", "weight": 0.3, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "NOSE_L", "to": "RIGHT", "conn": "all_to_all", "weight": 0.3, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "NOSE_R", "to": "LEFT", "conn": "all_to_all", "weight": 0.3, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "NOSE_R", "to": "RIGHT", "conn": "all_to_all", "weight": 0.3, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "NOSE_L", "to": "LEFT", "conn": "all_to_all", "weight": -0.15, "delay": 1},
+  {"from": "NOSE_L", "to": "RIGHT", "conn": "all_to_all", "weight": -0.15, "delay": 1},
+  {"from": "NOSE_R", "to": "LEFT", "conn": "all_to_all", "weight": -0.15, "delay": 1},
+  {"from": "NOSE_R", "to": "RIGHT", "conn": "all_to_all", "weight": -0.15, "delay": 1}
+ ],
+ "stimuli": [
+  {"pop": "LEFT", "kind": "poisson", "rate_hz": 4.0, "weight": 1.2}
+ ],
+ "world": {
+  "type": "arena",
+  "outputs": [
+   "LEFT",
+   "RIGHT"
+  ],
+  "seed": 1,
+  "rate_hz": 100,
+  "speed": 0.004,
+  "turn": 0.004,
+  "reach": 0.12,
+  "falloff": 1.0,
+  "eye_deg": 40,
+  "filter_shift": 4,
+  "episodes": {
+   "pause": 0,
+   "reward": 1.0,
+   "max_steps": 8000
+  },
+  "sides": {
+   "every": 20,
+   "gain": 1.0
+  },
+  "poison": true,
+  "shun": 4.0,
+  "shun_range": 1.0
+ },
+ "learning": {
+  "until": 230000
+ }
+}

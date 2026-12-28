@@ -1,0 +1,102 @@
+{
+ "id": 333,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "A projection that resets (\"reset\": true, docs/23). COUNT on node (1,0) adds up IN's spikes: 0.2 a spike, with a membrane that barely leaks, so the fifth spike makes a neuron fire. CLEAR on node (0,1) fires every 40 ms, and its projection onto COUNT resets: every COUNT neuron goes back to v_reset, whatever it had counted, and none of them fires. So a COUNT neuron fires (and its OUT neuron on node (1,1) after it) only when 5 spikes come within one 40 ms window. The probe on a COUNT neuron shows the staircase and the emptying. With a weight in place of the reset, CLEAR could only empty COUNT by making it fire, and OUT would fire every 40 ms.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "IN",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 8
+  },
+  {
+   "name": "COUNT",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 8,
+   "lif": {
+    "tau": 2000,
+    "v_th": 0.95,
+    "refrac": 0
+   }
+  },
+  {
+   "name": "CLEAR",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "OUT",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 8
+  }
+ ],
+ "projections": [
+  {
+   "from": "IN",
+   "to": "COUNT",
+   "conn": "one_to_one",
+   "weight": 0.2,
+   "delay": 1
+  },
+  {
+   "from": "CLEAR",
+   "to": "COUNT",
+   "conn": "all_to_all",
+   "reset": true,
+   "delay": 1
+  },
+  {
+   "from": "COUNT",
+   "to": "OUT",
+   "conn": "one_to_one",
+   "weight": 2.0,
+   "delay": 1
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "IN",
+   "kind": "poisson",
+   "rate_hz": 90,
+   "weight": 2.0
+  },
+  {
+   "pop": "CLEAR",
+   "kind": "pulse",
+   "at": 40,
+   "period": 40,
+   "weight": 2.0
+  }
+ ],
+ "probes": [
+  {
+   "pop": "COUNT",
+   "neuron": 0
+  }
+ ]
+}

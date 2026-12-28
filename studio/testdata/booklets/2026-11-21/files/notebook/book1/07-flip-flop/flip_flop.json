@@ -1,0 +1,94 @@
+{
+ "id": 207,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "A spiking set-reset latch: L excites itself every 5 ms once SET fires; RESET's strong inhibition breaks the loop. L firing = 1, L silent = 0.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "SET",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "RESET",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1
+  },
+  {
+   "name": "L",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 3,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "SET",
+   "to": "L",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 1
+  },
+  {
+   "from": "RESET",
+   "to": "L",
+   "conn": "one_to_one",
+   "weight": -3.0,
+   "delay": 1
+  },
+  {
+   "from": "L",
+   "to": "L",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 4
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "SET",
+   "at": 100,
+   "weight": 2.0
+  },
+  {
+   "pop": "RESET",
+   "at": 300,
+   "weight": 2.0
+  },
+  {
+   "pop": "SET",
+   "at": 400,
+   "weight": 2.0
+  },
+  {
+   "pop": "RESET",
+   "at": 500,
+   "weight": 2.0
+  }
+ ],
+ "probes": [
+  {
+   "pop": "L"
+  }
+ ]
+}

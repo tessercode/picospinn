@@ -1,0 +1,98 @@
+{
+ "id": 301,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "One synapse that learns. PRE fires every 50 steps and its spike reaches POST at steps 12, 62, ... A teacher, TEACH, makes POST fire one step later each time. PRE before POST: the synapse PRE -> POST grows at every pairing, from half the projection's weight to all of it. The weight probe shows the staircase; learning stops at step 1800.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "PRE",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "POST",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1
+  },
+  {
+   "name": "TEACH",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 3,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "PRE",
+   "to": "POST",
+   "conn": "one_to_one",
+   "weight": 0.5,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.02,
+    "a_minus": 0.02,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.5
+   }
+  },
+  {
+   "from": "TEACH",
+   "to": "POST",
+   "conn": "one_to_one",
+   "weight": 2.0,
+   "delay": 0
+  }
+ ],
+ "learning": {
+  "until": 1800
+ },
+ "stimuli": [
+  {
+   "pop": "PRE",
+   "at": 10,
+   "period": 50,
+   "weight": 2.0
+  },
+  {
+   "pop": "TEACH",
+   "at": 12,
+   "period": 50,
+   "weight": 2.0
+  }
+ ],
+ "weight_probes": [
+  {
+   "projection": 0,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "POST",
+   "neuron": 0
+  }
+ ]
+}

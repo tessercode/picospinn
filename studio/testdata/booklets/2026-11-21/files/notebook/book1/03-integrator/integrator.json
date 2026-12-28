@@ -1,0 +1,60 @@
+{
+ "id": 203,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "Leaky integrator: source S fires every 10 ms; each spike pushes C up 0.4 and C leaks slowly (tau 50 ms). C fires on every 4th input. Below about 40 Hz the leak wins and C never fires.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "S",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "C",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1,
+   "lif": {
+    "tau": 50
+   }
+  }
+ ],
+ "projections": [
+  {
+   "from": "S",
+   "to": "C",
+   "conn": "one_to_one",
+   "weight": 0.4,
+   "delay": 1
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "S",
+   "at": 0,
+   "period": 10,
+   "weight": 2.0
+  }
+ ],
+ "probes": [
+  {
+   "pop": "C"
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": 311,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "A projection that learns at the tile's limit, and stops by its own \"until\". Sixty-four inputs IN on node (0,0) fire at random; they reach sixty-four neurons OUT on node (1,0) through an all-to-all projection that learns with normalise (4,096 synapses: as many as a node without PSRAM keeps, and as many as normalise takes on the tile). It learns until step 1200, its own \"until\"; a second projection, IN to SIDE on node (1,1), learns until the experiment's \"learning\" step, 1600. Weight probes follow three synapses.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "IN",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 64
+  },
+  {
+   "name": "OUT",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 64
+  },
+  {
+   "name": "SIDE",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 16
+  }
+ ],
+ "projections": [
+  {
+   "from": "IN",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.1,
+   "delay": 2,
+   "plasticity": {
+    "a_plus": 0.02,
+    "a_minus": 0.021,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": {
+     "uniform": [
+      0.2,
+      0.6
+     ]
+    },
+    "normalise": {
+     "total": 24,
+     "every": 64
+    },
+    "until": 1200
+   }
+  },
+  {
+   "from": "IN",
+   "to": "SIDE",
+   "conn": "all_to_all",
+   "weight": 0.15,
+   "delay": 3,
+   "plasticity": {
+    "a_plus": 0.03,
+    "a_minus": 0.02,
+    "tau_plus": 15,
+    "tau_minus": 30,
+    "init": 0.5
+   }
+  },
+  {
+   "from": "OUT",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": -0.3,
+   "delay": 1
+  }
+ ],
+ "learning": {
+  "until": 1600
+ },
+ "stimuli": [
+  {
+   "pop": "IN",
+   "kind": "poisson",
+   "rate_hz": 25,
+   "weight": 1.2
+  }
+ ],
+ "weight_probes": [
+  {
+   "projection": 0,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  },
+  {
+   "projection": 0,
+   "pre": 63,
+   "post": 63,
+   "every": 10
+  },
+  {
+   "projection": 1,
+   "pre": 5,
+   "post": 3,
+   "every": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "OUT",
+   "neuron": 0
+  }
+ ]
+}

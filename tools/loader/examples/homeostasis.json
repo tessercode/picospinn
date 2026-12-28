@@ -1,0 +1,92 @@
+{
+ "id": 303,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "Homeostasis: a neuron that keeps its own firing rate. H's threshold sinks a little every step and rises at every spike, so it settles where H fires 20 times a second. The current into H doubles at step 700: H's rate jumps, then comes back down as its threshold climbs. At step 1400 the current falls back: H goes silent until its threshold has sunk again, then fires as before. P is the same neuron without the model: it simply follows the current.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "H",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1,
+   "model": {
+    "type": "homeostatic",
+    "target_hz": 20,
+    "up": 0.1,
+    "min": -0.5,
+    "max": 3.0
+   }
+  },
+  {
+   "name": "P",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "H",
+   "kind": "current",
+   "at": 0,
+   "until": 700,
+   "weight": 0.1
+  },
+  {
+   "pop": "H",
+   "kind": "current",
+   "at": 700,
+   "until": 1400,
+   "weight": 0.2
+  },
+  {
+   "pop": "H",
+   "kind": "current",
+   "at": 1400,
+   "until": 2000,
+   "weight": 0.1
+  },
+  {
+   "pop": "P",
+   "kind": "current",
+   "at": 0,
+   "until": 700,
+   "weight": 0.1
+  },
+  {
+   "pop": "P",
+   "kind": "current",
+   "at": 700,
+   "until": 1400,
+   "weight": 0.2
+  },
+  {
+   "pop": "P",
+   "kind": "current",
+   "at": 1400,
+   "until": 2000,
+   "weight": 0.1
+  }
+ ],
+ "probes": [
+  {
+   "pop": "H",
+   "neuron": 0
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "id": 304,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "The STDP window, one pairing at a time. PRE fires once, and its spike reaches POST at step 102. TEACH makes POST fire once, one step after TEACH's own kick. Sweep the time of TEACH's kick (stimulus 2, \"at\") from 60 to 140 and plot the change in weight: POST firing after PRE's spike arrives strengthens the synapse, POST firing before weakens it, and either way less the further apart they are.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "PRE",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "POST",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1
+  },
+  {
+   "name": "TEACH",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 3,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "PRE",
+   "to": "POST",
+   "conn": "one_to_one",
+   "weight": 0.2,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.1,
+    "a_minus": 0.1,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.5
+   }
+  },
+  {
+   "from": "TEACH",
+   "to": "POST",
+   "conn": "one_to_one",
+   "weight": 2.0,
+   "delay": 0
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "PRE",
+   "at": 100,
+   "weight": 2.0
+  },
+  {
+   "pop": "TEACH",
+   "at": 110,
+   "weight": 2.0
+  }
+ ],
+ "weight_probes": [
+  {
+   "projection": 0,
+   "pre": 0,
+   "post": 0,
+   "every": 1
+  }
+ ],
+ "probes": [
+  {
+   "pop": "POST",
+   "neuron": 0
+  }
+ ]
+}

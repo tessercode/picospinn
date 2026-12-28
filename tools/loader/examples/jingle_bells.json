@@ -1,0 +1,307 @@
+{
+ "_about": "Jingle Bells (tools/loader/examples/make_jingle.py). For 8 rounds SCORE, the teacher, rings each of BELLS' notes C D E F G at its time while about 1,300 clock neurons tick at scattered moments, the same every round; the clocks that tick just before a note grow onto it. Then the teacher goes, and for the last 3 rounds a single kick to CUE plays the tune from the clocks alone. Read BELLS like a piano roll; make_jingle.py wav makes it a sound file.",
+ "_labels": {
+  "BELLS": "CDEFG",
+  "SCORE": "CDEFG"
+ },
+ "id": 1225,
+ "target": "tile_psram",
+ "dims": [
+  2,
+  2
+ ],
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "BELLS",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 5,
+   "lif": {
+    "tau": 3,
+    "refrac": 5
+   }
+  },
+  {
+   "name": "CUE",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 8,
+   "n": 4
+  },
+  {
+   "name": "SEED0",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 32,
+   "lif": {
+    "refrac": 250
+   }
+  },
+  {
+   "name": "CLOCK0",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 3,
+   "n": 480,
+   "lif": {
+    "refrac": 250
+   }
+  },
+  {
+   "name": "SEED1",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 2,
+   "n": 32,
+   "lif": {
+    "refrac": 250
+   }
+  },
+  {
+   "name": "CLOCK1",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 3,
+   "n": 480,
+   "lif": {
+    "refrac": 250
+   }
+  },
+  {
+   "name": "SEED2",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 2,
+   "n": 32,
+   "lif": {
+    "refrac": 250
+   }
+  },
+  {
+   "name": "CLOCK2",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 3,
+   "n": 480,
+   "lif": {
+    "refrac": 250
+   }
+  },
+  {
+   "name": "SEED3",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 2,
+   "n": 32,
+   "lif": {
+    "refrac": 250
+   }
+  },
+  {
+   "name": "CLOCK3",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 3,
+   "n": 480,
+   "lif": {
+    "refrac": 250
+   }
+  }
+ ],
+ "external_populations": [
+  {
+   "name": "SCORE",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 5,
+   "channel": 0
+  }
+ ],
+ "projections": [
+  {
+   "from": "SCORE",
+   "to": "BELLS",
+   "conn": "one_to_one",
+   "weight": 4.0,
+   "delay": 1
+  },
+  {
+   "from": "CUE",
+   "to": "SEED0",
+   "conn": "fixed_prob",
+   "p": 0.25,
+   "weight": 1.5,
+   "delay": 1,
+   "delay_span": 239
+  },
+  {
+   "from": "SEED0",
+   "to": "CLOCK0",
+   "conn": "fixed_prob",
+   "p": 0.046875,
+   "weight": 1.5,
+   "delay": 1,
+   "delay_span": 59
+  },
+  {
+   "from": "SEED0",
+   "to": "SEED1",
+   "conn": "one_to_one",
+   "weight": 2.0,
+   "delay": 240
+  },
+  {
+   "from": "SEED1",
+   "to": "CLOCK1",
+   "conn": "fixed_prob",
+   "p": 0.046875,
+   "weight": 1.5,
+   "delay": 1,
+   "delay_span": 59
+  },
+  {
+   "from": "SEED1",
+   "to": "SEED2",
+   "conn": "one_to_one",
+   "weight": 2.0,
+   "delay": 240
+  },
+  {
+   "from": "SEED2",
+   "to": "CLOCK2",
+   "conn": "fixed_prob",
+   "p": 0.046875,
+   "weight": 1.5,
+   "delay": 1,
+   "delay_span": 59
+  },
+  {
+   "from": "SEED2",
+   "to": "SEED3",
+   "conn": "one_to_one",
+   "weight": 2.0,
+   "delay": 240
+  },
+  {
+   "from": "SEED3",
+   "to": "CLOCK3",
+   "conn": "fixed_prob",
+   "p": 0.046875,
+   "weight": 1.5,
+   "delay": 1,
+   "delay_span": 59
+  },
+  {
+   "from": "CLOCK0",
+   "to": "BELLS",
+   "conn": "all_to_all",
+   "weight": 0.5,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.2,
+    "a_minus": 0.2,
+    "tau_plus": 4,
+    "tau_minus": 8,
+    "init": 0.0
+   }
+  },
+  {
+   "from": "CLOCK1",
+   "to": "BELLS",
+   "conn": "all_to_all",
+   "weight": 0.5,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.2,
+    "a_minus": 0.2,
+    "tau_plus": 4,
+    "tau_minus": 8,
+    "init": 0.0
+   }
+  },
+  {
+   "from": "CLOCK2",
+   "to": "BELLS",
+   "conn": "all_to_all",
+   "weight": 0.5,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.2,
+    "a_minus": 0.2,
+    "tau_plus": 4,
+    "tau_minus": 8,
+    "init": 0.0
+   }
+  },
+  {
+   "from": "CLOCK3",
+   "to": "BELLS",
+   "conn": "all_to_all",
+   "weight": 0.5,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.2,
+    "a_minus": 0.2,
+    "tau_plus": 4,
+    "tau_minus": 8,
+    "init": 0.0
+   }
+  }
+ ],
+ "learning": {
+  "until": 9650
+ },
+ "stimuli": [
+  {
+   "pop": "CUE",
+   "at": 100,
+   "period": 1200,
+   "weight": 2.0
+  },
+  {
+   "pop": "BELLS",
+   "kind": "current",
+   "at": 0,
+   "until": 9450,
+   "weight": -0.25
+  }
+ ],
+ "probes": [
+  {
+   "pop": "BELLS",
+   "neuron": 2
+  }
+ ]
+}

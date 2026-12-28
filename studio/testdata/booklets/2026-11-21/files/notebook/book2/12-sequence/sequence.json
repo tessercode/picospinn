@@ -1,0 +1,216 @@
+{
+ "id": 412,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "A sequence in the ring. One population on each node, joined to both neighbours around the ring by synapses that learn, all too weak at first to pass a spike on. The four are kicked in turn, 25 steps apart, P0, P1, P2, P3, round and round. Each link in that direction sees its source fire before its target and grows; each link the other way sees the opposite and falls to nothing. After about 29 rounds the forward links are strong enough to carry a spike by themselves, and the sequence starts to run round the ring unaided, far faster than it was taught. Learning stops at step 3500. Try: Keep learned weights, take out the kicks of P1, P2 and P3, and run again.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 5
+ },
+ "populations": [
+  {
+   "name": "P0",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 8
+  },
+  {
+   "name": "P1",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 8
+  },
+  {
+   "name": "P2",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 8
+  },
+  {
+   "name": "P3",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 8
+  }
+ ],
+ "projections": [
+  {
+   "from": "P0",
+   "to": "P1",
+   "conn": "all_to_all",
+   "weight": 0.2,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.05,
+    "a_minus": 0.05,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.2
+   }
+  },
+  {
+   "from": "P0",
+   "to": "P3",
+   "conn": "all_to_all",
+   "weight": 0.2,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.05,
+    "a_minus": 0.05,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.2
+   }
+  },
+  {
+   "from": "P1",
+   "to": "P2",
+   "conn": "all_to_all",
+   "weight": 0.2,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.05,
+    "a_minus": 0.05,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.2
+   }
+  },
+  {
+   "from": "P1",
+   "to": "P0",
+   "conn": "all_to_all",
+   "weight": 0.2,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.05,
+    "a_minus": 0.05,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.2
+   }
+  },
+  {
+   "from": "P2",
+   "to": "P3",
+   "conn": "all_to_all",
+   "weight": 0.2,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.05,
+    "a_minus": 0.05,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.2
+   }
+  },
+  {
+   "from": "P2",
+   "to": "P1",
+   "conn": "all_to_all",
+   "weight": 0.2,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.05,
+    "a_minus": 0.05,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.2
+   }
+  },
+  {
+   "from": "P3",
+   "to": "P0",
+   "conn": "all_to_all",
+   "weight": 0.2,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.05,
+    "a_minus": 0.05,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.2
+   }
+  },
+  {
+   "from": "P3",
+   "to": "P2",
+   "conn": "all_to_all",
+   "weight": 0.2,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.05,
+    "a_minus": 0.05,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.2
+   }
+  }
+ ],
+ "learning": {
+  "until": 3500
+ },
+ "stimuli": [
+  {
+   "pop": "P0",
+   "at": 20,
+   "period": 100,
+   "weight": 2.0
+  },
+  {
+   "pop": "P1",
+   "at": 45,
+   "period": 100,
+   "weight": 2.0
+  },
+  {
+   "pop": "P2",
+   "at": 70,
+   "period": 100,
+   "weight": 2.0
+  },
+  {
+   "pop": "P3",
+   "at": 95,
+   "period": 100,
+   "weight": 2.0
+  }
+ ],
+ "weight_probes": [
+  {
+   "projection": 0,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  },
+  {
+   "projection": 1,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "P1",
+   "neuron": 0
+  }
+ ]
+}

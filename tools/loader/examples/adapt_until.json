@@ -1,0 +1,179 @@
+{
+ "id": 310,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "Adaptation that stops: a test after training. A and H adapt to their input until step 1000 (A: its threshold rises at each spike and relaxes back; H: it keeps its own rate), then their thresholds stay where they are: from step 1000 on, a stronger current makes them fire faster and they do not adapt back. A2 and H2 are the same neurons without \"until\": they adapt to the new current as before.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "A",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 4,
+   "model": {
+    "type": "alif",
+    "tau_a": 200,
+    "da": 0.05,
+    "until": 1000
+   }
+  },
+  {
+   "name": "A2",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 4,
+   "model": {
+    "type": "alif",
+    "tau_a": 200,
+    "da": 0.05
+   }
+  },
+  {
+   "name": "H",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 4,
+   "model": {
+    "type": "homeostatic",
+    "target_hz": 20,
+    "up": 0.1,
+    "min": -0.5,
+    "max": 3.0,
+    "until": 1000
+   }
+  },
+  {
+   "name": "H2",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 2,
+   "n": 4,
+   "model": {
+    "type": "homeostatic",
+    "target_hz": 20,
+    "up": 0.1,
+    "min": -0.5,
+    "max": 3.0
+   }
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "A",
+   "kind": "current",
+   "at": 0,
+   "until": 1000,
+   "weight": 0.1
+  },
+  {
+   "pop": "A",
+   "kind": "current",
+   "at": 1000,
+   "until": 2000,
+   "weight": 0.2
+  },
+  {
+   "pop": "A",
+   "kind": "poisson",
+   "rate_hz": 30,
+   "weight": 0.3
+  },
+  {
+   "pop": "A2",
+   "kind": "current",
+   "at": 0,
+   "until": 1000,
+   "weight": 0.1
+  },
+  {
+   "pop": "A2",
+   "kind": "current",
+   "at": 1000,
+   "until": 2000,
+   "weight": 0.2
+  },
+  {
+   "pop": "A2",
+   "kind": "poisson",
+   "rate_hz": 30,
+   "weight": 0.3
+  },
+  {
+   "pop": "H",
+   "kind": "current",
+   "at": 0,
+   "until": 1000,
+   "weight": 0.1
+  },
+  {
+   "pop": "H",
+   "kind": "current",
+   "at": 1000,
+   "until": 2000,
+   "weight": 0.2
+  },
+  {
+   "pop": "H",
+   "kind": "poisson",
+   "rate_hz": 30,
+   "weight": 0.3
+  },
+  {
+   "pop": "H2",
+   "kind": "current",
+   "at": 0,
+   "until": 1000,
+   "weight": 0.1
+  },
+  {
+   "pop": "H2",
+   "kind": "current",
+   "at": 1000,
+   "until": 2000,
+   "weight": 0.2
+  },
+  {
+   "pop": "H2",
+   "kind": "poisson",
+   "rate_hz": 30,
+   "weight": 0.3
+  }
+ ],
+ "probes": [
+  {
+   "pop": "A",
+   "neuron": 0
+  },
+  {
+   "pop": "A2",
+   "neuron": 0
+  },
+  {
+   "pop": "H",
+   "neuron": 0
+  },
+  {
+   "pop": "H2",
+   "neuron": 0
+  }
+ ]
+}

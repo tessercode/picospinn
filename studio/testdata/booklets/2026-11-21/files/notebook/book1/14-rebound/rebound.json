@@ -1,0 +1,60 @@
+{
+ "id": 214,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "Rebound: a thalamo-cortical (TC) neuron held down by an inhibitory current (-10 from 100 to 300 ms) fires a burst when the inhibition ends. A regular-spiking neuron given the same treatment just returns to rest.",
+ "populations": [
+  {
+   "name": "TC",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1,
+   "model": {
+    "type": "izhikevich",
+    "preset": "TC"
+   }
+  },
+  {
+   "name": "RS",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1,
+   "model": {
+    "type": "izhikevich",
+    "preset": "RS"
+   }
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "TC",
+   "kind": "current",
+   "at": 100,
+   "until": 300,
+   "weight": -10
+  },
+  {
+   "pop": "RS",
+   "kind": "current",
+   "at": 100,
+   "until": 300,
+   "weight": -10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "TC"
+  },
+  {
+   "pop": "RS"
+  }
+ ]
+}

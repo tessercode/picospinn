@@ -1,0 +1,68 @@
+{
+ "id": 504,
+ "dims": [
+  2,
+  2
+ ],
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "_about": "The cart and pole of Book 3's topic 3, with nothing decided: every synapse from the four senses to the two motors starts the same and waits for a reward. When the pole falls, the world sets it up again.",
+ "external_populations": [
+  {"name": "THETA", "at": [0, 0], "pop": 2, "n": 16, "channel": 8},
+  {"name": "THETA_DOT", "at": [1, 0], "pop": 2, "n": 16, "channel": 9},
+  {"name": "X", "at": [0, 1], "pop": 2, "n": 16, "channel": 10},
+  {"name": "X_DOT", "at": [1, 1], "pop": 2, "n": 16, "channel": 11}
+ ],
+ "populations": [
+  {"name": "L", "at": [0, 0], "pop": 1, "n": 32},
+  {"name": "R", "at": [1, 0], "pop": 1, "n": 32}
+ ],
+ "projections": [
+  {"from": "THETA", "to": "L", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "THETA", "to": "R", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "THETA_DOT", "to": "L", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "THETA_DOT", "to": "R", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "X", "to": "L", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "X", "to": "R", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "X_DOT", "to": "L", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "X_DOT", "to": "R", "conn": "all_to_all", "weight": 0.25, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}}
+ ],
+ "stimuli": [
+  {"pop": "L", "kind": "poisson", "rate_hz": 300.0, "weight": 0.064},
+  {"pop": "R", "kind": "poisson", "rate_hz": 300.0, "weight": 0.064}
+ ],
+ "world": {
+  "type": "cartpole",
+  "scheme": "signed",
+  "outputs": [
+   "L",
+   "R"
+  ],
+  "seed": 1,
+  "rate_hz": 200,
+  "force_max": 10.0,
+  "filter_shift": 3,
+  "follow": [
+   1,
+   0.5,
+   0.5
+  ],
+  "episodes": {
+   "pause": 200,
+   "max_steps": 60000,
+   "punish": 0.0
+  },
+  "sides": {
+   "every": 20,
+   "gain": 1.0
+  }
+ },
+ "learning": {
+  "until": 170000
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": 204,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "Onset detector: S fires every 5 ms during each burst. D gets S directly (+1.2) and, 3 ms after each excitation, inhibition (-2.0) through interneuron I. D fires on the first spike of a burst only, and only after the input has been quiet for about 60 ms.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "S",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1,
+   "lif": {
+    "refrac": 4
+   }
+  },
+  {
+   "name": "I",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1
+  },
+  {
+   "name": "D",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 3,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "S",
+   "to": "D",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 1
+  },
+  {
+   "from": "S",
+   "to": "I",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 1
+  },
+  {
+   "from": "I",
+   "to": "D",
+   "conn": "one_to_one",
+   "weight": -2.0,
+   "delay": 2
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "S",
+   "kind": "current",
+   "at": 100,
+   "until": 200,
+   "weight": 2.0
+  },
+  {
+   "pop": "S",
+   "kind": "current",
+   "at": 300,
+   "until": 400,
+   "weight": 2.0
+  },
+  {
+   "pop": "S",
+   "kind": "current",
+   "at": 420,
+   "until": 480,
+   "weight": 2.0
+  }
+ ],
+ "probes": [
+  {
+   "pop": "D"
+  }
+ ]
+}

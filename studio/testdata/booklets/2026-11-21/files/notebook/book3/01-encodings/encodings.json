@@ -1,0 +1,41 @@
+{
+ "id": 601,
+ "dims": [
+  2,
+  2
+ ],
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "_about": "A ball drifts across a strip as it falls, and its place is turned into spikes in two ways. WHERE has sixteen neurons, each tuned to one place: the ones that fire say where the ball is. RIGHT_OF and LEFT_OF say which side of the middle it is on, and fire faster the further it is. Nothing is connected: the paddle stays in the middle.",
+ "external_populations": [
+  {"name": "WHERE", "at": [0, 0], "pop": 1, "n": 16, "channel": 0},
+  {"name": "RIGHT_OF", "at": [1, 0], "pop": 1, "n": 8, "channel": 2},
+  {"name": "LEFT_OF", "at": [1, 0], "pop": 2, "n": 8, "channel": 3}
+ ],
+ "populations": [
+  {"name": "LEFT", "at": [0, 1], "pop": 1, "n": 8},
+  {"name": "RIGHT", "at": [1, 1], "pop": 1, "n": 8}
+ ],
+ "world": {
+  "type": "paddle",
+  "outputs": [
+   "LEFT",
+   "RIGHT"
+  ],
+  "seed": 1,
+  "rate_hz": 100,
+  "fall_steps": 3000,
+  "speed": 0.003,
+  "half_width": 0.1,
+  "drift": 0.0004,
+  "filter_shift": 4,
+  "episodes": {
+   "pause": 100
+  }
+ }
+}

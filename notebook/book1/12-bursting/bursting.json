@@ -1,0 +1,60 @@
+{
+ "id": 212,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "Bursting Izhikevich neurons, current 10 from 50 to 550 ms: intrinsically bursting (IB) opens with a burst then fires single spikes; chattering (CH) fires burst after burst.",
+ "populations": [
+  {
+   "name": "IB",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1,
+   "model": {
+    "type": "izhikevich",
+    "preset": "IB"
+   }
+  },
+  {
+   "name": "CH",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1,
+   "model": {
+    "type": "izhikevich",
+    "preset": "CH"
+   }
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "IB",
+   "kind": "current",
+   "at": 50,
+   "until": 550,
+   "weight": 10
+  },
+  {
+   "pop": "CH",
+   "kind": "current",
+   "at": 50,
+   "until": 550,
+   "weight": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "IB"
+  },
+  {
+   "pop": "CH"
+  }
+ ]
+}

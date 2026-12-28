@@ -1,0 +1,119 @@
+{
+ "id": 409,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "The third factor. PRE and POST fire as a pair every 200 steps, POST on the step PRE's spike arrives: timing says grow. But this synapse waits for a reward. A pairing only marks it as eligible, a mark that fades in about 100 steps. A reward at step 320, soon after a pairing, strengthens it; a reward at step 690, long after one, hardly moves it; a punishment at step 910 weakens it. The pairings that nothing follows change nothing.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "PRE",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "POST",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1
+  },
+  {
+   "name": "TEACH",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 3,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "PRE",
+   "to": "POST",
+   "conn": "one_to_one",
+   "weight": 0.2,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.1,
+    "a_minus": 0.1,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.5,
+    "reward": {
+     "tau_e": 100
+    }
+   }
+  },
+  {
+   "from": "TEACH",
+   "to": "POST",
+   "conn": "one_to_one",
+   "weight": 2.0,
+   "delay": 0
+  }
+ ],
+ "learning": {
+  "until": 1100
+ },
+ "stimuli": [
+  {
+   "pop": "PRE",
+   "at": 100,
+   "period": 200,
+   "weight": 2.0
+  },
+  {
+   "pop": "TEACH",
+   "at": 101,
+   "period": 200,
+   "weight": 2.0
+  },
+  {
+   "pop": "POST",
+   "kind": "reward",
+   "at": 320,
+   "weight": 1.0
+  },
+  {
+   "pop": "POST",
+   "kind": "reward",
+   "at": 690,
+   "weight": 1.0
+  },
+  {
+   "pop": "POST",
+   "kind": "reward",
+   "at": 910,
+   "weight": -1.0
+  }
+ ],
+ "weight_probes": [
+  {
+   "projection": 0,
+   "pre": 0,
+   "post": 0,
+   "every": 1
+  }
+ ],
+ "probes": [
+  {
+   "pop": "POST",
+   "neuron": 0
+  }
+ ]
+}

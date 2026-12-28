@@ -1,0 +1,55 @@
+{
+ "id": 213,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "Resonator (Izhikevich RZ): a single kick makes its voltage ring at about 25 Hz. Pairs of kicks 40 ms apart (in phase) fire it; pairs 20 ms apart (out of phase) do not.",
+ "populations": [
+  {
+   "name": "R",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1,
+   "model": {
+    "type": "izhikevich",
+    "preset": "RZ"
+   }
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "R",
+   "at": 100,
+   "weight": 2.4
+  },
+  {
+   "pop": "R",
+   "at": 300,
+   "weight": 2.4
+  },
+  {
+   "pop": "R",
+   "at": 320,
+   "weight": 2.4
+  },
+  {
+   "pop": "R",
+   "at": 500,
+   "weight": 2.4
+  },
+  {
+   "pop": "R",
+   "at": 540,
+   "weight": 2.4
+  }
+ ],
+ "probes": [
+  {
+   "pop": "R"
+  }
+ ]
+}

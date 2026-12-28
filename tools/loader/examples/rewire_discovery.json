@@ -1,0 +1,116 @@
+{
+ "id": 420,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "Rewiring finds the few sources that matter. SRC's 32 neurons all fire at random; 0 to 3 are struck together as well, every 50 steps, 2 steps before a teacher strikes T. SRC -> T learns by spike timing, each of T's 8 neurons keeping at most 4 synapses from SRC: the weak are taken away and new ones made (choose: \"active\", from a source that fired lately). Those that stay end on sources 0 to 3; by chance, 4 in 32.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "NOISE",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 32
+  },
+  {
+   "name": "CUE",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 4
+  },
+  {
+   "name": "SRC",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 32
+  },
+  {
+   "name": "T",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 8
+  }
+ ],
+ "projections": [
+  {
+   "from": "NOISE",
+   "to": "SRC",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 1
+  },
+  {
+   "from": "CUE",
+   "to": "SRC",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 1
+  },
+  {
+   "from": "SRC",
+   "to": "T",
+   "conn": "all_to_all",
+   "weight": 0.3,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.03,
+    "a_minus": 0.036,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": {
+     "uniform": [
+      0.15,
+      0.35
+     ]
+    },
+    "rewire": {
+     "per_target": 4,
+     "every": 50,
+     "prune_below": 0.08,
+     "start": 0.15,
+     "choose": "active"
+    }
+   }
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "NOISE",
+   "kind": "poisson",
+   "at": 0,
+   "rate_hz": 20,
+   "weight": 2.0
+  },
+  {
+   "pop": "CUE",
+   "at": 100,
+   "period": 50,
+   "weight": 2.0
+  },
+  {
+   "pop": "T",
+   "at": 104,
+   "period": 50,
+   "weight": 2.0
+  }
+ ]
+}

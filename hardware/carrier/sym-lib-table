@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "PicoSpinn")(type "KiCad")(uri "${KIPRJMOD}/../kicad/PicoSpinn.kicad_sym")(options "")(descr "PicoSpinn carrier parts"))
+)

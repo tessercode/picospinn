@@ -1,0 +1,126 @@
+{
+ "id": 407,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "Competition. Sixteen inputs IN fire at random, 10 times a second each; the first eight also fire together whenever BEAT does. All sixteen reach one neuron OUT through synapses that learn. Timing alone would let every one of them grow. Here OUT's sixteen weights are scaled, every 10 steps, to add up to 4 (\"normalise\"): what one input gains the others pay for, so the eight that fire together take all the weight and the rest fall to nothing. Take \"normalise\" out and run it again to see every weight grow. Learning stops at step 9000. (The note that TOGETHER and IN differ in size is as meant: only the first eight inputs get the beat.)",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "BEAT",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "TOGETHER",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 8
+  },
+  {
+   "name": "IN",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 16
+  },
+  {
+   "name": "OUT",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "BEAT",
+   "to": "TOGETHER",
+   "conn": "all_to_all",
+   "weight": 2.0,
+   "delay": 1
+  },
+  {
+   "from": "TOGETHER",
+   "to": "IN",
+   "conn": "one_to_one",
+   "weight": 2.0,
+   "delay": 1
+  },
+  {
+   "from": "IN",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.5,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.02,
+    "a_minus": 0.021,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "bounds": "hard",
+    "pairing": "nearest",
+    "init": 0.25,
+    "normalise": {
+     "total": 4,
+     "every": 10
+    }
+   }
+  }
+ ],
+ "learning": {
+  "until": 9000
+ },
+ "stimuli": [
+  {
+   "pop": "BEAT",
+   "kind": "poisson",
+   "rate_hz": 10,
+   "weight": 2.0
+  },
+  {
+   "pop": "IN",
+   "kind": "poisson",
+   "rate_hz": 10,
+   "weight": 2.0
+  }
+ ],
+ "weight_probes": [
+  {
+   "projection": 2,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  },
+  {
+   "projection": 2,
+   "pre": 12,
+   "post": 0,
+   "every": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "OUT",
+   "neuron": 0
+  }
+ ]
+}

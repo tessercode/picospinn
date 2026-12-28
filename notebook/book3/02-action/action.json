@@ -1,0 +1,48 @@
+{
+ "id": 602,
+ "dims": [
+  2,
+  2
+ ],
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "_about": "Spikes become movement. RIGHT is driven from step 500 to 1500, LEFT from 2500 to 4500, and both from 5500 to 6500. The paddle goes right while RIGHT fires, twice as far left while LEFT does, and stays still when both do: what moves it is the difference between the two, smoothed over a few steps.",
+ "populations": [
+  {"name": "LEFT", "at": [0, 1], "pop": 1, "n": 8},
+  {"name": "RIGHT", "at": [1, 1], "pop": 1, "n": 8}
+ ],
+ "probes": [
+  {
+   "pop": "RIGHT",
+   "neuron": 0
+  }
+ ],
+ "stimuli": [
+  {"pop": "RIGHT", "kind": "current", "at": 500, "until": 1500, "weight": 0.08},
+  {"pop": "LEFT", "kind": "current", "at": 2500, "until": 4500, "weight": 0.08},
+  {"pop": "LEFT", "kind": "current", "at": 5500, "until": 6500, "weight": 0.08},
+  {"pop": "RIGHT", "kind": "current", "at": 5500, "until": 6500, "weight": 0.08}
+ ],
+ "world": {
+  "type": "paddle",
+  "outputs": [
+   "LEFT",
+   "RIGHT"
+  ],
+  "seed": 1,
+  "rate_hz": 100,
+  "fall_steps": 100000,
+  "speed": 0.0005,
+  "half_width": 0.1,
+  "drift": 0.0,
+  "filter_shift": 4,
+  "episodes": {
+   "pause": 100
+  }
+ }
+}

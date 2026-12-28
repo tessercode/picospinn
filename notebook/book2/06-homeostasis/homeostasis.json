@@ -1,0 +1,92 @@
+{
+ "id": 406,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "Homeostasis. H and P get the same current: 0.1, then twice as much from step 2000, then 0.1 again from 4000. P is a plain LIF neuron: more current, more spikes. H is homeostatic: its threshold climbs a little with every spike and sinks slowly between them. When the current doubles H fires faster for a moment, then its threshold climbs until it is back near 20 spikes a second. When the current drops, H falls silent until the threshold has sunk again. Run 6000 steps.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "H",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1,
+   "model": {
+    "type": "homeostatic",
+    "target_hz": 20,
+    "up": 0.1,
+    "min": -0.5,
+    "max": 3.0
+   }
+  },
+  {
+   "name": "P",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "H",
+   "kind": "current",
+   "at": 0,
+   "until": 2000,
+   "weight": 0.1
+  },
+  {
+   "pop": "H",
+   "kind": "current",
+   "at": 2000,
+   "until": 4000,
+   "weight": 0.2
+  },
+  {
+   "pop": "H",
+   "kind": "current",
+   "at": 4000,
+   "until": 6000,
+   "weight": 0.1
+  },
+  {
+   "pop": "P",
+   "kind": "current",
+   "at": 0,
+   "until": 2000,
+   "weight": 0.1
+  },
+  {
+   "pop": "P",
+   "kind": "current",
+   "at": 2000,
+   "until": 4000,
+   "weight": 0.2
+  },
+  {
+   "pop": "P",
+   "kind": "current",
+   "at": 4000,
+   "until": 6000,
+   "weight": 0.1
+  }
+ ],
+ "probes": [
+  {
+   "pop": "H",
+   "neuron": 0
+  }
+ ]
+}

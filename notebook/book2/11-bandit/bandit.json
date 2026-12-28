@@ -1,0 +1,151 @@
+{
+ "id": 411,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "A two-armed bandit. Every 200 steps the cue fires its eight inputs at two neurons, A and B, which also get noise and inhibit each other. The cue alone can never make either fire; whichever the noise pushes over the threshold first is the choice. Choosing A is rewarded 8 times in 10, choosing B 2 times in 10, and a choice that is not rewarded is punished (\"miss\": -1). The synapses from the cue wait for the reward: a reward strengthens the chosen neuron's, a punishment weakens them. Over a hundred trials A's synapses climb to their full weight and the network chooses A almost every time. Swap p_a and p_b and it learns B instead.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 5
+ },
+ "populations": [
+  {
+   "name": "A",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "B",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 1
+  }
+ ],
+ "external_populations": [
+  {
+   "name": "CUE",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 8,
+   "channel": 0
+  }
+ ],
+ "projections": [
+  {
+   "from": "CUE",
+   "to": "A",
+   "conn": "all_to_all",
+   "weight": 0.12,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.03,
+    "a_minus": 0.02,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.55,
+    "reward": {
+     "tau_e": 50
+    }
+   }
+  },
+  {
+   "from": "CUE",
+   "to": "B",
+   "conn": "all_to_all",
+   "weight": 0.12,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.03,
+    "a_minus": 0.02,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.55,
+    "reward": {
+     "tau_e": 50
+    }
+   }
+  },
+  {
+   "from": "A",
+   "to": "B",
+   "conn": "all_to_all",
+   "weight": -2.0,
+   "delay": 0
+  },
+  {
+   "from": "B",
+   "to": "A",
+   "conn": "all_to_all",
+   "weight": -2.0,
+   "delay": 0
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "A",
+   "kind": "poisson",
+   "rate_hz": 200,
+   "weight": 0.1
+  },
+  {
+   "pop": "B",
+   "kind": "poisson",
+   "rate_hz": 200,
+   "weight": 0.1
+  }
+ ],
+ "environment": {
+  "type": "trials",
+  "period": 200,
+  "offset": 100,
+  "window": 20,
+  "a": "A",
+  "b": "B",
+  "p_a": 0.8,
+  "p_b": 0.2,
+  "reward": 1.0,
+  "miss": -1.0,
+  "seed": 3
+ },
+ "weight_probes": [
+  {
+   "projection": 0,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  },
+  {
+   "projection": 1,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "A",
+   "neuron": 0
+  },
+  {
+   "pop": "B",
+   "neuron": 0
+  }
+ ],
+ "learning": {
+  "until": 19000
+ }
+}

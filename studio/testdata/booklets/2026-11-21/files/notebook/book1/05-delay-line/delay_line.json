@@ -1,0 +1,83 @@
+{
+ "id": 205,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "A delay line around the torus: N0 on (0,0) -> N1 on (1,0) -> N2 on (1,1) -> N3 on (0,1). Each hop is 1 ms on the link plus a 9 ms synaptic delay: one kick walks around the tile, 10 ms per node.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "N0",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "N1",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "N2",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "N3",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "N0",
+   "to": "N1",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 9
+  },
+  {
+   "from": "N1",
+   "to": "N2",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 9
+  },
+  {
+   "from": "N2",
+   "to": "N3",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 9
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "N0",
+   "at": 20,
+   "weight": 2.0
+  }
+ ]
+}

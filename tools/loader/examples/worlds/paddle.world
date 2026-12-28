@@ -1,0 +1,53 @@
+# The paddle (firmware/src/core/worlds.c), as a scripted world: a ball falls from 1 to 0 down a strip 0..1 wide, and a
+# paddle on the floor moves under it. Output 0 moves it left, 1 right. It gives the same run as the built-in paddle
+# with the same settings (tools/loader/test_psworld.py checks this in psim): tools/loader/psworld.py compiles it.
+world paddle
+state bx bh px bv               # the ball's place across, its height, the paddle's place, the ball's sideways speed
+param rate = 0.1                # an input neuron's firing probability a step at full rate (100 Hz at 1 ms)
+param fall = 600                # steps the ball takes to fall
+param speed = 0.003             # how far one spike a step of difference moves the paddle
+param half = 0.1                # half the paddle's width
+param drift = 0.0003            # the ball's sideways speed a step (its direction is drawn for each ball)
+
+begin:
+    if episode == 0:
+        px = 0.5
+    bx = 0.1 + hashmod(0xB1, 0.8)
+    bh = 1
+    bv = drift if coin(0xB2) else -drift
+
+step:
+    row(bx, bh, px, wins, losses)
+    px = clamp(px + (right - left) * speed, 0, 1)
+    bx = bx + bv
+    if bx < 0:                  # it bounces off the sides
+        bx = -bx
+        bv = -bv
+    if bx > 1:
+        bx = 2 - bx
+        bv = -bv
+    bh = bh - 1 / fall
+    if bh <= 0:                 # it lands: well on the paddle, badly beside it
+        if abs(bx - px) <= half:
+            end(well)
+        end(badly)
+    lean = clamp((bx - px) * 4, -1, 1)      # the ball to its right: output 1 should do more
+
+rate:
+    if channel == 0:            # where the ball is, across the strip
+        return tuned(rate, bx)
+    if channel == 1:            # where the paddle is
+        return tuned(rate, px)
+    if channel == 4:            # where the ball is as the paddle sees it: an eye that moves with it
+        return tuned(rate, clamp(bx - px + 0.5, 0, 1))
+    if channel == 2:            # the ball to the paddle's right, by how much (full a quarter of the strip away)
+        off = bx - px
+    else:
+        off = px - bx
+    if channel != 2 and channel != 3:
+        return 0
+    if off <= 0:
+        return 0
+    if off >= 0.25:
+        return rate
+    return rate * (off / 0.25)

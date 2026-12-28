@@ -1,0 +1,95 @@
+{
+ "id": 206,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "Close the delay line into a ring and it oscillates: a kick circulates forever, one lap every 40 ms (25 Hz). Two kicks circulate as two pulses: the ring holds a pattern.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "N0",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "N1",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "N2",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "N3",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "N0",
+   "to": "N1",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 9
+  },
+  {
+   "from": "N1",
+   "to": "N2",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 9
+  },
+  {
+   "from": "N2",
+   "to": "N3",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 9
+  },
+  {
+   "from": "N3",
+   "to": "N0",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 9
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "N0",
+   "at": 20,
+   "weight": 2.0
+  },
+  {
+   "pop": "N0",
+   "at": 45,
+   "weight": 2.0
+  }
+ ]
+}

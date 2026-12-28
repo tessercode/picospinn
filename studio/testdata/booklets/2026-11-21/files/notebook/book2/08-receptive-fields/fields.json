@@ -1,0 +1,95 @@
+{
+ "id": 408,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "Receptive fields. PIXELS is a 4 x 4 picture, sixteen inputs whose spikes come from the file pixels.csv: every 50 steps one of the four rows, picked at random, lights up for 25 steps (its four pixels fire often, the others rarely). All sixteen reach four neurons OUT through synapses that learn. Three things work together: the neurons inhibit each other, so one answers a row at a time; each neuron's sixteen weights are kept at a total of 4, so what it gains on one row it loses on the others; and the neurons are homeostatic, so none can answer everything. After 15 seconds each neuron has taken one row for itself. Look at the weights after the run, as a grid.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "OUT",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 4,
+   "model": {
+    "type": "homeostatic",
+    "target_hz": 10,
+    "up": 0.05,
+    "min": -0.5,
+    "max": 3.0
+   }
+  }
+ ],
+ "external_populations": [
+  {
+   "name": "PIXELS",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 16,
+   "channel": 0
+  }
+ ],
+ "projections": [
+  {
+   "from": "PIXELS",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.3,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.05,
+    "a_minus": 0.01,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "bounds": "hard",
+    "init": {
+     "uniform": [
+      0.2,
+      0.4
+     ]
+    },
+    "normalise": {
+     "total": 4,
+     "every": 10
+    }
+   }
+  },
+  {
+   "from": "OUT",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": -2.0,
+   "delay": 0
+  }
+ ],
+ "learning": {
+  "until": 14000
+ },
+ "weight_probes": [
+  {
+   "projection": 0,
+   "pre": 0,
+   "post": 0,
+   "every": 100
+  }
+ ],
+ "probes": [
+  {
+   "pop": "OUT",
+   "neuron": 0
+  }
+ ]
+}

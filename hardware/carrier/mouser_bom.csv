@@ -1,0 +1,26 @@
+Mouser Part Number,Mfr Part Number,Manufacturer,Quantity,Per board,Description,Used for
+603-RC0805FR-0733RL,RC0805FR-0733RL,Yageo,200,36,33 Ω 1% 0805,R (series 33R on every link DO/CO + SYNC fan-out)
+603-RC0805FR-074K7L,RC0805FR-074K7L,Yageo,200,33,4.7 kΩ 1% 0805,"R (pull-downs, slot straps, CBUS pull-up)"
+603-RC0805FR-07100RL,RC0805FR-07100RL,Yageo,100,15,100 Ω 1% 0805,"R (side channels, SWD, SYNC, CBUS series)"
+603-RC0805FR-07100KL,RC0805FR-07100KL,Yageo,10,1,100 kΩ 1% 0805,R79 SYNC_BUS pull-down
+603-RC0805FR-0710KL,RC0805FR-0710KL,Yageo,10,1,10 kΩ 1% 0805,R82 NODE_PWR_EN pull-up
+603-RC0805FR-072K2L,RC0805FR-072K2L,Yageo,20,2,2.2 kΩ 1% 0805,R87 R90 LED resistors
+603-RC0805FR-0768KL,RC0805FR-0768KL,Yageo,10,1,68 kΩ 1% 0805,R88 TPS2553 ILIM (~0.4 A)
+603-RC0805FR-071KL,RC0805FR-071KL,Yageo,10,1,1 kΩ 1% 0805,R89 FAULT LED resistor
+187-CL21B104KBCNNNC,CL21B104KBCNNNC,Samsung Electro-Mechanics,20,2,100 nF 50 V X7R 0805,C1 C5
+603-CC805KKX7R9BB105,CC0805KKX7R9BB105,YAGEO,20,2,1 µF 50 V X7R 0805,C2 C3 (C2 sees up to 20 V in a fault)
+603-CC805KKX5R8BB106,CC0805KKX5R8BB106,YAGEO,20,2,10 µF 25 V X5R 0805,C4 C6
+530-0ZCJ0050AF2E,0ZCJ0050AF2E,Bel Fuse,30,5,PTC resettable 0.5 A hold 24 V 1206,F1-F5 polyfuses
+512-SS14,SS14,onsemi,12,2,Schottky 40 V 1 A SMA,D1 D2
+604-WP710A10ID,WP710A10ID,Kingbright,12,2,LED red diffused 3 mm THT,"D3 D4 (OVP, FAULT)"
+604-WP710A10SGD,WP710A10SGD,Kingbright,6,1,LED green diffused 3 mm THT,D5 (NODES ON)
+771-74HC126D-T,"74HC126D,653",Nexperia,6,1,"74HC126 quad buffer, SOIC-14",U6 SYNC fan-out
+863-NCP361SNT1G,NCP361SNT1G,onsemi,6,1,"OVP switch 5.675 V, TSOP-5",U8 over-voltage switch
+595-TPS2553DBVT,TPS2553DBVT,Texas Instruments,6,1,"current-limited switch, SOT-23-6 (TPS2553, 250-pc reel version)",U9 node power switch
+306-BM03BSRSSTBLFSNP,BM03B-SRSS-TB(LF)(SN),JST,22,4,JST SH 3-pin vertical SMD,J4-J7 SWD (JST SH)
+710-61202021621,61202021621,Würth Elektronik,20,4,"2x10 box header 2.54 mm, shrouded, vertical",J8-J11 edge connectors
+485-2886,2886,Adafruit,25,5,"Feather female header kit (1x16 + 1x12), one per socket",U1-U5 sockets (both rows)
+538-22-27-2021,22-27-2021,Molex,5,1,"KK 254 2-pin header, keyed",J1 bench input
+710-61304011121,61304011121,Wurth Elektronik,2,1,male header 1x40 2.54 mm (cut to length),J2 SEL (3 pins) + J3 APP (7 pins)
+710-60900213421,60900213421,Wurth Elektronik,10,1,jumper shunt 2.54 mm,J2 SEL shunt
+910-SMD291AX10,SMD291AX10,Chip Quik,1,0,"solder paste Sn63/Pb37 no-clean, 10 cc syringe",reflow

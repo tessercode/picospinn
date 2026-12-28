@@ -1,0 +1,49 @@
+; SPDX-License-Identifier: Apache-2.0
+; Copyright 2026 Lucas S. Hindman
+; PicoSpinn link transmitter (one program, one state machine per port).
+;
+;   OUT pin      = DO (data out)
+;   side-set pin = CO (clock out), idles LOW
+;
+; Per packet the CPU pushes:  (nbits - 1), then ceil(nbits / 32) data words,
+; bits LSB first (ps_packet_to_bitstream). Each bit is 3 SM cycles:
+;   out pins  side 0   data changes, clock low
+;   jmp x--   side 1   rising edge: the receiver samples here
+;   jmp y--            clock stays high
+; After the last bit the clock stays low for 16 cycles (~5.3 bit times),
+; the inter-packet gap that lets receivers resynchronise.
+.program link_tx
+.side_set 1 opt
+.wrap_target
+    pull block          side 0
+    mov x, osr                      ; x = bits remaining - 1
+word:
+    pull block
+    set y, 31                       ; y = bits left in this word - 1
+bit:
+    out pins, 1         side 0
+    jmp x-- more        side 1
+    jmp done
+more:
+    jmp y-- bit
+    jmp word
+done:
+    nop                 side 0 [7]
+    nop                        [7]
+.wrap
+
+% c-sdk {
+static inline void link_tx_program_init(PIO pio, uint sm, uint offset, uint pin_do, uint pin_co, float clkdiv) {
+    pio_sm_config c = link_tx_program_get_default_config(offset);
+    sm_config_set_out_pins(&c, pin_do, 1);
+    sm_config_set_sideset_pins(&c, pin_co);
+    sm_config_set_out_shift(&c, true, false, 32);        /* shift right = LSB first, manual pull */
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_TX);       /* 8-deep TX FIFO */
+    sm_config_set_clkdiv(&c, clkdiv);
+    pio_sm_set_pins_with_mask(pio, sm, 0, (1u << pin_do) | (1u << pin_co));
+    pio_sm_set_pindirs_with_mask(pio, sm, (1u << pin_do) | (1u << pin_co), (1u << pin_do) | (1u << pin_co));
+    pio_gpio_init(pio, pin_do);
+    pio_gpio_init(pio, pin_co);
+    pio_sm_init(pio, sm, offset, &c);
+}
+%}

@@ -1,0 +1,92 @@
+{
+ "id": 208,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "AND-NOT gate: X passes through O (+1.2) unless the veto V (-2.0) fired within the last ~48 ms.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "X",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "V",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1
+  },
+  {
+   "name": "O",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 3,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "X",
+   "to": "O",
+   "conn": "one_to_one",
+   "weight": 1.2,
+   "delay": 1
+  },
+  {
+   "from": "V",
+   "to": "O",
+   "conn": "one_to_one",
+   "weight": -2.0,
+   "delay": 1
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "X",
+   "at": 100,
+   "weight": 2.0
+  },
+  {
+   "pop": "V",
+   "at": 200,
+   "weight": 2.0
+  },
+  {
+   "pop": "X",
+   "at": 210,
+   "weight": 2.0
+  },
+  {
+   "pop": "V",
+   "at": 300,
+   "weight": 2.0
+  },
+  {
+   "pop": "X",
+   "at": 360,
+   "weight": 2.0
+  }
+ ],
+ "probes": [
+  {
+   "pop": "O"
+  }
+ ]
+}

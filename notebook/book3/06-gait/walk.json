@@ -1,0 +1,30 @@
+{
+ "id": 603,
+ "dims": [
+  2,
+  2
+ ],
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "_about": "Four legs, one population on each node. Each fires as its foot comes down and, 100 steps later, sets off the legs that come next. Here that is a walk, one foot at a time: left hind, left fore, right hind, right fore; a stride takes 400 steps. Only the list of which leg sets off which is different from the other gaits.",
+ "populations": [
+  {"name": "LF", "at": [0, 0], "pop": 1, "n": 8},
+  {"name": "RF", "at": [1, 0], "pop": 1, "n": 8},
+  {"name": "LH", "at": [0, 1], "pop": 1, "n": 8},
+  {"name": "RH", "at": [1, 1], "pop": 1, "n": 8}
+ ],
+ "projections": [
+  {"from": "LH", "to": "LF", "conn": "all_to_all", "weight": 0.3, "delay": 100},
+  {"from": "LF", "to": "RH", "conn": "all_to_all", "weight": 0.3, "delay": 100},
+  {"from": "RH", "to": "RF", "conn": "all_to_all", "weight": 0.3, "delay": 100},
+  {"from": "RF", "to": "LH", "conn": "all_to_all", "weight": 0.3, "delay": 100}
+ ],
+ "stimuli": [
+  {"pop": "LH", "at": 10, "period": 0, "weight": 2.0}
+ ]
+}

@@ -1,0 +1,38 @@
+﻿Designator,Quantity,Value,Footprint,Package,MPN,DNP,Mount_Type
+"C1, C5",2,100n,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,,,,smt
+"C2, C3",2,1u,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,,,,smt
+"C4, C6",2,10u,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,,,,smt
+"D1, D2",2,SS14,D_SMA_Handsoldering,,,,smt
+D3,1,red OVP,LED_D3.0mm,,,,tht
+D4,1,red FAULT,LED_D3.0mm,,,,tht
+D5,1,green NODES ON,LED_D3.0mm,,,,tht
+F1,1,0.5A hold,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,,,,smt
+"F2, F3, F4, F5",4,0.5A hold or 0R,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,,,,smt
+J1,1,BENCH 5V,Bench_5V_In_Header_1x02,,,,tht
+J10,1,Edge E,IDC-Header_2x10_P2.54mm_Vertical,,,,tht
+J11,1,Edge W,IDC-Header_2x10_P2.54mm_Vertical,,,,tht
+J2,1,SEL: BENCH | PD,PinHeader_1x03_P2.54mm_Vertical,,,,tht
+J3,1,APP: 3V3 GND A0 A1 A2 SCL SDA,PinHeader_1x07_P2.54mm_Vertical,,,,tht
+J4,1,"SWD (0,0)",Feather_SWD_JST-SH_Header_1x03,,,,tht
+J5,1,"SWD (1,0)",Feather_SWD_JST-SH_Header_1x03,,,,tht
+J6,1,"SWD (0,1)",Feather_SWD_JST-SH_Header_1x03,,,,tht
+J7,1,"SWD (1,1)",Feather_SWD_JST-SH_Header_1x03,,,,tht
+J8,1,Edge N,IDC-Header_2x10_P2.54mm_Vertical,,,,tht
+J9,1,Edge S,IDC-Header_2x10_P2.54mm_Vertical,,,,tht
+"R1, R17, R18, R19, R2, R20, R21, R22, R23, R24, R3, R33, R34, R35, R36, R37, R38, R39, R4, R40, R49, R5, R50, R51, R52, R53, R54, R55, R56, R6, R7, R8, R83, R84, R85, R86",36,33R,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,,,smt
+"R10, R11, R12, R13, R14, R15, R16, R25, R26, R27, R28, R29, R30, R31, R32, R41, R42, R43, R44, R45, R46, R47, R48, R57, R58, R59, R60, R61, R62, R63, R64, R81, R9",33,4.7k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,,,smt
+"R65, R66, R67, R68, R69, R70, R71, R72, R73, R74, R75, R76, R77, R78, R80",15,100R,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,,,smt
+R79,1,100k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,,,smt
+R82,1,10k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,,,smt
+"R87, R90",2,2.2k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,,,smt
+R88,1,68k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,,,smt
+R89,1,1k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,,,smt
+U1,1,"Feather RP2350 node (0,0)",Feather_Socket_1x16_1x12,,,,tht
+U2,1,"Feather RP2350 node (1,0)",Feather_Socket_1x16_1x12,,,,tht
+U3,1,"Feather RP2350 node (0,1)",Feather_Socket_1x16_1x12,,,,tht
+U4,1,"Feather RP2350 node (1,1)",Feather_Socket_1x16_1x12,,,,tht
+U5,1,Feather RP2350 tile controller,Feather_Socket_1x16_1x12,,,,tht
+U6,1,74HC126,SOIC-14_3.9x8.7mm_P1.27mm,,,,smt
+U7,1,Adafruit #5807 (5V jumper),Adafruit_5807_HUSB238_Breakout,,,,tht
+U8,1,NCP361SNT1G,TSOP-5_1.65x3.05mm_P0.95mm,,,,smt
+U9,1,TPS2553DBVR,SOT-23-6,,,,smt

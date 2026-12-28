@@ -1,0 +1,95 @@
+{
+ "id": 405,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "The earliest input wins. Every 100 steps GO fires, and its spike reaches the sixteen neurons of IN after different delays (0 to 15 steps, fixed by the experiment's id), so IN fires as a spread-out volley. All sixteen reach OUT through synapses that learn. At first OUT needs most of the volley and fires late. The inputs that came before its spike grow, the ones after it shrink, so it fires earlier next time: within a few seconds only the earliest five inputs are left, at full weight, and OUT answers 8 steps sooner.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "GO",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "IN",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 16
+  },
+  {
+   "name": "OUT",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  }
+ ],
+ "projections": [
+  {
+   "from": "GO",
+   "to": "IN",
+   "conn": "fixed_prob",
+   "p": 0.996,
+   "weight": 2.0,
+   "delay": 0,
+   "delay_span": 15
+  },
+  {
+   "from": "IN",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.25,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.03,
+    "a_minus": 0.032,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "bounds": "hard",
+    "init": 0.4
+   }
+  }
+ ],
+ "learning": {
+  "until": 5900
+ },
+ "stimuli": [
+  {
+   "pop": "GO",
+   "at": 20,
+   "period": 100,
+   "weight": 2.0
+  }
+ ],
+ "weight_probes": [
+  {
+   "projection": 1,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "OUT",
+   "neuron": 0
+  }
+ ]
+}

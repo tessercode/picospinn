@@ -1,0 +1,84 @@
+{
+  "id": 4,
+  "dims": [
+    2,
+    2
+  ],
+  "lif": {
+    "v_rest": 0.0,
+    "v_reset": 0.0,
+    "v_th": 1.0,
+    "decay": 0.951229,
+    "refrac": 5
+  },
+  "populations": [
+    {
+      "name": "driver",
+      "at": [
+        0,
+        0
+      ],
+      "pop": 1,
+      "n": 16
+    },
+    {
+      "name": "l10",
+      "at": [
+        1,
+        0
+      ],
+      "pop": 1,
+      "n": 16
+    },
+    {
+      "name": "l01",
+      "at": [
+        0,
+        1
+      ],
+      "pop": 1,
+      "n": 16
+    },
+    {
+      "name": "l11",
+      "at": [
+        1,
+        1
+      ],
+      "pop": 1,
+      "n": 16
+    }
+  ],
+  "projections": [
+    {
+      "from": "driver",
+      "to": "l10",
+      "conn": "one_to_one",
+      "weight": 1.5,
+      "delay": 10
+    },
+    {
+      "from": "driver",
+      "to": "l01",
+      "conn": "one_to_one",
+      "weight": 1.5,
+      "delay": 20
+    },
+    {
+      "from": "driver",
+      "to": "l11",
+      "conn": "one_to_one",
+      "weight": 1.5,
+      "delay": 30
+    }
+  ],
+  "stimuli": [
+    {
+      "pop": "driver",
+      "at": 0,
+      "period": 100,
+      "weight": 2.0
+    }
+  ],
+  "_comment": "Multicast fan-out: a driver on the root fires every 100 steps; one multicast tree delivers each spike to the three other nodes, which fire 11, 21 and 31 steps later."
+}

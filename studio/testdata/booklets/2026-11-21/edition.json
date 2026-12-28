@@ -1,0 +1,1428 @@
+{
+ "printed": "Notebooks 1-3 as printed (notebook/book1-3/dist/PicoSpinn-Notebook-1-3.pdf, from 2cc4e29, 2026-11-21); their files are unchanged since, and were frozen from 90a4146. psim built at 2cc4e29 gives the same spikes for all 45",
+ "entries": [
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "1 · The LIF neuron",
+   "file": "notebook/book1/01-lif-neuron/lif.json",
+   "steps": 600,
+   "run": {
+    "steps": 600,
+    "spikes": 9,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      9
+     ]
+    ],
+    "spikes_sha256": "0e7eb62223afd5e2d9b09f0341c84ed4b056c25e213b4b8accc96717e39d9f38",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "2 · Coincidence detector",
+   "file": "notebook/book1/02-coincidence/coincidence.json",
+   "steps": 600,
+   "run": {
+    "steps": 600,
+    "spikes": 11,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      4
+     ],
+     [
+      0,
+      0,
+      2,
+      4
+     ],
+     [
+      0,
+      0,
+      3,
+      3
+     ]
+    ],
+    "spikes_sha256": "abb93aacd913f3cf7da6e78195a706a72942051a57d8e0a9cf8a5f8e7d96e329",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "3 · Leaky integrator",
+   "file": "notebook/book1/03-integrator/integrator.json",
+   "steps": 600,
+   "run": {
+    "steps": 600,
+    "spikes": 75,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      60
+     ],
+     [
+      0,
+      0,
+      2,
+      15
+     ]
+    ],
+    "spikes_sha256": "f783733e701106697b39b4600df65d0b2c34476e28d417d7ff721d522ccc80b6",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "4 · Onset detector",
+   "file": "notebook/book1/04-differentiator/differentiator.json",
+   "steps": 600,
+   "run": {
+    "steps": 600,
+    "spikes": 106,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      52
+     ],
+     [
+      0,
+      0,
+      2,
+      52
+     ],
+     [
+      0,
+      0,
+      3,
+      2
+     ]
+    ],
+    "spikes_sha256": "833b2db53b4e5c9ac771b7cd3e0ea5fda6bcc5a2022644550e55bf3ccb55d36f",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "5 · Delay line",
+   "file": "notebook/book1/05-delay-line/delay_line.json",
+   "steps": 200,
+   "run": {
+    "steps": 200,
+    "spikes": 4,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "spikes_sha256": "642db5d3bdd35a8efff72a4f50640a2696ceae431e9646f826dac7e1dba6615a",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "6 · Ring oscillator",
+   "file": "notebook/book1/06-ring-oscillator/ring.json",
+   "steps": 1000,
+   "run": {
+    "steps": 1000,
+    "spikes": 194,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      49
+     ],
+     [
+      1,
+      0,
+      1,
+      49
+     ],
+     [
+      0,
+      1,
+      1,
+      48
+     ],
+     [
+      1,
+      1,
+      1,
+      48
+     ]
+    ],
+    "spikes_sha256": "5bc2e6aebcc35f6eebd2d4dffc7a89b7d27e0ee8360a9e0e6104e38a17d463b6",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "7 · Flip-flop",
+   "file": "notebook/book1/07-flip-flop/flip_flop.json",
+   "steps": 700,
+   "run": {
+    "steps": 700,
+    "spikes": 64,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      3,
+      60
+     ]
+    ],
+    "spikes_sha256": "2d3947c98c5ff40d411219e466bceb1a5ee257ae559daa2ac6d7e7943602ecc7",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "8 · Veto gate",
+   "file": "notebook/book1/08-veto-gate/veto.json",
+   "steps": 500,
+   "run": {
+    "steps": 500,
+    "spikes": 7,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      3
+     ],
+     [
+      0,
+      0,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      3,
+      2
+     ]
+    ],
+    "spikes_sha256": "d267640f860eb3f655cbcc9c4a5873b753372ed74a474361c0b5f3b1e2753e22",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "9 · Router",
+   "file": "notebook/book1/09-router/router.json",
+   "steps": 600,
+   "run": {
+    "steps": 600,
+    "spikes": 156,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      50
+     ],
+     [
+      0,
+      0,
+      2,
+      26
+     ],
+     [
+      0,
+      0,
+      3,
+      27
+     ],
+     [
+      1,
+      0,
+      1,
+      26
+     ],
+     [
+      0,
+      1,
+      1,
+      27
+     ]
+    ],
+    "spikes_sha256": "a5d1cf2e003008ec86345b125628b3ddfaec84e1c6245f955d1ec6cb25cae9e9",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "10 · Winner-take-all microcolumn",
+   "file": "notebook/book1/10-wta/wta.json",
+   "steps": 600,
+   "run": {
+    "steps": 600,
+    "spikes": 45,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      2,
+      22
+     ],
+     [
+      1,
+      0,
+      1,
+      12
+     ],
+     [
+      0,
+      1,
+      1,
+      11
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "spikes_sha256": "d3ec5c83d7a29566571fffa2bb1d1311768e60ced6a04fc3b810b38320a67bf7",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "11 · Izhikevich neuron (RS, FS)",
+   "file": "notebook/book1/11-izhikevich/rs_fs.json",
+   "steps": 700,
+   "run": {
+    "steps": 700,
+    "spikes": 50,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      11
+     ],
+     [
+      0,
+      0,
+      2,
+      39
+     ]
+    ],
+    "spikes_sha256": "005650020ce2b5c1af2c0fe87b771e276ee04ee0d6dc28510c947e42d029b55e",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "12 · Bursting (IB, CH)",
+   "file": "notebook/book1/12-bursting/bursting.json",
+   "steps": 700,
+   "run": {
+    "steps": 700,
+    "spikes": 50,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      16
+     ],
+     [
+      0,
+      0,
+      2,
+      34
+     ]
+    ],
+    "spikes_sha256": "32006edfe9d2d1ad08a896bb62028f52100046f977bd18b86c1266cebe458ad0",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "13 · Resonator (RZ)",
+   "file": "notebook/book1/13-resonator/resonator.json",
+   "steps": 700,
+   "run": {
+    "steps": 700,
+    "spikes": 1,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
+    "spikes_sha256": "6212b860036014f1b1f023b587dc148a2f1880bf89ddd1b538ddac1f071962b3",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "14 · Rebound (TC)",
+   "file": "notebook/book1/14-rebound/rebound.json",
+   "steps": 600,
+   "run": {
+    "steps": 600,
+    "spikes": 2,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      2,
+      0
+     ]
+    ],
+    "spikes_sha256": "3a0ea50d495c3c0f39b9fd8b0666e02745b727a638099c6c50449283c60730cb",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "15 · Adaptive threshold",
+   "file": "notebook/book1/15-adaptive-threshold/alif.json",
+   "steps": 700,
+   "run": {
+    "steps": 700,
+    "spikes": 34,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      23
+     ],
+     [
+      0,
+      0,
+      2,
+      11
+     ]
+    ],
+    "spikes_sha256": "55ff449a4c4e7b27c428489eb80791d10eaa06c07682424c33af04d172688b68",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 1 · Spiking Circuits",
+   "title": "16 · Sound locator",
+   "file": "notebook/book1/16-sound-locator/locator.json",
+   "steps": 400,
+   "run": {
+    "steps": 400,
+    "spikes": 3,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      2,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "spikes_sha256": "5ae70a2ee9555da42aed5f0cfcf5c5be3e23f60153fca27ae4e67d8fa74d8cbb",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "1 · A synapse that changes",
+   "file": "notebook/book2/01-synapse/pair.json",
+   "steps": 2000,
+   "run": {
+    "steps": 2000,
+    "spikes": 120,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      40
+     ],
+     [
+      0,
+      0,
+      2,
+      40
+     ],
+     [
+      0,
+      0,
+      3,
+      40
+     ]
+    ],
+    "spikes_sha256": "87f26b953995cf989fc6384a36ae637c9867e829493835e64be42416065103cb",
+    "weights_sha256": "b51cf7d5d03062a352fc0081b770e83054d9178a385cf388214a94a0a030dd3e",
+    "samples_sha256": "1d8a01602c06e6808660d33acbdc6343c48961597a8293a647fb28c77b87c36a",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "2 · The STDP window",
+   "file": "notebook/book2/02-window/window.json",
+   "steps": 300,
+   "run": {
+    "steps": 300,
+    "spikes": 3,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      2,
+      1
+     ],
+     [
+      0,
+      0,
+      3,
+      1
+     ]
+    ],
+    "spikes_sha256": "23949d0589e8eb8786eafd9d5840ac3751ed64e66ac0254cf3a412826e51da98",
+    "weights_sha256": "74e2130a784457f13cd38aaa5044e60ac61effd2dc40226ca5f71a395e7d068e",
+    "samples_sha256": "7170b819fef905de9b81cb446e2a4ca5343a242793b8d75f7b274dc158e4b535",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "3 · Traces",
+   "file": "notebook/book2/03-traces/burst.json",
+   "steps": 2000,
+   "run": {
+    "steps": 2000,
+    "spikes": 100,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      60
+     ],
+     [
+      0,
+      0,
+      2,
+      20
+     ],
+     [
+      0,
+      0,
+      3,
+      20
+     ]
+    ],
+    "spikes_sha256": "6ba631435640d91a6d453d6134ec03cb5130cb6dc3a5b6ed813c4b6667dd5e5b",
+    "weights_sha256": "ce4ad9b3422de3019f6b84bb2fd66cdea930e8c6947f33873bfa7087afbc7c92",
+    "samples_sha256": "ae8e2e06a4b01cb852598bfe184a062ecd78835eb321753d21199821e5a4af98",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "4 · Hard and soft bounds",
+   "file": "notebook/book2/04-bounds/bounds.json",
+   "steps": 30000,
+   "run": {
+    "steps": 30000,
+    "spikes": 35912,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      35589
+     ],
+     [
+      1,
+      0,
+      1,
+      323
+     ]
+    ],
+    "spikes_sha256": "84883b1829b54c6a0632cd60424d85d974d3b8916210882ab0f358c072c220f8",
+    "weights_sha256": "f00506c59653f279d714d7e9705ab7e309bb7c4bf1d9953bef3d9f574a0c9036",
+    "samples_sha256": "618989d2611f35c7f9a0ca2ea55019598d8cf09280f7e6747b0762c876cc9893",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "5 · The earliest input wins",
+   "file": "notebook/book2/05-earliest/earliest.json",
+   "steps": 6000,
+   "run": {
+    "steps": 6000,
+    "spikes": 1080,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      60
+     ],
+     [
+      0,
+      0,
+      2,
+      960
+     ],
+     [
+      1,
+      0,
+      1,
+      60
+     ]
+    ],
+    "spikes_sha256": "618edcd89e603019c7de9f5e9b496a30a7efb8abd266ed6d874267710bfd79de",
+    "weights_sha256": "80f9edabccb68545a2c3d611a2214f23ab3088b57df848f76788c8dcfdf6523a",
+    "samples_sha256": "c765c96aadfd8c2c02abb0cb776460d537dd5e8a8ff8c0209a76b9c3c46d1ede",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "6 · Homeostasis",
+   "file": "notebook/book2/06-homeostasis/homeostasis.json",
+   "steps": 6000,
+   "run": {
+    "steps": 6000,
+    "spikes": 629,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      129
+     ],
+     [
+      0,
+      0,
+      2,
+      500
+     ]
+    ],
+    "spikes_sha256": "206d1bb0c98e6d5fa806c9b7e3f5d86f68c8472d717295b98c507dff1a1f2842",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "7 · Competition",
+   "file": "notebook/book2/07-competition/competition.json",
+   "steps": 10000,
+   "run": {
+    "steps": 10000,
+    "spikes": 3268,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      90
+     ],
+     [
+      0,
+      0,
+      2,
+      720
+     ],
+     [
+      1,
+      0,
+      1,
+      2352
+     ],
+     [
+      1,
+      1,
+      1,
+      106
+     ]
+    ],
+    "spikes_sha256": "ea25d84adec64a1908b4b297e79536f6ac32b3eb16de822eb0d6c94144b22964",
+    "weights_sha256": "030ac17720b6e8acdfbb3590918e041bd4022d2a553be85951b796c99918abda",
+    "samples_sha256": "c48fd99a05a1214e6f0fbfd676498cd67f10c56f55148077f1bcafdd59020856",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "8 · Receptive fields",
+   "file": "notebook/book2/08-receptive-fields/fields.json",
+   "steps": 15000,
+   "inject": "notebook/book2/08-receptive-fields/pixels.csv",
+   "run": {
+    "steps": 15000,
+    "spikes": 607,
+    "populations": [
+     [
+      1,
+      0,
+      1,
+      607
+     ]
+    ],
+    "spikes_sha256": "e10c739fdbf51763dbf739a5d1892d5bd767854a833b18aef5a384ae434fe90e",
+    "weights_sha256": "ba3ac9fef0a9898806d607eb1dae22328fa9b60b90d8759ddef2956f99ae273c",
+    "samples_sha256": "aae31065e4e372034aa33a4bbdbe5554574e1efd3f67b4fb26f36bf551009486",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "9 · The third factor",
+   "file": "notebook/book2/09-third-factor/reward.json",
+   "steps": 1200,
+   "run": {
+    "steps": 1200,
+    "spikes": 18,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      6
+     ],
+     [
+      0,
+      0,
+      2,
+      6
+     ],
+     [
+      0,
+      0,
+      3,
+      6
+     ]
+    ],
+    "spikes_sha256": "31cb8ea6907bfcd5572bbf07c94911d7d33388755ee72f812b76d7171c9d2b54",
+    "weights_sha256": "6061dec721100ce7268d3ea9e3e3e1a47c8c947dcb26811ee0ec4c7854ea20a2",
+    "samples_sha256": "7545309bc402c106a7641af776e32d321ddc7493a0c733559282d3953b1eca90",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "10 · Pavlov's neuron",
+   "file": "notebook/book2/10-pavlov/pavlov.json",
+   "steps": 12000,
+   "run": {
+    "steps": 12000,
+    "spikes": 547,
+    "populations": [
+     [
+      1,
+      0,
+      1,
+      75
+     ],
+     [
+      0,
+      1,
+      1,
+      472
+     ]
+    ],
+    "spikes_sha256": "f0a6f0bff36cac872774445a9981d94e07c8ba02922dd603acb113a08d577371",
+    "weights_sha256": "041d71e1151012a1ed4fdf06114fef8e6a992dae2328d4d7ee1b0bb8e84b0b60",
+    "samples_sha256": "7757375f44f70452e47f6129c0fe3639f87c7d4555c270974e5f9bed062a4888",
+    "trials_sha256": "758ebcec39e7231bc8797b84bc539949a354fcf91e582d966fa22c4c672a38bc"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "11 · Two-armed bandit",
+   "file": "notebook/book2/11-bandit/bandit.json",
+   "steps": 20000,
+   "run": {
+    "steps": 20000,
+    "spikes": 104,
+    "populations": [
+     [
+      1,
+      0,
+      1,
+      73
+     ],
+     [
+      1,
+      1,
+      1,
+      31
+     ]
+    ],
+    "spikes_sha256": "04397b58c4aac659a5d3c3b551fc13e100ec59b4b63e8cf17d988f0073ead33f",
+    "weights_sha256": "21cae9e23348e661259c6a872a9aca59448df0c8fb93bff0e75dd16d4e71d5a0",
+    "samples_sha256": "f12d35f5d74edf418af8f7594f1f5a1054a40d841351d3f6be397286445f479d",
+    "trials_sha256": "2a23d7de1a9d91e86f31744a73eae72a9cbf469ec094dcbbd2eefd752545f224"
+   }
+  },
+  {
+   "group": "Notebook 2 · Learning",
+   "title": "12 · A sequence in the ring",
+   "file": "notebook/book2/12-sequence/sequence.json",
+   "steps": 4000,
+   "run": {
+    "steps": 4000,
+    "spikes": 5424,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      1360
+     ],
+     [
+      1,
+      0,
+      1,
+      1360
+     ],
+     [
+      0,
+      1,
+      1,
+      1352
+     ],
+     [
+      1,
+      1,
+      1,
+      1352
+     ]
+    ],
+    "spikes_sha256": "d2307456e943b4d49bfc9f9b76c3887495805f83308cab69edf8e63ec2164915",
+    "weights_sha256": "057a6443be0cfb1fb78961ad564cbb3ae532cc30effb91a9d9a8c4833b9fb125",
+    "samples_sha256": "6c17fabd94754add4564d2db9d50b1cddf046534d0af05b1cf41aed6fa316ee3",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "1 · A number becomes spikes",
+   "file": "notebook/book3/01-encodings/encodings.json",
+   "steps": 9000,
+   "run": {
+    "steps": 9000,
+    "spikes": 0,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "spikes_sha256": "93525ee132a5b2fa0e7c22319a5814ff00958ff2e602cc45776fd0ff3f285da0",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "2 · Spikes become action",
+   "file": "notebook/book3/02-action/action.json",
+   "steps": 7000,
+   "run": {
+    "steps": 7000,
+    "spikes": 1888,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      1136
+     ],
+     [
+      1,
+      1,
+      1,
+      752
+     ]
+    ],
+    "spikes_sha256": "0a8889bf0f2b8bcac02f5f75376f03313d349027472f80ea8e5e8e0c005315de",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "3 · Balancing by reflex",
+   "file": "notebook/book3/03-reflex/reflex.json",
+   "steps": 60000,
+   "run": {
+    "steps": 60000,
+    "spikes": 10034,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      5014
+     ],
+     [
+      1,
+      0,
+      1,
+      5020
+     ]
+    ],
+    "spikes_sha256": "32d50abdc88e6c792fbd94228a5cbfea7a5d58ed68ca387b91f6437039e09f4b",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "4 · The bug that seeks light",
+   "file": "notebook/book3/04-bug/bug.json",
+   "steps": 60000,
+   "run": {
+    "steps": 60000,
+    "spikes": 14284,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      8892
+     ],
+     [
+      1,
+      1,
+      1,
+      5392
+     ]
+    ],
+    "spikes_sha256": "f5fd636d79de7d8f54ff45cd8e713003655e426e81aa23232712918c8b4c9673",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "5 · The bug learns what is good",
+   "file": "notebook/book3/05-bug-learns/bug_learns.json",
+   "steps": 60000,
+   "run": {
+    "steps": 60000,
+    "spikes": 18044,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      10292
+     ],
+     [
+      1,
+      1,
+      1,
+      7752
+     ]
+    ],
+    "spikes_sha256": "d46dba58305cf759581c816409e6603c32dfb31b385ddea5c5b949a57b62c1a3",
+    "weights_sha256": "42a89d55a98109d9d4e56d143d5f19efe3c1e8ab8b6f5931117f4e19a1327b22",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "5 · The bug learns to shy from poison",
+   "file": "notebook/book3/05-bug-learns/bug_shy.json",
+   "steps": 240000,
+   "run": {
+    "steps": 240000,
+    "spikes": 56042,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      33466
+     ],
+     [
+      1,
+      1,
+      1,
+      22576
+     ]
+    ],
+    "spikes_sha256": "190cd342279903ffb317ae2abf1c7a4fcbcb12aca76101e9b81a4b19d86aa6dd",
+    "weights_sha256": "b71b384697ed23fece3c6e091e3166ae4aef166edbc4881b104a795774313f60",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "6 · Four legs: a walk",
+   "file": "notebook/book3/06-gait/walk.json",
+   "steps": 4000,
+   "run": {
+    "steps": 4000,
+    "spikes": 320,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      80
+     ],
+     [
+      1,
+      0,
+      1,
+      80
+     ],
+     [
+      0,
+      1,
+      1,
+      80
+     ],
+     [
+      1,
+      1,
+      1,
+      80
+     ]
+    ],
+    "spikes_sha256": "e601736ade836c7763f2de762debaa904b6b4871e379c92e9d885d3ad15e1f97",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "6 · Four legs: a trot",
+   "file": "notebook/book3/06-gait/trot.json",
+   "steps": 4000,
+   "run": {
+    "steps": 4000,
+    "spikes": 320,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      80
+     ],
+     [
+      1,
+      0,
+      1,
+      80
+     ],
+     [
+      0,
+      1,
+      1,
+      80
+     ],
+     [
+      1,
+      1,
+      1,
+      80
+     ]
+    ],
+    "spikes_sha256": "b9fd29fc3684f14241a0286f7cd04ba792fdbec803b34157ac9c9ed839c67d3d",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "6 · Four legs: a bound",
+   "file": "notebook/book3/06-gait/bound.json",
+   "steps": 4000,
+   "run": {
+    "steps": 4000,
+    "spikes": 320,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      80
+     ],
+     [
+      1,
+      0,
+      1,
+      80
+     ],
+     [
+      0,
+      1,
+      1,
+      80
+     ],
+     [
+      1,
+      1,
+      1,
+      80
+     ]
+    ],
+    "spikes_sha256": "29abab64d6e514d5cd9f17a7335dab5c7ad0bd8e994caa5122021f86cf681085",
+    "weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "7 · Reading digits",
+   "file": "notebook/book3/07-digits/digits.json",
+   "steps": 110000,
+   "run": {
+    "steps": 110000,
+    "spikes": 5108,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      5108
+     ]
+    ],
+    "spikes_sha256": "56d4e37b23e86fdcb2670c73528b1b777982717c35ec185d40d6f48b09ae6cf5",
+    "weights_sha256": "9887df24865e0342579f93e8dcbe86bb771640addf81e9372e6de1497a1d7308",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "7 · Reading digits that move",
+   "file": "notebook/book3/07-digits/digits_moved.json",
+   "steps": 110000,
+   "run": {
+    "steps": 110000,
+    "spikes": 3996,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      3996
+     ]
+    ],
+    "spikes_sha256": "c33cc39894c1548af41b39ee0e03dfed36d304285e5e50c239929e1e9e5c61a8",
+    "weights_sha256": "da02f892374d7c79c6ccdba627909df837168ee4abdb2b95724cca7c92097a3d",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "7 · Reading digits that move, two neurons a digit",
+   "file": "notebook/book3/07-digits/digits_two.json",
+   "steps": 190000,
+   "run": {
+    "steps": 190000,
+    "spikes": 9758,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      5248
+     ],
+     [
+      0,
+      1,
+      2,
+      4510
+     ]
+    ],
+    "spikes_sha256": "5813664555e3557477157f94ee74e32f53533af64a502737262fcf50c6ce8327",
+    "weights_sha256": "c6beb877f707928bff11a1bf80d15a9b0dc805fefee8fb8275f4b93eb65f4800",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "8 · The paddle game",
+   "file": "notebook/book3/08-paddle/paddle.json",
+   "steps": 120000,
+   "run": {
+    "steps": 120000,
+    "spikes": 55446,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      27559
+     ],
+     [
+      1,
+      1,
+      1,
+      27887
+     ]
+    ],
+    "spikes_sha256": "db53ef05b901d398a317e82445ced22cd4f5d9318a919bb2389c5e86f685670a",
+    "weights_sha256": "dbbe0758f8c7acdaadccc64625ddec9c2621d5da93105af096bba6e8e4ef55b3",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "8 · The paddle game, with an eye",
+   "file": "notebook/book3/08-paddle/paddle_eye.json",
+   "steps": 150000,
+   "run": {
+    "steps": 150000,
+    "spikes": 43208,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      21480
+     ],
+     [
+      1,
+      1,
+      1,
+      21728
+     ]
+    ],
+    "spikes_sha256": "7c45928b0481a7b04776fb8456fc7462253d51708ef01785d1561bf86563366b",
+    "weights_sha256": "d0b10a5b8a9f393670a67f22f791856d3077ad2f1ecb9e064397ac8521f2e041",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "8 · The paddle game, from two maps",
+   "file": "notebook/book3/08-paddle/paddle_places.json",
+   "steps": 150000,
+   "run": {
+    "steps": 150000,
+    "spikes": 62391,
+    "populations": [
+     [
+      0,
+      1,
+      1,
+      31017
+     ],
+     [
+      1,
+      1,
+      1,
+      31374
+     ]
+    ],
+    "spikes_sha256": "326c080c50b878bc78fa7b8c7177ae2a259490bcfda419699e54d65293cccef0",
+    "weights_sha256": "57456b560804684b1ef771c0385ce639f239a8ca773e4346abdab98624a5e6b5",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "9 · The pole, learned from its lean",
+   "file": "notebook/book3/09-pole/pole_lean.json",
+   "steps": 180000,
+   "run": {
+    "steps": 180000,
+    "spikes": 686047,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      343184
+     ],
+     [
+      1,
+      0,
+      1,
+      342863
+     ]
+    ],
+    "spikes_sha256": "7b648e2aca444965e846e1715e1427e2836c4f6e043dd10bdee3c2877bcded0f",
+    "weights_sha256": "ff824b59fc3d0765008cf41170452f5777c29e080af5bc64faccc6d40d784cd9",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "group": "Notebook 3 · Applications",
+   "title": "9 · The pole, learned",
+   "file": "notebook/book3/09-pole/pole_learns.json",
+   "steps": 180000,
+   "run": {
+    "steps": 180000,
+    "spikes": 128116,
+    "populations": [
+     [
+      0,
+      0,
+      1,
+      64134
+     ],
+     [
+      1,
+      0,
+      1,
+      63982
+     ]
+    ],
+    "spikes_sha256": "be9a6e248d55e61ff59a9c4b7c7758ede6a044509ee8d5bb147abfbd56602188",
+    "weights_sha256": "33149f97e042471edb6ca4356212e1bad3dd81fb797459a139f1deed0a383f16",
+    "samples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trials_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  }
+ ]
+}

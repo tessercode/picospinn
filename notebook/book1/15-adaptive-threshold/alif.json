@@ -1,0 +1,64 @@
+{
+ "id": 215,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "Adaptive threshold: two LIF neurons with the same input (current 0.08). A's threshold jumps by 0.3 at every spike and relaxes back with tau 100 ms, so A starts fast and settles to half the rate of the plain LIF neuron P.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "P",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "A",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1,
+   "model": {
+    "type": "alif",
+    "tau_a": 100,
+    "da": 0.3
+   }
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "P",
+   "kind": "current",
+   "at": 50,
+   "until": 550,
+   "weight": 0.08
+  },
+  {
+   "pop": "A",
+   "kind": "current",
+   "at": 50,
+   "until": 550,
+   "weight": 0.08
+  }
+ ],
+ "probes": [
+  {
+   "pop": "P"
+  },
+  {
+   "pop": "A"
+  }
+ ]
+}

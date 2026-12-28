@@ -1,0 +1,91 @@
+{
+  "id": 2,
+  "dims": [
+    2,
+    2
+  ],
+  "lif": {
+    "v_rest": 0.0,
+    "v_reset": 0.0,
+    "v_th": 1.0,
+    "decay": 0.951229,
+    "refrac": 5
+  },
+  "populations": [
+    {
+      "name": "ring00",
+      "at": [
+        0,
+        0
+      ],
+      "pop": 1,
+      "n": 32
+    },
+    {
+      "name": "ring10",
+      "at": [
+        1,
+        0
+      ],
+      "pop": 1,
+      "n": 32
+    },
+    {
+      "name": "ring11",
+      "at": [
+        1,
+        1
+      ],
+      "pop": 1,
+      "n": 32
+    },
+    {
+      "name": "ring01",
+      "at": [
+        0,
+        1
+      ],
+      "pop": 1,
+      "n": 32
+    }
+  ],
+  "projections": [
+    {
+      "from": "ring00",
+      "to": "ring10",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 20
+    },
+    {
+      "from": "ring10",
+      "to": "ring11",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 20
+    },
+    {
+      "from": "ring11",
+      "to": "ring01",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 20
+    },
+    {
+      "from": "ring01",
+      "to": "ring00",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 20
+    }
+  ],
+  "stimuli": [
+    {
+      "pop": "ring00",
+      "at": 0,
+      "period": 0,
+      "weight": 2.0
+    }
+  ],
+  "_comment": "The same ring with a 20-step delay: 21 steps per hop, 84-step lap (about 12 laps a second)."
+}

@@ -1,0 +1,123 @@
+{
+ "id": 322,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "Learned inhibition: a projection that learns with a \"w_min\" below 0, so that each synapse lies between -0.4 and 0.4 and learning can take it across zero. GO on node (0,0) fires every 50 ms, 3 ms before OUT on node (1,0) is made to fire: its synapses onto OUT come before OUT's spikes, grow, and end up exciting. NOISE on node (0,1) fires at random: its synapses weaken more than they grow (a larger a_minus, over a longer tau_minus), and end up inhibiting. Both start at 0 (g = 0.5, the middle of the range). Weight probes follow one synapse of each.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "GO",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 8
+  },
+  {
+   "name": "NOISE",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 8
+  },
+  {
+   "name": "OUT",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 4
+  }
+ ],
+ "projections": [
+  {
+   "from": "GO",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.4,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.03,
+    "a_minus": 0.035,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "bounds": "soft",
+    "init": 0.5,
+    "w_min": -0.4
+   }
+  },
+  {
+   "from": "NOISE",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.4,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.02,
+    "a_minus": 0.06,
+    "tau_plus": 20,
+    "tau_minus": 40,
+    "bounds": "soft",
+    "init": 0.5,
+    "w_min": -0.4
+   }
+  }
+ ],
+ "learning": {
+  "until": 4000
+ },
+ "stimuli": [
+  {
+   "pop": "GO",
+   "kind": "pulse",
+   "at": 10,
+   "period": 50,
+   "weight": 2.0
+  },
+  {
+   "pop": "OUT",
+   "kind": "pulse",
+   "at": 13,
+   "period": 50,
+   "weight": 2.0
+  },
+  {
+   "pop": "NOISE",
+   "kind": "poisson",
+   "rate_hz": 30,
+   "weight": 2.0
+  }
+ ],
+ "weight_probes": [
+  {
+   "projection": 0,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  },
+  {
+   "projection": 1,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "OUT",
+   "neuron": 0
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": 501,
+ "dims": [
+  2,
+  2
+ ],
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "_about": "A bug with two eyes and two motors in a square arena. Each eye drives the motor on the other side, so the side that sees more light is pushed harder from behind: it turns to the light and runs at it.",
+ "external_populations": [
+  {"name": "EYE_L", "at": [0, 0], "pop": 1, "n": 8, "channel": 0},
+  {"name": "EYE_R", "at": [1, 0], "pop": 1, "n": 8, "channel": 1}
+ ],
+ "populations": [
+  {"name": "LEFT", "at": [0, 1], "pop": 1, "n": 8},
+  {"name": "RIGHT", "at": [1, 1], "pop": 1, "n": 8}
+ ],
+ "projections": [
+  {"from": "EYE_L", "to": "RIGHT", "conn": "all_to_all", "weight": 0.25, "delay": 1},
+  {"from": "EYE_R", "to": "LEFT", "conn": "all_to_all", "weight": 0.25, "delay": 1}
+ ],
+ "stimuli": [
+  {"pop": "LEFT", "kind": "poisson", "rate_hz": 4.0, "weight": 1.2}
+ ],
+ "world": {
+  "type": "arena",
+  "outputs": [
+   "LEFT",
+   "RIGHT"
+  ],
+  "seed": 1,
+  "rate_hz": 100,
+  "speed": 0.004,
+  "turn": 0.004,
+  "reach": 0.12,
+  "falloff": 1.0,
+  "eye_deg": 40,
+  "filter_shift": 4,
+  "episodes": {
+   "pause": 0,
+   "reward": 1.0,
+   "max_steps": 8000
+  }
+ }
+}

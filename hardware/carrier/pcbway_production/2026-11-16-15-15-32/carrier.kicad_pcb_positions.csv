@@ -1,0 +1,127 @@
+﻿pos_x,pos_y,rotation,side,designator,mpn,pack,footprint,value,mount_type
+41.35,-110.4,0.0,top,C1,,,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,100n,smt
+72.3,-114.3,90.0,top,C2,,,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1u,smt
+75.3,-114.3,90.0,top,C3,,,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1u,smt
+72.3,-119.3,90.0,top,C4,,,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,10u,smt
+72.3,-109.3,90.0,top,C5,,,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,100n,smt
+75.3,-119.3,90.0,top,C6,,,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,10u,smt
+59.5,-114.3,0.0,top,D1,,,D_SMA_Handsoldering,SS14,smt
+59.5,-109.3,0.0,top,D2,,,D_SMA_Handsoldering,SS14,smt
+56.5,-104.0,0.0,top,D3,,,LED_D3.0mm,red OVP,tht
+62.0,-104.0,0.0,top,D4,,,LED_D3.0mm,red FAULT,tht
+67.5,-104.0,0.0,top,D5,,,LED_D3.0mm,green NODES ON,tht
+66.5,-119.3,0.0,top,F1,,,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,0.5A hold,smt
+16.29,-77.81,90.0,top,F2,,,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,0.5A hold or 0R,smt
+77.81,-83.37,180.0,top,F3,,,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,0.5A hold or 0R,smt
+21.85,-16.29,0.0,top,F4,,,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,0.5A hold or 0R,smt
+83.37,-21.85,-90.0,top,F5,,,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,0.5A hold or 0R,smt
+56.5,-125.4,0.0,top,J1,,,Bench_5V_In_Header_1x02,BENCH 5V,tht
+93.25,-38.4,0.0,top,J10,,,IDC-Header_2x10_P2.54mm_Vertical,Edge E,tht
+5.25,-38.4,0.0,top,J11,,,IDC-Header_2x10_P2.54mm_Vertical,Edge W,tht
+56.5,-118.8,90.0,top,J2,,,PinHeader_1x03_P2.54mm_Vertical,SEL: BENCH | PD,tht
+6.0,-71.0,0.0,top,J3,,,PinHeader_1x07_P2.54mm_Vertical,APP: 3V3 GND A0 A1 A2 SCL SDA,tht
+38.5,-52.66,90.0,top,J4,,,Feather_SWD_JST-SH_Header_1x03,"SWD (0,0)",tht
+52.66,-61.16,180.0,top,J5,,,Feather_SWD_JST-SH_Header_1x03,"SWD (1,0)",tht
+47.0,-38.5,0.0,top,J6,,,Feather_SWD_JST-SH_Header_1x03,"SWD (0,1)",tht
+61.16,-47.0,-90.0,top,J7,,,Feather_SWD_JST-SH_Header_1x03,"SWD (1,1)",tht
+38.4,-6.75,90.0,top,J8,,,IDC-Header_2x10_P2.54mm_Vertical,Edge N,tht
+38.4,-94.25,90.0,top,J9,,,IDC-Header_2x10_P2.54mm_Vertical,Edge S,tht
+29.29,-78.31,180.0,top,R1,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+29.29,-43.21,180.0,top,R10,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+24.49,-78.31,180.0,top,R11,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+24.49,-74.41,180.0,top,R12,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+24.49,-70.51,180.0,top,R13,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+24.49,-66.61,180.0,top,R14,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+24.49,-62.71,180.0,top,R15,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+24.49,-58.81,180.0,top,R16,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+78.31,-70.37,-90.0,top,R17,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+74.41,-70.37,-90.0,top,R18,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+70.51,-70.37,-90.0,top,R19,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+29.29,-74.41,180.0,top,R2,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+66.61,-70.37,-90.0,top,R20,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+62.71,-70.37,-90.0,top,R21,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+58.81,-70.37,-90.0,top,R22,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+54.91,-70.37,-90.0,top,R23,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+51.01,-70.37,-90.0,top,R24,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+47.11,-70.37,-90.0,top,R25,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+43.21,-70.37,-90.0,top,R26,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+78.31,-75.17,-90.0,top,R27,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+74.41,-75.17,-90.0,top,R28,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+70.51,-75.17,-90.0,top,R29,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+29.29,-70.51,180.0,top,R3,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+66.61,-75.17,-90.0,top,R30,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+62.71,-75.17,-90.0,top,R31,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+58.81,-75.17,-90.0,top,R32,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+21.35,-29.29,90.0,top,R33,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+25.25,-29.29,90.0,top,R34,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+29.15,-29.29,90.0,top,R35,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+33.05,-29.29,90.0,top,R36,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+36.95,-29.29,90.0,top,R37,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+40.85,-29.29,90.0,top,R38,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+44.75,-29.29,90.0,top,R39,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+29.29,-66.61,180.0,top,R4,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+48.65,-29.29,90.0,top,R40,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+52.55,-29.29,90.0,top,R41,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+56.45,-29.29,90.0,top,R42,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+21.35,-24.49,90.0,top,R43,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+25.25,-24.49,90.0,top,R44,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+29.15,-24.49,90.0,top,R45,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+33.05,-24.49,90.0,top,R46,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+36.95,-24.49,90.0,top,R47,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+40.85,-24.49,90.0,top,R48,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+70.37,-21.35,0.0,top,R49,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+29.29,-62.71,180.0,top,R5,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+70.37,-25.25,0.0,top,R50,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+70.37,-29.15,0.0,top,R51,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+70.37,-33.05,0.0,top,R52,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+70.37,-36.95,0.0,top,R53,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+70.37,-40.85,0.0,top,R54,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+70.37,-44.75,0.0,top,R55,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+70.37,-48.65,0.0,top,R56,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+70.37,-52.55,0.0,top,R57,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+70.37,-56.45,0.0,top,R58,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+75.17,-21.35,0.0,top,R59,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+29.29,-58.81,180.0,top,R6,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+75.17,-25.25,0.0,top,R60,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+75.17,-29.15,0.0,top,R61,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+75.17,-33.05,0.0,top,R62,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+75.17,-36.95,0.0,top,R63,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+75.17,-40.85,0.0,top,R64,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+24.49,-54.91,180.0,top,R65,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+24.49,-51.01,180.0,top,R66,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+54.91,-75.17,-90.0,top,R67,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+51.01,-75.17,-90.0,top,R68,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+44.75,-24.49,90.0,top,R69,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+29.29,-54.91,180.0,top,R7,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+48.65,-24.49,90.0,top,R70,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+75.17,-44.75,0.0,top,R71,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+75.17,-48.65,0.0,top,R72,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+10.85,-121.2,90.0,top,R73,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+14.75,-121.2,90.0,top,R74,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+18.65,-121.2,90.0,top,R75,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+22.55,-121.2,90.0,top,R76,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+26.45,-121.2,90.0,top,R77,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+30.35,-121.2,90.0,top,R78,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+34.25,-121.2,90.0,top,R79,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100k,smt
+29.29,-51.01,180.0,top,R8,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+10.85,-116.4,90.0,top,R80,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,100R,smt
+14.75,-116.4,90.0,top,R81,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+18.65,-116.4,90.0,top,R82,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,10k,smt
+22.55,-116.4,90.0,top,R83,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+26.45,-116.4,90.0,top,R84,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+30.35,-116.4,90.0,top,R85,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+34.25,-116.4,90.0,top,R86,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,33R,smt
+64.0,-125.0,90.0,top,R87,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,2.2k,smt
+67.0,-125.0,90.0,top,R88,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,68k,smt
+70.0,-125.0,90.0,top,R89,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1k,smt
+29.29,-47.11,180.0,top,R9,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,4.7k,smt
+73.0,-125.0,90.0,top,R90,,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,2.2k,smt
+34.09,-80.81,90.0,top,U1,,,Feather_Socket_1x16_1x12,"Feather RP2350 node (0,0)",tht
+80.81,-65.57,180.0,top,U2,,,Feather_Socket_1x16_1x12,"Feather RP2350 node (1,0)",tht
+18.85,-34.09,0.0,top,U3,,,Feather_Socket_1x16_1x12,"Feather RP2350 node (0,1)",tht
+65.57,-18.85,-90.0,top,U4,,,Feather_Socket_1x16_1x12,"Feather RP2350 node (1,1)",tht
+8.35,-126.0,0.0,top,U5,,,Feather_Socket_1x16_1x12,Feather RP2350 tile controller,tht
+41.35,-116.4,0.0,top,U6,,,SOIC-14_3.9x8.7mm_P1.27mm,74HC126,smt
+95.46,-108.5,180.0,top,U7,,,Adafruit_5807_HUSB238_Breakout,Adafruit #5807 (5V jumper),tht
+68.0,-114.3,0.0,top,U8,,,TSOP-5_1.65x3.05mm_P0.95mm,NCP361SNT1G,smt
+68.0,-109.3,0.0,top,U9,,,SOT-23-6,TPS2553DBVR,smt

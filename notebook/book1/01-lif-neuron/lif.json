@@ -1,0 +1,47 @@
+{
+ "id": 201,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "One leaky integrate-and-fire neuron N fed two current steps: 0.03 (too weak: N charges toward 0.6 and stays there) and 0.08 (strong enough: N fires regularly).",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "N",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "N",
+   "kind": "current",
+   "at": 50,
+   "until": 250,
+   "weight": 0.03
+  },
+  {
+   "pop": "N",
+   "kind": "current",
+   "at": 300,
+   "until": 500,
+   "weight": 0.08
+  }
+ ],
+ "probes": [
+  {
+   "pop": "N"
+  }
+ ]
+}

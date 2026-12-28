@@ -1,0 +1,63 @@
+{
+ "id": 606,
+ "_about": "A cart on a track with a pole hinged on top, and a network wired by hand to keep the pole up. Eight populations say how far the pole leans and how fast it is falling, where the cart is and how fast it moves, one for each direction of each. Each pushes the cart the way that mends what it reports.",
+ "dims": [
+  2,
+  2
+ ],
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {"name": "L", "at": [0, 0], "pop": 1, "n": 32},
+  {"name": "R", "at": [1, 0], "pop": 1, "n": 32}
+ ],
+ "external_populations": [
+  {"name": "theta+", "at": [0, 0], "pop": 1, "n": 8, "channel": 0},
+  {"name": "theta-", "at": [0, 0], "pop": 2, "n": 8, "channel": 1},
+  {"name": "theta_dot+", "at": [1, 0], "pop": 1, "n": 8, "channel": 2},
+  {"name": "theta_dot-", "at": [1, 0], "pop": 2, "n": 8, "channel": 3},
+  {"name": "x+", "at": [0, 1], "pop": 1, "n": 8, "channel": 4},
+  {"name": "x-", "at": [0, 1], "pop": 2, "n": 8, "channel": 5},
+  {"name": "x_dot+", "at": [1, 1], "pop": 1, "n": 8, "channel": 6},
+  {"name": "x_dot-", "at": [1, 1], "pop": 2, "n": 8, "channel": 7}
+ ],
+ "projections": [
+  {"from": "theta+", "to": "R", "conn": "all_to_all", "weight": 0.18596, "delay": 1},
+  {"from": "theta+", "to": "L", "conn": "all_to_all", "weight": -0.18596, "delay": 1},
+  {"from": "theta-", "to": "L", "conn": "all_to_all", "weight": 0.18596, "delay": 1},
+  {"from": "theta-", "to": "R", "conn": "all_to_all", "weight": -0.18596, "delay": 1},
+  {"from": "theta_dot+", "to": "R", "conn": "all_to_all", "weight": 0.25613, "delay": 1},
+  {"from": "theta_dot+", "to": "L", "conn": "all_to_all", "weight": -0.25613, "delay": 1},
+  {"from": "theta_dot-", "to": "L", "conn": "all_to_all", "weight": 0.25613, "delay": 1},
+  {"from": "theta_dot-", "to": "R", "conn": "all_to_all", "weight": -0.25613, "delay": 1},
+  {"from": "x+", "to": "R", "conn": "all_to_all", "weight": 0.10603, "delay": 1},
+  {"from": "x+", "to": "L", "conn": "all_to_all", "weight": -0.10603, "delay": 1},
+  {"from": "x-", "to": "L", "conn": "all_to_all", "weight": 0.10603, "delay": 1},
+  {"from": "x-", "to": "R", "conn": "all_to_all", "weight": -0.10603, "delay": 1},
+  {"from": "x_dot+", "to": "R", "conn": "all_to_all", "weight": 0.11029, "delay": 1},
+  {"from": "x_dot+", "to": "L", "conn": "all_to_all", "weight": -0.11029, "delay": 1},
+  {"from": "x_dot-", "to": "L", "conn": "all_to_all", "weight": 0.11029, "delay": 1},
+  {"from": "x_dot-", "to": "R", "conn": "all_to_all", "weight": -0.11029, "delay": 1}
+ ],
+ "stimuli": [
+  {"pop": "L", "kind": "poisson", "rate_hz": 300, "weight": 0.06421},
+  {"pop": "R", "kind": "poisson", "rate_hz": 300, "weight": 0.06421}
+ ],
+ "environment": {
+  "type": "cartpole",
+  "scheme": "signed",
+  "left": "L",
+  "right": "R",
+  "rate_hz": 200,
+  "force_max": 10.0,
+  "latency_in": 2,
+  "latency_out": 2,
+  "filter_shift": 3,
+  "seed": 1
+ }
+}

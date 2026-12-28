@@ -1,0 +1,522 @@
+{
+"C1": {
+"footprint": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+"value": "100n"
+},
+"C2": {
+"footprint": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+"value": "1u"
+},
+"C3": {
+"footprint": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+"value": "1u"
+},
+"C4": {
+"footprint": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+"value": "10u"
+},
+"C5": {
+"footprint": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+"value": "100n"
+},
+"C6": {
+"footprint": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+"value": "10u"
+},
+"D1": {
+"footprint": "Diode_SMD:D_SMA_Handsoldering",
+"value": "SS14"
+},
+"D2": {
+"footprint": "Diode_SMD:D_SMA_Handsoldering",
+"value": "SS14"
+},
+"D3": {
+"footprint": "LED_THT:LED_D3.0mm",
+"value": "red OVP"
+},
+"D4": {
+"footprint": "LED_THT:LED_D3.0mm",
+"value": "red FAULT"
+},
+"D5": {
+"footprint": "LED_THT:LED_D3.0mm",
+"value": "green NODES ON"
+},
+"F1": {
+"footprint": "Fuse:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder",
+"value": "0.5A hold"
+},
+"F2": {
+"footprint": "Fuse:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder",
+"value": "0.5A hold or 0R"
+},
+"F3": {
+"footprint": "Fuse:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder",
+"value": "0.5A hold or 0R"
+},
+"F4": {
+"footprint": "Fuse:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder",
+"value": "0.5A hold or 0R"
+},
+"F5": {
+"footprint": "Fuse:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder",
+"value": "0.5A hold or 0R"
+},
+"H1": {
+"footprint": "MountingHole:MountingHole_3.2mm_M3",
+"value": "M3"
+},
+"H2": {
+"footprint": "MountingHole:MountingHole_3.2mm_M3",
+"value": "M3"
+},
+"H3": {
+"footprint": "MountingHole:MountingHole_3.2mm_M3",
+"value": "M3"
+},
+"H4": {
+"footprint": "MountingHole:MountingHole_3.2mm_M3",
+"value": "M3"
+},
+"J1": {
+"footprint": "PicoSpinn:Bench_5V_In_Header_1x02",
+"value": "BENCH 5V"
+},
+"J10": {
+"footprint": "Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical",
+"value": "Edge E"
+},
+"J11": {
+"footprint": "Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical",
+"value": "Edge W"
+},
+"J2": {
+"footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+"value": "SEL: BENCH | PD"
+},
+"J3": {
+"footprint": "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical",
+"value": "APP: 3V3 GND A0 A1 A2 SCL SDA"
+},
+"J4": {
+"footprint": "PicoSpinn:Feather_SWD_JST-SH_Header_1x03",
+"value": "SWD (0,0)"
+},
+"J5": {
+"footprint": "PicoSpinn:Feather_SWD_JST-SH_Header_1x03",
+"value": "SWD (1,0)"
+},
+"J6": {
+"footprint": "PicoSpinn:Feather_SWD_JST-SH_Header_1x03",
+"value": "SWD (0,1)"
+},
+"J7": {
+"footprint": "PicoSpinn:Feather_SWD_JST-SH_Header_1x03",
+"value": "SWD (1,1)"
+},
+"J8": {
+"footprint": "Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical",
+"value": "Edge N"
+},
+"J9": {
+"footprint": "Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical",
+"value": "Edge S"
+},
+"R1": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R10": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R11": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R12": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R13": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R14": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R15": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R16": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R17": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R18": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R19": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R2": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R20": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R21": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R22": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R23": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R24": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R25": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R26": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R27": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R28": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R29": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R3": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R30": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R31": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R32": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R33": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R34": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R35": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R36": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R37": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R38": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R39": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R4": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R40": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R41": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R42": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R43": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R44": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R45": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R46": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R47": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R48": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R49": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R5": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R50": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R51": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R52": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R53": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R54": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R55": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R56": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R57": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R58": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R59": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R6": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R60": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R61": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R62": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R63": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R64": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R65": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R66": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R67": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R68": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R69": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R7": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R70": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R71": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R72": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R73": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R74": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R75": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R76": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R77": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R78": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R79": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100k"
+},
+"R8": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R80": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "100R"
+},
+"R81": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R82": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "10k"
+},
+"R83": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R84": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R85": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R86": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "33R"
+},
+"R87": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "2.2k"
+},
+"R88": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "68k"
+},
+"R89": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "1k"
+},
+"R9": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "4.7k"
+},
+"R90": {
+"footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+"value": "2.2k"
+},
+"U1": {
+"footprint": "PicoSpinn:Feather_Socket_1x16_1x12",
+"value": "Feather RP2350 node (0,0)"
+},
+"U2": {
+"footprint": "PicoSpinn:Feather_Socket_1x16_1x12",
+"value": "Feather RP2350 node (1,0)"
+},
+"U3": {
+"footprint": "PicoSpinn:Feather_Socket_1x16_1x12",
+"value": "Feather RP2350 node (0,1)"
+},
+"U4": {
+"footprint": "PicoSpinn:Feather_Socket_1x16_1x12",
+"value": "Feather RP2350 node (1,1)"
+},
+"U5": {
+"footprint": "PicoSpinn:Feather_Socket_1x16_1x12",
+"value": "Feather RP2350 tile controller"
+},
+"U6": {
+"footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+"value": "74HC126"
+},
+"U7": {
+"footprint": "PicoSpinn:Adafruit_5807_HUSB238_Breakout",
+"value": "Adafruit #5807 (5V jumper)"
+},
+"U8": {
+"footprint": "Package_SO:TSOP-5_1.65x3.05mm_P0.95mm",
+"value": "NCP361SNT1G"
+},
+"U9": {
+"footprint": "Package_TO_SOT_SMD:SOT-23-6",
+"value": "TPS2553DBVR"
+}
+}

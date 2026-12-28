@@ -1,0 +1,19 @@
+{
+ "id": 761,
+ "dims": [2, 2],
+ "_about": "The smallest live world (docs/24, I2): two NIB channels, each driving a population one to one, whose counts go back to the NIB as its two actuator outputs. Events come from tools/nib/fake.py (the host) until there is a NIB.",
+ "lif": {"v_rest": 0.0, "v_reset": 0.0, "v_th": 1.0, "tau": 20, "refrac": 2},
+ "external_populations": [
+  {"name": "SENSE_A", "at": [0, 0], "pop": 1, "n": 8, "channel": 0},
+  {"name": "SENSE_B", "at": [1, 0], "pop": 1, "n": 4, "channel": 1}
+ ],
+ "populations": [
+  {"name": "OUT_A", "at": [1, 1], "pop": 1, "n": 8},
+  {"name": "OUT_B", "at": [0, 1], "pop": 1, "n": 4}
+ ],
+ "projections": [
+  {"from": "SENSE_A", "to": "OUT_A", "conn": "one_to_one", "weight": 1.5, "delay": 1},
+  {"from": "SENSE_B", "to": "OUT_B", "conn": "one_to_one", "weight": 1.5, "delay": 3}
+ ],
+ "world": {"type": "live", "outputs": ["OUT_A", "OUT_B"]}
+}

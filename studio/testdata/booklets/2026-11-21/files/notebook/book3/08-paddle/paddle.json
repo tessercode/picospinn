@@ -1,0 +1,57 @@
+{
+ "id": 503,
+ "dims": [
+  2,
+  2
+ ],
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "_about": "A ball falls down a strip and a paddle on the floor has to be under it when it lands. The inputs are which side of the paddle the ball is on. Every synapse from them to the two motors starts the same and waits for a reward.",
+ "external_populations": [
+  {"name": "BALL_RIGHT", "at": [0, 0], "pop": 1, "n": 8, "channel": 2},
+  {"name": "BALL_LEFT", "at": [1, 0], "pop": 1, "n": 8, "channel": 3}
+ ],
+ "populations": [
+  {"name": "LEFT", "at": [0, 1], "pop": 1, "n": 8},
+  {"name": "RIGHT", "at": [1, 1], "pop": 1, "n": 8}
+ ],
+ "projections": [
+  {"from": "BALL_RIGHT", "to": "LEFT", "conn": "all_to_all", "weight": 0.3, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.0005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "BALL_RIGHT", "to": "RIGHT", "conn": "all_to_all", "weight": 0.3, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.0005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "BALL_LEFT", "to": "LEFT", "conn": "all_to_all", "weight": 0.3, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.0005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}},
+  {"from": "BALL_LEFT", "to": "RIGHT", "conn": "all_to_all", "weight": 0.3, "delay": 1, "plasticity": {"rule": "stdp", "a_plus": 0.0005, "a_minus": 0.0, "tau_plus": 20, "tau_minus": 20, "init": 0.5, "bounds": "soft", "reward": {"tau_e": 100}}}
+ ],
+ "stimuli": [
+  {"pop": "LEFT", "kind": "poisson", "rate_hz": 8.0, "weight": 1.2},
+  {"pop": "RIGHT", "kind": "poisson", "rate_hz": 8.0, "weight": 1.2}
+ ],
+ "world": {
+  "type": "paddle",
+  "outputs": [
+   "LEFT",
+   "RIGHT"
+  ],
+  "seed": 1,
+  "rate_hz": 100,
+  "fall_steps": 600,
+  "speed": 0.003,
+  "half_width": 0.1,
+  "drift": 0.0003,
+  "filter_shift": 4,
+  "episodes": {
+   "pause": 100
+  },
+  "sides": {
+   "every": 20,
+   "gain": 0.3
+  }
+ },
+ "learning": {
+  "until": 115000
+ }
+}

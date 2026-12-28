@@ -1,0 +1,60 @@
+{
+ "id": 211,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "Two Izhikevich neurons, same input current (10 from 50 to 550 ms): regular spiking (RS) adapts, slowing down; fast spiking (FS) keeps a high steady rate.",
+ "populations": [
+  {
+   "name": "RS",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1,
+   "model": {
+    "type": "izhikevich",
+    "preset": "RS"
+   }
+  },
+  {
+   "name": "FS",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1,
+   "model": {
+    "type": "izhikevich",
+    "preset": "FS"
+   }
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "RS",
+   "kind": "current",
+   "at": 50,
+   "until": 550,
+   "weight": 10
+  },
+  {
+   "pop": "FS",
+   "kind": "current",
+   "at": 50,
+   "until": 550,
+   "weight": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "RS"
+  },
+  {
+   "pop": "FS"
+  }
+ ]
+}

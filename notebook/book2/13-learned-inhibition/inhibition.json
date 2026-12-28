@@ -1,0 +1,140 @@
+{
+ "id": 413,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "Learned inhibition. OUT answers the BELL: eight inputs with a fixed weight. On every second trial the LIGHT comes on with the BELL, and an answer then is punished 25 steps later. The LIGHT's synapses have a range that crosses zero (\"weight\": 0.25, \"w_min\": -0.25): they start by helping a little (g = 0.7, a weight of +0.1), each punishment takes them down, and they stop only when the LIGHT inhibits enough for OUT to stay silent. Learning stops at step 5000. Then the test: the TONE alone at step 5200 makes OUT fire; the TONE with the LIGHT at step 5400 does not.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "BELL",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 8
+  },
+  {
+   "name": "LIGHT",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 8
+  },
+  {
+   "name": "OUT",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "TONE",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 8
+  }
+ ],
+ "projections": [
+  {
+   "from": "BELL",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.25,
+   "delay": 1
+  },
+  {
+   "from": "LIGHT",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.25,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.08,
+    "a_minus": 0.08,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.7,
+    "w_min": -0.25,
+    "reward": {
+     "tau_e": 50
+    }
+   }
+  },
+  {
+   "from": "TONE",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.25,
+   "delay": 1
+  }
+ ],
+ "learning": {
+  "until": 5000
+ },
+ "stimuli": [
+  {
+   "pop": "BELL",
+   "at": 100,
+   "period": 200,
+   "weight": 2.0
+  },
+  {
+   "pop": "LIGHT",
+   "at": 300,
+   "period": 400,
+   "weight": 2.0
+  },
+  {
+   "pop": "OUT",
+   "kind": "reward",
+   "at": 325,
+   "period": 400,
+   "weight": -1.0
+  },
+  {
+   "pop": "TONE",
+   "at": 5200,
+   "weight": 2.0
+  },
+  {
+   "pop": "TONE",
+   "at": 5400,
+   "weight": 2.0
+  },
+  {
+   "pop": "LIGHT",
+   "at": 5400,
+   "weight": 2.0
+  }
+ ],
+ "weight_probes": [
+  {
+   "projection": 1,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "OUT",
+   "neuron": 0
+  }
+ ]
+}

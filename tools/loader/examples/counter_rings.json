@@ -1,0 +1,161 @@
+{
+  "id": 3,
+  "dims": [
+    2,
+    2
+  ],
+  "lif": {
+    "v_rest": 0.0,
+    "v_reset": 0.0,
+    "v_th": 1.0,
+    "decay": 0.951229,
+    "refrac": 5
+  },
+  "populations": [
+    {
+      "name": "cw00",
+      "at": [
+        0,
+        0
+      ],
+      "pop": 1,
+      "n": 32
+    },
+    {
+      "name": "ccw00",
+      "at": [
+        0,
+        0
+      ],
+      "pop": 2,
+      "n": 32
+    },
+    {
+      "name": "cw10",
+      "at": [
+        1,
+        0
+      ],
+      "pop": 1,
+      "n": 32
+    },
+    {
+      "name": "ccw10",
+      "at": [
+        1,
+        0
+      ],
+      "pop": 2,
+      "n": 32
+    },
+    {
+      "name": "cw11",
+      "at": [
+        1,
+        1
+      ],
+      "pop": 1,
+      "n": 32
+    },
+    {
+      "name": "ccw11",
+      "at": [
+        1,
+        1
+      ],
+      "pop": 2,
+      "n": 32
+    },
+    {
+      "name": "cw01",
+      "at": [
+        0,
+        1
+      ],
+      "pop": 1,
+      "n": 32
+    },
+    {
+      "name": "ccw01",
+      "at": [
+        0,
+        1
+      ],
+      "pop": 2,
+      "n": 32
+    }
+  ],
+  "projections": [
+    {
+      "from": "cw00",
+      "to": "cw10",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 125
+    },
+    {
+      "from": "ccw00",
+      "to": "ccw01",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 80
+    },
+    {
+      "from": "cw10",
+      "to": "cw11",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 125
+    },
+    {
+      "from": "ccw10",
+      "to": "ccw00",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 80
+    },
+    {
+      "from": "cw11",
+      "to": "cw01",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 125
+    },
+    {
+      "from": "ccw11",
+      "to": "ccw10",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 80
+    },
+    {
+      "from": "cw01",
+      "to": "cw00",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 125
+    },
+    {
+      "from": "ccw01",
+      "to": "ccw11",
+      "conn": "all_to_all",
+      "weight": 0.1,
+      "delay": 80
+    }
+  ],
+  "stimuli": [
+    {
+      "pop": "cw00",
+      "at": 0,
+      "period": 0,
+      "weight": 2.0
+    },
+    {
+      "pop": "ccw00",
+      "at": 0,
+      "period": 0,
+      "weight": 2.0
+    }
+  ],
+  "_comment": "Two rings sharing the nodes: pop 1 goes clockwise with 126 steps per hop, pop 2 anticlockwise with 81. Two populations per node; the routing tables carry both."
+}

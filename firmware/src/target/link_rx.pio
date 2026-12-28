@@ -1,0 +1,59 @@
+; SPDX-License-Identifier: Apache-2.0
+; Copyright 2026 Lucas S. Hindman
+; PicoSpinn link receiver (one program, one state machine per port).
+; RP2350 only: uses WAIT JMPPIN (PIO version 1).
+;
+;   IN pin  = DI (data in)
+;   JMP pin = CI (clock in), set per state machine in EXECCTRL
+;   OSR     = timeout loop count, preloaded by the CPU (2 SM cycles per count)
+;   Y       = bit counter for the current packet (counts down from 0xFFFFFFFF)
+;
+; Samples DI on each rising edge of CI into the ISR, LSB first, with autopush
+; every 32 bits, so the words match ps_packet_to_bitstream(). When CI stays low
+; longer than the timeout the packet has ended: it pushes the partial last word
+; (its bits in [31:32-k], the rest zero), then a marker 0xFFFFFFFF - nbits.
+; A 40-bit spike is 3 FIFO words (was 41 with one word per bit): the router
+; core parses whole words, and the marker still gives the exact bit count.
+.program link_rx
+.pio_version 1
+.wrap_target
+idle:
+    mov y, ~null                    ; bit counter
+    wait 0 jmppin
+    wait 1 jmppin                   ; first rising edge of a packet
+sample:
+    in pins, 1                      ; autopush at 32 bits
+    jmp y-- waitlow                 ; count the bit (never reaches 0)
+waitlow:
+    jmp pin waitlow                 ; wait for the clock to fall
+    mov x, osr
+waithigh:
+    jmp pin sample                  ; next rising edge -> next bit
+    jmp x-- waithigh
+    push block                      ; clock idle past the timeout: the partial last word
+    mov isr, y
+    push block                      ; marker: 0xFFFFFFFF - number of bits
+.wrap
+
+% c-sdk {
+static inline void link_rx_program_init(PIO pio, uint sm, uint offset, uint pin_di, uint pin_ci, uint32_t timeout_loops, bool pulldown) {
+    pio_sm_config c = link_rx_program_get_default_config(offset);
+    sm_config_set_in_pins(&c, pin_di);
+    sm_config_set_jmp_pin(&c, pin_ci);
+    sm_config_set_in_shift(&c, true, true, 32);          /* shift right (LSB first), autopush at 32 */
+    /* No FIFO join: the TX FIFO must stay usable to preload the OSR below. */
+    sm_config_set_clkdiv(&c, 1.0f);                       /* sample at the full system clock */
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_di, 1, false);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_ci, 1, false);
+    pio_gpio_init(pio, pin_di);                           /* clears pad isolation, enables input */
+    pio_gpio_init(pio, pin_ci);
+    /* Pull-downs keep an unwired input still (erratum E9 may let it latch near
+     * 2.1 V, which is still a static level, so no false edges). Ports whose pins
+     * have external pull-ups (the Feather's SCL/SDA) get no internal pull. */
+    if (pulldown) { gpio_pull_down(pin_di); gpio_pull_down(pin_ci); }
+    else          { gpio_disable_pulls(pin_di); gpio_disable_pulls(pin_ci); }
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_put(pio, sm, timeout_loops);                   /* preload the OSR with the timeout */
+    pio_sm_exec(pio, sm, pio_encode_pull(false, true));
+}
+%}

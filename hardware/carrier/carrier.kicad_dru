@@ -1,0 +1,7 @@
+(version 1)
+
+# Every through-hole GND pin is joined solidly to both inner ground planes. On the outer
+# pours, which are crowded by tracks, one thermal spoke is enough.
+(rule "outer GND pours: one spoke"
+	(layer outer)
+	(constraint min_resolved_spokes 1))

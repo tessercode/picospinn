@@ -1,0 +1,295 @@
+{
+ "id": 503,
+ "dims": [
+  2,
+  2
+ ],
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "_about": "The paddle (book 3, 08) with its world written as a script (paddle.world, compiled by psworld.py into \"script\"): the same run as the built-in paddle, to the spike. Make it again with: python3 tools/loader/psworld.py into notebook/book3/08-paddle/paddle_eye.json tools/loader/examples/worlds/paddle.world",
+ "external_populations": [
+  {
+   "name": "EYE",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 16,
+   "channel": 4
+  }
+ ],
+ "populations": [
+  {
+   "name": "LEFT",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 8
+  },
+  {
+   "name": "RIGHT",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 8
+  }
+ ],
+ "projections": [
+  {
+   "from": "EYE",
+   "to": "LEFT",
+   "conn": "all_to_all",
+   "weight": 0.6,
+   "delay": 1,
+   "plasticity": {
+    "rule": "stdp",
+    "a_plus": 0.002,
+    "a_minus": 0.0,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.5,
+    "bounds": "soft",
+    "reward": {
+     "tau_e": 100
+    }
+   }
+  },
+  {
+   "from": "EYE",
+   "to": "RIGHT",
+   "conn": "all_to_all",
+   "weight": 0.6,
+   "delay": 1,
+   "plasticity": {
+    "rule": "stdp",
+    "a_plus": 0.002,
+    "a_minus": 0.0,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.5,
+    "bounds": "soft",
+    "reward": {
+     "tau_e": 100
+    }
+   }
+  }
+ ],
+ "stimuli": [],
+ "world": {
+  "outputs": [
+   "LEFT",
+   "RIGHT"
+  ],
+  "seed": 1,
+  "rate_hz": 100,
+  "fall_steps": 600,
+  "speed": 0.003,
+  "half_width": 0.1,
+  "drift": 0.0003,
+  "filter_shift": 4,
+  "episodes": {
+   "pause": 100
+  },
+  "sides": {
+   "every": 20,
+   "gain": 1.0
+  },
+  "type": "script",
+  "script": {
+   "format": 1,
+   "name": "paddle",
+   "state": [
+    "bx",
+    "bh",
+    "px",
+    "bv"
+   ],
+   "params": {
+    "drift": 0.0003,
+    "fall": 600.0,
+    "half": 0.1,
+    "rate": 0.1,
+    "speed": 0.003
+   },
+   "begin": [
+    7,
+    1,
+    21,
+    539,
+    8388609,
+    516,
+    1677825,
+    13421825,
+    45345,
+    8,
+    4,
+    16777217,
+    260,
+    45603,
+    5121,
+    4294962177,
+    26,
+    772
+   ],
+   "step": [
+    3,
+    259,
+    515,
+    1287,
+    1543,
+    1320,
+    515,
+    1031,
+    775,
+    9,
+    50433,
+    10,
+    8,
+    1,
+    16777217,
+    16,
+    516,
+    3,
+    771,
+    8,
+    4,
+    3,
+    1,
+    17,
+    1563,
+    3,
+    12,
+    4,
+    771,
+    12,
+    772,
+    3,
+    16777217,
+    19,
+    1819,
+    33554433,
+    3,
+    9,
+    4,
+    771,
+    12,
+    772,
+    259,
+    27905,
+    9,
+    260,
+    259,
+    1,
+    18,
+    2331,
+    3,
+    515,
+    9,
+    13,
+    1677825,
+    18,
+    283,
+    295,
+    551,
+    3,
+    515,
+    9,
+    67108865,
+    10,
+    4278190081,
+    16777217,
+    16,
+    41
+   ],
+   "rate": [
+    2055,
+    1,
+    21,
+    1051,
+    1677825,
+    3,
+    36,
+    42,
+    2055,
+    16777217,
+    21,
+    1051,
+    1677825,
+    515,
+    36,
+    42,
+    2055,
+    67108865,
+    21,
+    2843,
+    1677825,
+    3,
+    515,
+    9,
+    8388609,
+    8,
+    1,
+    16777217,
+    16,
+    36,
+    42,
+    2055,
+    33554433,
+    21,
+    1307,
+    3,
+    515,
+    9,
+    6,
+    1052,
+    515,
+    3,
+    9,
+    6,
+    2055,
+    33554433,
+    22,
+    2055,
+    50331649,
+    22,
+    23,
+    539,
+    1,
+    42,
+    5,
+    1,
+    18,
+    539,
+    1,
+    42,
+    5,
+    4194305,
+    20,
+    539,
+    1677825,
+    42,
+    1677825,
+    5,
+    4194305,
+    11,
+    10,
+    42
+   ],
+   "nlocal": 1,
+   "stack": 5
+  }
+ },
+ "learning": {
+  "until": 145000
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "id": 410,
+ "dims": [
+  2,
+  2
+ ],
+ "_comment": "Pavlov's neuron. Two cues reach OUT, eight inputs each, through synapses that wait for a reward. BELL sounds every 200 steps from step 100; LIGHT flashes halfway between. Noise makes OUT fire now and then. Only an answer within 20 steps of the BELL is rewarded (the trials environment, run by the tile controller). At first OUT answers neither cue reliably. Each rewarded answer strengthens the synapses that had just carried the BELL; the LIGHT's synapses get the same timing but never a reward, and stay as they were. After about twenty trials OUT answers every BELL and still ignores the LIGHT.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 5
+ },
+ "populations": [
+  {
+   "name": "OUT",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "LIGHT",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 8
+  }
+ ],
+ "external_populations": [
+  {
+   "name": "BELL",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 8,
+   "channel": 0
+  }
+ ],
+ "projections": [
+  {
+   "from": "BELL",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.3,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.03,
+    "a_minus": 0.02,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.2,
+    "reward": {
+     "tau_e": 50
+    }
+   }
+  },
+  {
+   "from": "LIGHT",
+   "to": "OUT",
+   "conn": "all_to_all",
+   "weight": 0.3,
+   "delay": 1,
+   "plasticity": {
+    "a_plus": 0.03,
+    "a_minus": 0.02,
+    "tau_plus": 20,
+    "tau_minus": 20,
+    "init": 0.2,
+    "reward": {
+     "tau_e": 50
+    }
+   }
+  }
+ ],
+ "learning": {
+  "until": 11000
+ },
+ "stimuli": [
+  {
+   "pop": "OUT",
+   "kind": "poisson",
+   "rate_hz": 30,
+   "weight": 0.4
+  },
+  {
+   "pop": "LIGHT",
+   "at": 200,
+   "period": 200,
+   "weight": 2.0
+  }
+ ],
+ "environment": {
+  "type": "trials",
+  "period": 200,
+  "offset": 100,
+  "window": 20,
+  "a": "OUT",
+  "p_a": 1.0,
+  "reward": 1.0,
+  "seed": 3
+ },
+ "weight_probes": [
+  {
+   "projection": 0,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  },
+  {
+   "projection": 1,
+   "pre": 0,
+   "post": 0,
+   "every": 10
+  }
+ ],
+ "probes": [
+  {
+   "pop": "OUT",
+   "neuron": 0
+  }
+ ]
+}

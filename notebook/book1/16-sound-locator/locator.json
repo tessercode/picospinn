@@ -1,0 +1,127 @@
+{
+ "id": 216,
+ "dims": [
+  2,
+  2
+ ],
+ "_about": "Jeffress sound locator: each ear's spike reaches three coincidence detectors through different delays. The detector whose delays cancel the time difference between the ears fires, so which one fires says where the sound came from. Here the sound comes from the left: the right ear hears it 6 ms later.",
+ "lif": {
+  "v_rest": 0.0,
+  "v_reset": 0.0,
+  "v_th": 1.0,
+  "tau": 20,
+  "refrac": 2
+ },
+ "populations": [
+  {
+   "name": "LEFT",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 1,
+   "n": 1
+  },
+  {
+   "name": "RIGHT",
+   "at": [
+    0,
+    0
+   ],
+   "pop": 2,
+   "n": 1
+  },
+  {
+   "name": "LEFT_SIDE",
+   "at": [
+    1,
+    0
+   ],
+   "pop": 1,
+   "n": 1,
+   "lif": {
+    "tau": 4
+   }
+  },
+  {
+   "name": "CENTER",
+   "at": [
+    0,
+    1
+   ],
+   "pop": 1,
+   "n": 1,
+   "lif": {
+    "tau": 4
+   }
+  },
+  {
+   "name": "RIGHT_SIDE",
+   "at": [
+    1,
+    1
+   ],
+   "pop": 1,
+   "n": 1,
+   "lif": {
+    "tau": 4
+   }
+  }
+ ],
+ "projections": [
+  {
+   "from": "LEFT",
+   "to": "LEFT_SIDE",
+   "conn": "one_to_one",
+   "weight": 0.6,
+   "delay": 7
+  },
+  {
+   "from": "RIGHT",
+   "to": "LEFT_SIDE",
+   "conn": "one_to_one",
+   "weight": 0.6,
+   "delay": 1
+  },
+  {
+   "from": "LEFT",
+   "to": "CENTER",
+   "conn": "one_to_one",
+   "weight": 0.6,
+   "delay": 4
+  },
+  {
+   "from": "RIGHT",
+   "to": "CENTER",
+   "conn": "one_to_one",
+   "weight": 0.6,
+   "delay": 4
+  },
+  {
+   "from": "LEFT",
+   "to": "RIGHT_SIDE",
+   "conn": "one_to_one",
+   "weight": 0.6,
+   "delay": 1
+  },
+  {
+   "from": "RIGHT",
+   "to": "RIGHT_SIDE",
+   "conn": "one_to_one",
+   "weight": 0.6,
+   "delay": 7
+  }
+ ],
+ "stimuli": [
+  {
+   "pop": "LEFT",
+   "at": 100,
+   "weight": 2.0
+  },
+  {
+   "pop": "RIGHT",
+   "at": 106,
+   "weight": 2.0
+  }
+ ]
+}
