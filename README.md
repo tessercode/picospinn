@@ -1,4 +1,4 @@
 # PicoSpinn Studio
 
-The built page of PicoSpinn Studio (v1.2.0), served at https://tessercode.com/picospinn/.
-This repository holds only the page; it is published here from each tagged release.
+The built page of PicoSpinn Studio (v1.3.0), served at https://tessercode.com/picospinn/.
+This branch holds only the page, published here from each tagged release.

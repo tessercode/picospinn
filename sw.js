@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Lucas S. Hindman
 // The standalone edition's service worker (studio/README.md, "Offline"): every file of the build,
 // kept in this browser, so that the page opens and simulates with no network. The build writes
 // this file into dist-standalone/sw.js with FILES (every file beside it) and VERSION (a hash of
@@ -8,8 +10,8 @@
 // kept for as long as a tab open on that version is (each page says USING when it starts), so a tab
 // still on an old version can fetch what it had not loaded yet.
 
-const VERSION = "5c7313319d62674d";
-const FILES = ["./assets/__vite-browser-external-DNlfWKIt.js","./assets/__vite-browser-external-aGRvd0di.js","./assets/ends-lab-dark-DvqGl3xw.svg","./assets/ends-lab-light-Dl7vRW-H.svg","./assets/index-BHXZ4mlB.css","./assets/index-CgDB4aYL.js","./assets/ps_wasm_bg-C_hpZagE.wasm","./assets/psim-CqABVYO5.wasm","./assets/rtworker-6uP-qvZt.js","./assets/worker-B0USRJqT.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
+const VERSION = "53ff94aa4a8da81a";
+const FILES = ["./assets/__vite-browser-external-DAJ3W6dD.js","./assets/__vite-browser-external-DCZJJNeb.js","./assets/ends-lab-dark-DvqGl3xw.svg","./assets/ends-lab-light-Dl7vRW-H.svg","./assets/index-BHXZ4mlB.css","./assets/index-BjtHdhZ5.js","./assets/ps_wasm_bg-Ck6XdS7R.wasm","./assets/psim-uoIwXO5q.wasm","./assets/rtworker-BICFnV74.js","./assets/worker-C6B0Z5_q.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
 const PREFIX = "picospinn-studio-";
 const CACHE = PREFIX + VERSION;
 const META = PREFIX + "meta";
