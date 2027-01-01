@@ -304,8 +304,11 @@ psim_t *psim_create(const uint32_t *blob, uint32_t nwords, uint32_t flags, uint3
         nd->loc.pops = nd->pops;
         nd->loc.mem = malloc(PS_EXP_NEURON_BYTES);                   /* the same budget as a node */
         nd->loc.mem_bytes = PS_EXP_NEURON_BYTES;
-        if (flags & PSIM_SYN_POOL) { nd->loc.syn_bytes = 1u << 20; nd->loc.syn_mem = malloc(nd->loc.syn_bytes); }
-        if (!nd->pops || !nd->loc.mem) return fail(s, err, PSIM_ERR_MEMORY, "out of memory");
+        if (flags & PSIM_SYN_POOL) {                    /* as a node with PSRAM: the weights in their first place, then the pool */
+            nd->loc.syn_bytes = 1u << 20; nd->loc.syn_mem = malloc(nd->loc.syn_bytes);
+            nd->loc.syn_first_bytes = PS_EXP_SYN_FIRST_BYTES; nd->loc.syn_first = malloc(nd->loc.syn_first_bytes);
+        }
+        if (!nd->pops || !nd->loc.mem || ((flags & PSIM_SYN_POOL) && (!nd->loc.syn_mem || !nd->loc.syn_first))) return fail(s, err, PSIM_ERR_MEMORY, "out of memory");
         psim_status_t bs = build_node(s, nd, &st);
         if (bs == PSIM_ERR_BUILD)
             return fail(s, err, PSIM_ERR_BUILD, "node (%u,%u): %s", nd->c.x, nd->c.y, ps_exp_status_str(st));
@@ -553,7 +556,7 @@ void psim_destroy(psim_t *s) {
     if (ctrl_owner == s) ctrl_owner = 0;
     for (unsigned i = 0; s->N && i < s->nn; i++) {
         node_t *nd = &s->N[i];
-        free(nd->pops); free(nd->loc.mem); free(nd->loc.syn_mem); free(nd->in_keys); free(nd->pending); free(nd->emitted); free(nd->cinj);
+        free(nd->pops); free(nd->loc.mem); free(nd->loc.syn_mem); free(nd->loc.syn_first); free(nd->in_keys); free(nd->pending); free(nd->emitted); free(nd->cinj);
         for (unsigned k = 0; k < PS_EXP_MAX_POPS_PER_NODE; k++) {
             free(nd->last_spike[k]); free(nd->isi_sum[k]); free(nd->isi_sq[k]); free(nd->isi_n[k]);
         }

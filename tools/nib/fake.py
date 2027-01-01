@@ -22,7 +22,12 @@ and compares the last two spike for spike, as psload compare does. A match means
 the tile is the run psim gets from its log, which is what I1 shows psim gets in its own loop.
 It also checks the outputs' spikes the controller says it sent the NIB (@out: each with its channel and
 neuron) against the recording: every spike of an output population, in the order of node, output and neuron,
-but for what a node (32 a step) or the controller (64 a step) leaves out, which @outn must then account for.
+but for what a node (32 a step) or the controller (what a step of its link carries: 28, fewer beside the step's
+counts) leaves out, which @outn must then account for.
+
+--board PORT sends the events through a real board on the controller's link (docs/25, step P3): a Feather with
+firmware picospinn_nib, whose USB console is PORT. It also checks that the output spikes the board was given are the
+ones the controller says it sent, and writes what the board printed to board_log.txt.
 
 --sim runs psim --ctrl-env --nib-events instead of the tile (arrival exactly at the step due),
 so the whole chain can be tried with no tile. On the tile it ran on 2026-12-23 (docs/06-test-log.md):
@@ -54,22 +59,26 @@ def read_events(path):
     return rows
 
 
-def nib_lines(batch):
-    """`!nib ev C N C N ...` lines for a batch of (channel, neuron), each under LINE_MAX."""
-    out, cur = [], "!nib ev"
+def nib_lines(batch, head="!nib ev"):
+    """`!nib ev C N C N ...` lines for a batch of (channel, neuron), each under LINE_MAX (head: the command, which is
+    `!ev` on a board's own console)."""
+    out, cur = [], head
     for c, n in batch:
         pair = f" {c} {n}"
         if len(cur) + len(pair) > LINE_MAX:
             out.append(cur)
-            cur = "!nib ev"
+            cur = head
         cur += pair
-    if cur != "!nib ev":
+    if cur != head:
         out.append(cur)
     return out
 
 
-def drive(ctrl, events, t0, steps, log, done):
-    """On the controller's console: send each event when it is due, keep every line it prints."""
+def drive(ctrl, events, t0, steps, log, done, board=None, board_log=None):
+    """On the controller's console: send each event when it is due, keep every line it prints. With a board (its
+    serial port, --board): the events go to the board's console instead, which sends them down its link, and what
+    the board prints is kept too."""
+    bbuf = b""                                  # (a board's line still arriving when this ends: board_tail)
     k, t_end = 0, t0 + steps / 1000 + 1.0
     while time.time() < t_end and not done.is_set():
         due = (time.time() - t0) * 1000
@@ -77,8 +86,17 @@ def drive(ctrl, events, t0, steps, log, done):
         while k < len(events) and events[k][0] <= due:
             batch.append(events[k][1:])
             k += 1
-        for line in nib_lines(batch):
-            ctrl.send(line)
+        if board is None:
+            for line in nib_lines(batch):
+                ctrl.send(line)
+        else:
+            for line in nib_lines(batch, "!ev"):
+                board.write((line + "\n").encode())
+            if board.in_waiting:
+                bbuf += board.read(board.in_waiting)
+                while b"\n" in bbuf:
+                    raw, bbuf = bbuf.split(b"\n", 1)
+                    board_log.append(raw.decode(errors="replace").strip())
         waiting = ctrl.s.in_waiting             # (only what has come: psload's lines() reads on until its time is up, and
         if waiting:                             #  a read of nothing waits for the port's timeout, 100 ms, while the
             ctrl.buf += ctrl.s.read(waiting)    #  events due meanwhile would go out late and together)
@@ -93,6 +111,12 @@ def drive(ctrl, events, t0, steps, log, done):
             time.sleep(0.0002)
     if k < len(events):
         print(f"warning: {len(events) - k} events were not sent before the run ended")
+    if board_log is not None and bbuf:
+        board_log.append(BoardTail(bbuf))
+
+
+class BoardTail(bytes):
+    """The part of a board's line that drive() had read when it ended: the rest comes with the last read."""
 
 
 def run_tile(args, words, events, out):
@@ -111,7 +135,13 @@ def run_tile(args, words, events, out):
     psload.wait_nodes(root, ("running",), session, 5 + args.delay / 1000)
     print(f"session {session} running from global step {S}; sending {len(events)} events ...")
     log, done = [], threading.Event()
-    th = threading.Thread(target=drive, args=(ctrl, events, t0, args.steps, log, done))
+    board, board_log = None, []
+    if args.board:                              # a real NIB on the controller's link: the events go through it
+        import serial
+        board = serial.Serial(args.board, 115200, timeout=0.2)
+        board.reset_input_buffer()
+        board.write(b"!rate 0\n!echo 0\n!log 1\n")
+    th = threading.Thread(target=drive, args=(ctrl, events, t0, args.steps, log, done, board, board_log))
     th.start()
     psload.record(nodes, args.delay / 1000 + args.steps / 1000 + 0.5, os.path.join(out, "hardware.csv"), start_step=S)
     th.join()
@@ -123,6 +153,17 @@ def run_tile(args, words, events, out):
                 break
     ctrl.send("!env status")
     log.extend(l for l in ctrl.lines(0.5) if l.startswith("@env"))
+    ctrl.send("!nib link")
+    log.extend(l for l in ctrl.lines(0.5) if l.startswith("@nib"))
+    if board is not None:
+        board.write(b"!log 0\n!st\n")
+        time.sleep(0.5)
+        tail = bytes(board_log.pop()) if board_log and isinstance(board_log[-1], BoardTail) else b""
+        board_log.extend(l.strip() for l in (tail + board.read(board.in_waiting or 1)).decode(errors="replace").splitlines())
+        board.close()
+        with open(os.path.join(out, "board_log.txt"), "w") as f:
+            f.writelines(l + "\n" for l in board_log)
+        args.board_log = board_log
     return log
 
 
@@ -139,7 +180,6 @@ def run_sim(args, words, events, out):
     return open(logf).read().splitlines()
 
 
-NODE_OUT, OUT_MAX = 32, 64      # frame.h's PS_OUT_SPIKES_NODE and env.c's NIB_OUT_MAX
 
 
 def check_outs(L, exp, recording, steps):
@@ -159,7 +199,7 @@ def check_outs(L, exp, recording, steps):
     want, wantn = [], []
     for s in sorted(by_step):
         full = sorted(by_step[s])
-        sent = [e for node in range(4) for e in [f for f in full if f[0] == node][:NODE_OUT]][:OUT_MAX]
+        sent = livelog.sent_of_step(full)
         want.extend((s, ch, n) for _, ch, n in sent)
         if len(sent) < len(full):
             counts = {}
@@ -181,7 +221,11 @@ def main():
     ap.add_argument("--out", default="live_run")
     ap.add_argument("--psim", help="the psim binary (default: as psload finds it)")
     ap.add_argument("--sim", action="store_true", help="run in psim instead of on the tile")
+    ap.add_argument("--board", metavar="PORT", help="a NIB's own USB console (firmware picospinn_nib, wired to the controller): "
+                    "the events go to it (`!ev`) and down its link, not to the controller's console")
     args = ap.parse_args()
+    if args.board and args.sim:
+        ap.error("--board is for a run on the tile: psim has no board (leave out --sim)")
 
     exp = psload.load_json(args.json)
     if (exp.get("world") or {}).get("type") != "live":
@@ -213,11 +257,26 @@ def main():
     elif sent:
         print("steps after due: not measured (not every event went in once)")
     print(" ".join(l[1:] for l in L.other if l.startswith(("@wd end", "@env live"))))
+    for l in L.other:
+        if l.startswith(("@env nib", "@nib link")):
+            print(l[1:])
+    board_ok = True
+    if getattr(args, "board_log", None) is not None:
+        # what the board says it was given (its @out lines, steps counted from the controller's global step) against
+        # what the controller says it sent
+        B = livelog.parse(args.board_log)
+        base = min((s for s, *_ in B.outs), default=0) - min((s for s, *_ in L.outs), default=0)
+        got = [(s - base, c, n) for s, c, n in B.outs]
+        board_ok = got == L.outs and bool(got)
+        st = next((l for l in args.board_log if l.startswith("@st")), "")
+        print(f"the board was given {len(got)} output spikes: " + ("the ones the controller sent" if board_ok else "NOT the ones the controller sent"))
+        print(st[1:])
     outs_ok = check_outs(L, exp, os.path.join(args.out, "hardware.csv"), args.steps)
 
     sim = os.path.join(args.out, "psim.csv")
     psload.run_sim(words, args.steps, sim, args.psim, ["--inject", inj])
-    return psload.compare(os.path.join(args.out, "hardware.csv"), sim) or (0 if outs_ok else 1)
+    # (the whole run: the recording begins before step 0 and ends after the last, on every node)
+    return psload.compare(os.path.join(args.out, "hardware.csv"), sim, steps=args.steps) or (0 if outs_ok and board_ok else 1)
 
 
 if __name__ == "__main__":

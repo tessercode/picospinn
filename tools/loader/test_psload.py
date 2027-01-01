@@ -66,6 +66,42 @@ class Encode(unittest.TestCase):
                 self.assertEqual(psload.compare(os.path.join(d, "c.csv"), os.path.join(d, "a.csv")), 1)
             self.assertIn("v_q16", out.getvalue())
 
+    def test_compare_says_what_it_leaves_out(self):
+        """A node that is silent at the end shortens the window, and compare says so; with the run's steps it does not."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            head = ["step,x,y,pop,neuron"]
+            busy = [f"{t},0,0,1,0" for t in range(100)]
+            quiet = [f"{t},1,0,1,0" for t in range(10, 40)]                 # (1,0) fires from step 10 to 39 only
+            for name, text in (("hw.csv", head + busy + quiet), ("sim.csv", head + busy + quiet),
+                               ("lost.csv", head + busy[:60] + quiet)):   # (0,0)'s rows after step 59 are missing
+                with open(os.path.join(d, name), "w") as f:
+                    f.write("\n".join(text) + "\n")
+            hw, sim, lost = (os.path.join(d, n) for n in ("hw.csv", "sim.csv", "lost.csv"))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(psload.compare(hw, sim), 0)
+            self.assertIn("steps 10..39 ", out.getvalue())
+            self.assertIn("not compared: 70 steps of the recording's 100 (0..99)", out.getvalue())
+            self.assertIn("from (1,0)'s first row to (1,0)'s last row", out.getvalue())
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(psload.compare(hw, sim, steps=100), 0)     # the whole run, and nothing left out
+            self.assertIn("steps 0..99 ", out.getvalue())
+            self.assertNotIn("not compared", out.getvalue())
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(psload.compare(lost, sim), 0)              # the window hides the rows that are missing
+                self.assertEqual(psload.compare(lost, sim, steps=100), 1)   # the run's steps show them
+            apart = os.path.join(d, "apart.csv")                        # two nodes that never fire in the same step
+            with open(apart, "w") as f:
+                f.write("\n".join(head + [f"{t},0,0,1,0" for t in range(10)] + [f"{t},1,0,1,0" for t in range(50, 60)]) + "\n")
+            with self.assertRaises(SystemExit) as e:
+                psload.compare(apart, sim)
+            self.assertIn("no step has a row from every node", str(e.exception))
+            with self.assertRaises(SystemExit) as e:
+                psload.compare(hw, sim, steps=0)
+            self.assertIn("--steps", str(e.exception))
+            with contextlib.redirect_stdout(io.StringIO()) as out:     # a simulation with rows missing: different too
+                self.assertEqual(psload.compare(hw, lost, steps=100), 1)
+
     def test_crc_covers_header(self):
         words = psload.encode(example("synfire_ring.json"))
         for i in (1, 2, 3, 5, len(words) - 1):
@@ -190,6 +226,60 @@ class Learning(unittest.TestCase):
                     self.assertAlmostEqual(hz, spikes / (n * secs), delta=0.006, msg=line)
         self.assertEqual([l.split("spikes")[-1] for l in reports["0.2"] if "neurons" in l],
                          [l.split("spikes")[-1] for l in reports[None] if "neurons" in l])   # (a step is a step)
+
+    def offset_exp(self, n_a, n_b, offset, across=False):
+        """IN (external) drives A one to one; A reaches B one to one at an offset, two steps later."""
+        proj = {"from": "A", "to": "B", "conn": "one_to_one", "weight": 1.5, "delay": 2}
+        if offset is not None:
+            proj["offset"] = offset
+        return {"id": 5, "dims": [2, 2], "lif": {"v_rest": 0.0, "v_reset": 0.0, "v_th": 1.0, "decay": 0.0, "refrac": 0},
+                "external_populations": [{"name": "IN", "at": [0, 0], "pop": 0, "n": n_a}],
+                "populations": [{"name": "A", "at": [0, 0], "pop": 1, "n": n_a},
+                                {"name": "B", "at": [1, 1] if across else [0, 0], "pop": 2, "n": n_b}],
+                "projections": [{"from": "IN", "to": "A", "conn": "one_to_one", "weight": 1.5, "delay": 0}, proj]}
+
+    def test_one_to_one_at_an_offset(self):
+        """Source neuron i reaches target neuron i + offset, and nothing where the target has no such neuron; on the
+        same node and across the torus. An offset of 0 is the blob it always was."""
+        self.assertEqual(psload.encode(self.offset_exp(8, 8, 0)), psload.encode(self.offset_exp(8, 8, None)))
+        words = psload.encode(self.offset_exp(8, 8, 3))
+        self.assertEqual(words[-1] >> 16, 3)                                    # (the last record: the high half of a PROJ's word 3)
+        self.assertEqual(psload.encode(self.offset_exp(8, 8, -3))[-1] >> 16, 0xFFFD)
+        for bad, why in ((8, "no neuron of A (8) reaches one of B (8)"), (-8, "no neuron of A"), (2.0, "whole number"),
+                         (True, "whole number"), ("3", "whole number")):
+            with self.assertRaises(psload.ExperimentError) as e:
+                psload.encode(self.offset_exp(8, 8, bad))
+            self.assertIn(why, str(e.exception))
+        e = self.offset_exp(8, 8, 3)
+        e["projections"][1]["plasticity"] = {"rule": "stdp"}
+        with self.assertRaises(psload.ExperimentError) as err:
+            psload.encode(e)
+        self.assertIn("does not learn", str(err.exception))
+        e = self.offset_exp(8, 8, 3)
+        e["projections"][1]["conn"] = "all_to_all"
+        with self.assertRaises(psload.ExperimentError) as err:
+            psload.encode(e)
+        self.assertIn("one_to_one projections only", str(err.exception))
+        self.assertIn("level 13", psload.offset_warning(self.offset_exp(8, 8, 3)))
+        self.assertIsNone(psload.offset_warning(self.offset_exp(8, 8, 0)))
+        if not PSIM:
+            self.skipTest("needs psim (--psim PATH)")
+        import subprocess
+        for n_a, n_b, offset in ((8, 8, 3), (8, 8, -3), (8, 8, 7), (96, 96, 16), (8, 5, 2), (5, 12, 6), (12, 4, -9), (8, 8, 0)):
+            for across in (False, True):
+                with tempfile.TemporaryDirectory() as d:
+                    exp = self.offset_exp(n_a, n_b, offset, across)
+                    with open(d + "/e.bin", "wb") as f:
+                        f.write(struct.pack(f"<{len(psload.encode(exp))}I", *psload.encode(exp)))
+                    with open(d + "/in.csv", "w") as f:               # every neuron of A, each at a step of its own, twice
+                        f.write("step,x,y,pop,neuron\n" + "".join(f"{10 + 5 * i + r * 1000},0,0,128,{i}\n" for r in range(2) for i in range(n_a)))
+                    subprocess.run([PSIM, d + "/e.bin", "2000", d + "/s.csv", "--inject", d + "/in.csv"], check=True, capture_output=True)
+                    with open(d + "/s.csv") as f:
+                        rows = [tuple(int(v) for v in line.split(",")) for line in f.read().split()[1:]]
+                a = sorted((s, n) for s, x, y, p, n in rows if p == 1)
+                b = sorted((s, n) for s, x, y, p, n in rows if p == 2)
+                self.assertEqual(len(a), 2 * n_a)
+                self.assertEqual(b, sorted((s + 3, n + offset) for s, n in a if 0 <= n + offset < n_b), (n_a, n_b, offset, across))
 
     def test_psim_refuses_a_finer_step_with_the_cart_pole(self):
         """The cart-pole's physics steps 1 ms a step (firmware DT): psim --dt-ms refuses it, and leaves the files of an
@@ -772,6 +862,42 @@ class Targets(unittest.TestCase):
             self.assertEqual(len(asked), 2)
         finally:
             psload.find_nodes = real
+
+    def test_with_a_controller_only_its_ports_are_asked(self):
+        # another device's console (a board on the NIB link, say) is sent nothing
+        import types
+
+        class P:
+            def __init__(self, device, vid, pid):
+                self.device, self.vid, self.pid = device, vid, pid
+        ctrl = [P(f"/dev/ttyACM{k}", 0x2E8A, psload.CTRL_PID) for k in range(6)]        # the sixth is the chat port
+        others = [P("/dev/ttyACM6", 0x2E8A, 0x000A), P("/dev/ttyACM7", 0x1234, 0x5678), P("/dev/ttyS0", None, None)]
+        plugged = []
+        lp = types.ModuleType("serial.tools.list_ports")
+        lp.comports = lambda: list(plugged)
+        tools = types.ModuleType("serial.tools")
+        tools.list_ports = lp
+        fake = types.ModuleType("serial")
+        fake.tools = tools
+        names = ("serial", "serial.tools", "serial.tools.list_ports")
+        saved = {n: sys.modules.get(n) for n in names}
+        sys.modules.update(zip(names, (fake, tools, lp)))
+        try:
+            plugged[:] = others + ctrl
+            self.assertEqual(psload.candidate_ports(), [f"/dev/ttyACM{k}" for k in range(5)])
+            plugged[:] = others                             # no controller: nodes on their own cables
+            self.assertEqual(psload.candidate_ports(), ["/dev/ttyACM6", "/dev/ttyACM7"])
+            self.assertEqual(psload.other_ports(), ["/dev/ttyACM6", "/dev/ttyACM7"])
+            # a controller whose ports' numbers pass 9: in the order of the numbers, the chat port still left out
+            plugged[:] = [P(f"/dev/ttyACM{k}", 0x2E8A, psload.CTRL_PID) for k in (13, 12, 11, 10, 9, 8)] + others
+            self.assertEqual(psload.candidate_ports(), [f"/dev/ttyACM{k}" for k in range(8, 13)])
+            self.assertEqual(psload.other_ports(), ["/dev/ttyACM6", "/dev/ttyACM7"])
+        finally:
+            for n, m in saved.items():
+                if m is None:
+                    del sys.modules[n]
+                else:
+                    sys.modules[n] = m
 
 
 

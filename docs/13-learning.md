@@ -82,7 +82,11 @@ reward arrives, so a large one rewarded often is slow (313,600 synapses: 784 × 
 `normalise`, a rewarded projection brings its rows up to date only when they are needed.
 
 On a tile node without PSRAM, the weights come out of its 172 KiB of neuron memory. With PSRAM
-they are kept there, and only the traces and the ring of sources due stay in SRAM. `normalise`
+they have 32 KiB of SRAM of their own (room for 16,384 plain synapses; a rewarded synapse takes 6
+bytes and one held by a projection that rewires 4) and a projection's go to the PSRAM only where that
+no longer holds them; the traces and the ring of sources due stay in SRAM. (Until
+2026-12-31 they were all in the PSRAM, which cost up to half as much again to deliver once a node's
+weights outgrew its 16 KB cache.) `normalise`
 keeps 4,096 everywhere: it works on a whole column at once, and that many weights fit the 16 KB
 cache in front of the PSRAM (`docs/17`, step 1b). A projection that rewires keeps only the
 synapses it holds (`docs/20`). Its limit is on those: `per_target` × targets, counted twice with a
@@ -368,7 +372,7 @@ source's spike is due, when a weight is read, and once every so many steps (as m
 sources) in any case. What anyone can see is exactly what changing every weight at once would
 give, and `firmware/tests/test_plast.c` holds the two ways together. It costs a little memory
 (4 bytes a source, and the history: one bit a target for each of the last steps), which both
-encoders count. A node with PSRAM keeps the weights there; the rest stays in its own RAM.
+encoders count. A node with PSRAM keeps the weights in SRAM set aside for them, or in the PSRAM where they do not fit.
 
 ## In the blob
 

@@ -1,0 +1,22 @@
+{
+  "title": "PicoSpinn",
+  "upload_type": "software",
+  "description": "<p>PicoSpinn is a small SpiNNaker-style neuromorphic computer: spiking neural networks in real time on a tile of four RP2350 boards, with a bit-exact simulator, a browser-based Studio, open hardware and three experiment notebooks.</p><p>This archive is the source of one release: the firmware, the simulator and their tests, the carrier board's design, the tools, and the notebooks as PDFs with their experiment files. PicoSpinn Studio is at <a href=\"https://tessercode.com/picospinn/\">tessercode.com/picospinn</a>.</p><p><strong>Licences.</strong> The software is under Apache-2.0, the hardware under CERN-OHL-P v2, the documents under CC BY 4.0 and the notebooks under CC BY-NC-SA 4.0 (not for commercial use). LICENSING.md in the archive says which covers what.</p>",
+  "creators": [
+    {
+      "name": "Hindman, Lucas S.",
+      "affiliation": "Boise State University",
+      "orcid": "0009-0004-8949-9342"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "neuromorphic computing",
+    "spiking neural networks",
+    "SpiNNaker",
+    "RP2350",
+    "STDP",
+    "open hardware"
+  ],
+  "notes": "The software is under Apache-2.0, the hardware under CERN-OHL-P v2, the documents under CC BY 4.0 and the notebooks under CC BY-NC-SA 4.0: see LICENSING.md."
+}

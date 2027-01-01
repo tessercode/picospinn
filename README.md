@@ -9,6 +9,8 @@ A small spiking neural network machine for teaching: four RP2350 boards in a 2 �
 networks of spiking neurons in real time, spike for spike as its simulator does. Inspired by
 SpiNNaker, and built from parts anyone can buy.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25735984.svg)](https://doi.org/10.5281/zenodo.25735984)
+
 | | |
 |---|---|
 | Nodes | 4 × Adafruit Feather RP2350 on a carrier board, joined as a 2 × 2 torus; tiles are meant to cable into larger tori |
@@ -87,6 +89,13 @@ The software is under Apache 2.0, the hardware design under CERN-OHL-P v2 and th
 CC BY 4.0: all open. The notebooks are under CC BY-NC-SA 4.0: free to share, print and adapt, but not
 to sell. [`LICENSING.md`](LICENSING.md) says what is covered by which, and what is not (the name and
 the logos).
+
+## Citing it
+
+Each release from v1.3.0 on, the first with its source, is archived at Zenodo. To cite PicoSpinn as a whole, use
+[doi:10.5281/zenodo.25735984](https://doi.org/10.5281/zenodo.25735984), which always leads to the
+latest release; each release has a DOI of its own there, for work that depends on one version.
+[`CITATION.cff`](CITATION.cff) has the same as data.
 
 ## What this is not
 

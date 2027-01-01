@@ -87,7 +87,7 @@ typedef struct {
 
 /* What the board says of itself in HELLO. The arrays must stay where they are. */
 typedef struct {
-    uint16_t board_kind;                /* 0 unknown, 1 the RP2350 reference, 2 the ESP32 reference */
+    uint16_t board_kind;                /* 0 unknown, 1 the RP2350 reference, 2 the ESP32 reference, 3 an RP2040 */
     uint16_t firmware;                  /* the board firmware's own version */
     uint8_t level;                      /* 0 core, 1 configurable */
     uint16_t encoders, actuators;       /* level 1: a bit for each it has (docs/24 §5, §6.3); else 0 */

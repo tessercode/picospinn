@@ -34,9 +34,11 @@ routing, stimuli, LIF kernel, the time-phase take-in rule). Build it once:
 `cmake -S firmware/tests -B build-tests && cmake --build build-tests --target psim`. Because the
 nodes are deterministic — integer arithmetic, randomness from hashes of (experiment, synapse,
 step), every spike landing on the step it was scheduled for — a hardware recording and the
-simulation agree spike for spike; `compare` checks that over the steps every node recorded.
+simulation agree spike for spike; `compare` checks that over the steps in which every node has a row: a node that is silent at an end of the run shortens them, and `compare` then says how many steps it left out (`--steps N` compares a run recorded whole from its step 0).
 
-The root is found automatically (it answers `!info` with `root`); `--port` names it instead.
+The root is found automatically (it answers `!info` with `root`); `--port` names it instead. With a
+tile controller attached only its ports are asked; with none, every port that may be a node on
+its own USB cable is.
 
 ## Examples
 
@@ -73,7 +75,11 @@ The root is found automatically (it answers `!info` with `root`); `--port` names
 - `lif` at the top is the default; a population may override any field. `tau` (steps) or
   `decay` (per step). Values are Q16.16 on the nodes, rounded as the firmware does.
 - `delay` 0–255 steps (a spike also takes one step to arrive). `one_to_one` connects neuron i to
-  neuron i; `all_to_all` connects every pair; `fixed_prob` connects each pair with probability
+  neuron i, or with `"offset": N` to neuron i + N (N a whole number, below 0 too), and to nothing
+  where the target has no such neuron: a shift, a register's move, a field copied into a larger
+  population. `"offset": 0` says that sizes
+  that differ are meant, and psload does not warn of them. It has the projection's one weight, does not learn, and needs experiment level 13
+  (psload and Studio warn; older tile firmware refuses the experiment). `all_to_all` connects every pair; `fixed_prob` connects each pair with probability
   `p` (resolution 1/256) and gives each synapse a delay of `delay` + 0..`delay_span`. The choice
   is a hash of (experiment id, projection, source neuron, target neuron): every node, and the
   simulator, builds the same synapses without storing them.

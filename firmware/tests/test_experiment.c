@@ -77,6 +77,24 @@ static void test_format(void) {
     ps_exp_begin(&wr, copy, PS_EXP_MAX_WORDS, 1, (ps_dims_t){2, 2});
     ps_exp_proj(&wr, (ps_coord_t){0, 0}, 1, (ps_coord_t){1, 0}, 1, PS_CONN_ONE_TO_ONE, 1, 256);   /* delay too long */
     CHECK_EQ(ps_exp_check(copy, ps_exp_end(&wr)), PS_EXP_ERR_RECORD);
+    /* a one-to-one at an offset (level 13): the high half of word 3, signed; not for an all-to-all */
+    for (int off = -3; off <= 16; off += 19) {
+        ps_exp_begin(&wr, copy, PS_EXP_MAX_WORDS, 1, (ps_dims_t){2, 2});
+        ps_exp_pop(&wr, (ps_coord_t){1, 0}, 1, 32, &lif);
+        ps_exp_proj(&wr, (ps_coord_t){0, 0}, 1, (ps_coord_t){1, 0}, 1, PS_CONN_ONE_TO_ONE, 1, 1);
+        wr.w[wr.n - 1u] |= (uint32_t)(uint16_t)(int16_t)off << 16;
+        uint32_t mo = ps_exp_end(&wr);
+        CHECK_EQ(ps_exp_check(copy, mo), PS_EXP_OK);
+        ps_net_t onet; ps_exp_local_t oloc = LOCAL(pops);
+        ps_net_init(&onet, (ps_coord_t){1, 0}, 0, 0);
+        CHECK_EQ(ps_exp_build_net(copy, (ps_coord_t){1, 0}, &onet, &oloc), PS_EXP_OK);
+        CHECK_EQ(onet.nproj, 1u); CHECK_EQ((int)onet.proj[0].slope, off);
+        ps_exp_begin(&wr, copy, PS_EXP_MAX_WORDS, 1, (ps_dims_t){2, 2});
+        ps_exp_pop(&wr, (ps_coord_t){1, 0}, 1, 32, &lif);
+        ps_exp_proj(&wr, (ps_coord_t){0, 0}, 1, (ps_coord_t){1, 0}, 1, PS_CONN_ALL_TO_ALL, 1, 1);
+        wr.w[wr.n - 1u] |= (uint32_t)(uint16_t)(int16_t)off << 16;
+        CHECK_EQ(ps_exp_check(copy, ps_exp_end(&wr)), PS_EXP_ERR_RECORD);
+    }
     ps_exp_begin(&wr, copy, 8, 1, (ps_dims_t){2, 2});
     ps_exp_pop(&wr, (ps_coord_t){0, 0}, 1, 32, &lif);                     /* writer overflow */
     CHECK_EQ(ps_exp_end(&wr), 0u);
@@ -335,6 +353,31 @@ static void test_external_pool(void) {
     ps_net_t *again[2] = { &nc, &nb };
     spikes_into(again, 2, 5000, 2);
     for (unsigned k = 0; k < 2; k++) CHECK(memcmp(pc[k].in, pb[k].in, RING_BYTES(pc[k])) == 0);
+    {   /* a first place that holds one projection's weights and not the next one's (a node whose weights outgrow its
+         * SRAM): one there, one in the pool, each whole; and an undo takes both back */
+        ps_net_t nm; ps_pop_t pm[PS_EXP_MAX_POPS_PER_NODE];
+        ps_exp_local_t lm = LOCAL(pm);
+        static uint32_t first_place[256];
+        lm.syn_mem = syn_pool; lm.syn_bytes = 512u << 10;
+        ps_net_init(&nm, here, 0, 0);
+        CHECK_EQ(ps_exp_build_net(big, here, &nm, &lm), PS_EXP_OK);       /* without a first place: all in the pool */
+        const uint32_t all = lm.syn_used;
+        CHECK_EQ(lm.nplast, 2u); CHECK(all > 0 && all % 2u == 0);
+        lm.syn_first = first_place; lm.syn_first_bytes = all / 2u;        /* room for one of the two */
+        ps_net_init(&nm, here, 0, 0);
+        CHECK_EQ(ps_exp_build_net(big, here, &nm, &lm), PS_EXP_OK);
+        CHECK_EQ(lm.syn_first_used, all / 2u); CHECK_EQ(lm.syn_used, all / 2u);
+        CHECK(lm.plast[0].g == (uint16_t *)first_place); CHECK(lm.plast[1].g == (uint16_t *)syn_pool);
+        ps_net_init(&nm, here, 0, 0);
+        CHECK_EQ(ps_exp_build_net(blob, here, &nm, &lm), PS_EXP_OK);      /* the smaller blob: nothing that learns */
+        CHECK_EQ(lm.syn_first_used, 0u); CHECK_EQ(lm.syn_used, 0u);
+        ps_exp_mark_t mm;
+        ps_exp_net_mark(&nm, &lm, &mm);
+        CHECK_EQ(ps_exp_extend_net(blob, big, here, &nm, &lm, 1000), PS_EXP_OK);
+        CHECK_EQ(lm.syn_first_used, all / 2u); CHECK_EQ(lm.syn_used, all / 2u);
+        ps_exp_net_undo(&nm, &lm, &mm);
+        CHECK_EQ(lm.syn_first_used, 0u); CHECK_EQ(lm.syn_used, 0u);
+    }
     printf("external pool: %u synapses there, %u embedded, identical to hashing; refused extend undone to the same lists\n",
            na.ext_nsyn, na.nsyn);
 }
@@ -841,6 +884,20 @@ static void test_learning(void) {
         l2.syn_bytes = 32;                                              /* a pool too small for them */
         ps_net_init(&n2, (ps_coord_t){ 1, 0 }, 0, 0);
         CHECK_EQ(ps_exp_build_net(b, (ps_coord_t){ 1, 0 }, &n2, &l2), PS_EXP_ERR_MEMORY);
+        /* a first place for the weights (a node's SRAM before its PSRAM): there while they fit, whole, else in the pool */
+        static uint32_t first[64];
+        l2.syn_bytes = sizeof syn; l2.syn_first = first; l2.syn_first_bytes = sizeof first;
+        ps_net_init(&n2, (ps_coord_t){ 1, 0 }, 0, 0);
+        CHECK_EQ(ps_exp_build_net(b, (ps_coord_t){ 1, 0 }, &n2, &l2), PS_EXP_OK);
+        CHECK_EQ(l2.syn_first_used, 36u); CHECK_EQ(l2.syn_used, 0u); CHECK(l2.plast[0].g == (uint16_t *)first);
+        for (uint16_t i = 0; i < 6; i++) for (uint16_t j = 0; j < 3; j++) CHECK_EQ(ps_plast_get(&l2.plast[0], i, j), LEARN_G[i * 3 + j]);
+        l2.syn_first_bytes = 32;                                        /* too small for the projection: all of it in the pool */
+        ps_net_init(&n2, (ps_coord_t){ 1, 0 }, 0, 0);
+        CHECK_EQ(ps_exp_build_net(b, (ps_coord_t){ 1, 0 }, &n2, &l2), PS_EXP_OK);
+        CHECK_EQ(l2.syn_first_used, 0u); CHECK_EQ(l2.syn_used, 36u); CHECK(l2.plast[0].g == (uint16_t *)syn);
+        l2.syn_bytes = 32;                                              /* and neither holds it */
+        ps_net_init(&n2, (ps_coord_t){ 1, 0 }, 0, 0);
+        CHECK_EQ(ps_exp_build_net(b, (ps_coord_t){ 1, 0 }, &n2, &l2), PS_EXP_ERR_MEMORY);
     }
 
     /* node (0,0): one synapse in two, each starting somewhere between a quarter and three quarters */
@@ -881,6 +938,8 @@ static void test_learning(void) {
     BAD((c[q + 6] = 32768, c[q + 7] = 10), PS_EXP_OK);
     BAD((c[at[2] + 1] = (c[at[2] + 1] & 0xFFFFFFu) | (uint32_t)PS_CONN_ONE_TO_ONE << 24, c[p + 6] = 32768, c[p + 7] = 10), PS_EXP_ERR_RECORD);   /* one input each: nothing to share */
     BAD(c[at[2] + 1] = (c[at[2] + 1] & 0xFFFFFFu) | (uint32_t)PS_CONN_RAMP << 24, PS_EXP_ERR_RECORD);     /* a ramp cannot learn */
+    BAD(c[at[2] + 1] = (c[at[2] + 1] & 0xFFFFFFu) | (uint32_t)PS_CONN_ONE_TO_ONE << 24, PS_EXP_OK);
+    BAD((c[at[2] + 1] = (c[at[2] + 1] & 0xFFFFFFu) | (uint32_t)PS_CONN_ONE_TO_ONE << 24, c[at[2] + 4] |= 16u << 16), PS_EXP_ERR_RECORD);   /* nor a one-to-one at an offset */
     BAD(c[at[5] + 4] |= 3u << 8, PS_EXP_ERR_RECORD);                /* nor a projection with a delay span */
     BAD(c[wts] ^= 1u << 16, PS_EXP_ERR_RECORD);                     /* weights for another population */
     BAD(c[wts + 1] = 0u | 15u << 16, PS_EXP_ERR_RECORD);            /* a count that does not fit its body */

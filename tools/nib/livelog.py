@@ -56,3 +56,19 @@ def write_inject(L, path, w=2):
     with open(path, "w") as f:
         f.write("step,x,y,pop,neuron\n")
         f.writelines(f"{T},{x},{y},{p},{n}\n" for T, x, y, p, n in inject_rows(L, w))
+
+
+# What the tile controller sends a NIB of a step's output spikes (env.c's nib_out, env.h's limits): the link carries
+# 100 bytes in a step, and a step's OUT with its COUNTS is 96 at most.
+NODE_OUT = 32           # frame.h's PS_OUT_SPIKES_NODE: the output spikes a node reports for a step
+OUT_MAX = 28            # env.h's ENV_NIB_OUT_MAX: a step's spikes in an OUT by itself
+
+
+def sent_of_step(full):
+    """Of a step's output spikes, sorted (node, channel, neuron): the ones the controller's OUT holds. All, if no node
+    had more than NODE_OUT and they are OUT_MAX at most; else what fits beside the step's COUNTS."""
+    reported = [e for node in range(4) for e in [f for f in full if f[0] == node][:NODE_OUT]]
+    if len(reported) == len(full) and len(full) <= OUT_MAX:
+        return reported
+    fired = len({ch for _, ch, _ in full})
+    return reported[:(96 - 11 - (10 + 3 * fired)) // 3]

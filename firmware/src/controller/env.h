@@ -23,6 +23,16 @@ void env_nib_forget(void);                              /* no NIB is known (a ho
 #define ENV_NIB_VERSION 1u
 #define ENV_NIB_KIND_TILE 1u
 #define ENV_NIB_WATCHDOG_MS 20u
+/* What a step may send a NIB: the tile's link carries 100 bytes in a step (1,000,000 baud, a step of 1 ms), and a
+ * step's OUT, with its COUNTS if it has one, must have left before the next step's is ready (docs/25 §5: output does
+ * not wait). So a step's messages are ENV_NIB_STEP_BYTES at most on the wire, which leaves the link a little slack.
+ * An OUT of k spikes is 11 + 3 k bytes there and a COUNTS of c channels 10 + 3 c (payload, type, CRC, the COBS
+ * byte and the two zeros). */
+#define ENV_NIB_LINK_BYTES 100u
+#define ENV_NIB_STEP_BYTES 96u
+#define ENV_NIB_OUT_BYTES(k) (11u + 3u * (k))
+#define ENV_NIB_COUNTS_BYTES(c) (10u + 3u * (c))
+#define ENV_NIB_OUT_MAX ((ENV_NIB_STEP_BYTES - ENV_NIB_OUT_BYTES(0)) / 3u)     /* 28: a step's spikes in an OUT by itself */
 void env_step(uint32_t ctrl_step, say_t say);         /* call once per SYNC step */
 void env_on_tick(unsigned node, const uint8_t *p, size_t n, uint32_t ctrl_step, uint32_t us_since_wrap);
 void env_on_spk_out(unsigned node, const uint8_t *p, size_t n);

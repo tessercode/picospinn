@@ -51,7 +51,7 @@ static void build(int variant) {
         pr.weight = (ps_q16_t)(big ? 300000000 + (int)(rnd() % 500000000) : 1000 + (int)(rnd() % 9000));
         if (rnd() & 1) pr.weight = -pr.weight;
         if (mixed) { pr.delay = (uint16_t)(j % 2 ? 10 : 1); pr.span = (uint8_t)(j == 5 ? 13 : 0); }
-        if (j == 12) { pr.conn = PS_CONN_ONE_TO_ONE; pr.span = 0; }
+        if (j == 12) { pr.conn = PS_CONN_ONE_TO_ONE; pr.span = 0; pr.slope = big ? 0 : mixed ? -3 : 5; }   /* (slope: its offset) */
         if (j == 13) { if (!all) continue; pr.conn = PS_CONN_ALL_TO_ALL; pr.span = 0; }
         if (j == 11 && all) { pr.conn = PS_CONN_RAMP; pr.span = 0; pr.slope = big ? 1000000 : 3; }
         CHECK(ps_net_add_proj(A, &pr) && ps_net_add_proj(B, &pr) && ps_net_add_proj(C, &pr));

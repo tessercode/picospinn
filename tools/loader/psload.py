@@ -33,6 +33,9 @@ JSON format (see examples/):
     "projections": [
       {"from": "a", "to": "b", "conn": "all_to_all" | "one_to_one", "weight": 0.1, "delay": 125},
       {"from": "a", "to": "b", "conn": "fixed_prob", "p": 0.1, "weight": 0.1, "delay": 2, "delay_span": 3},
+      {"from": "a", "to": "b", "conn": "one_to_one", "offset": 16, ...}   neuron i of a reaches neuron i + 16 of b,
+                                    and nothing where b has no such neuron; may be below 0 (experiment level 13);
+                                    "offset": 0 says that sizes that differ are meant
       {"from": "a", "to": "b", "conn": "one_to_one", "reset": true}   in place of a weight: a spike empties the
                                     neurons it reaches (v = v_reset) and they do not fire (docs/23)
       ... "seed": 7                 its own seed (wiring, random initial weights, rewiring): the same draws
@@ -1045,9 +1048,21 @@ def encode(exp):
                 raise ExperimentError(f"fixed_prob needs 0 < p < 1 (resolution 1/256): {j}")
         elif span:
             raise ExperimentError("delay_span applies to fixed_prob projections only")
-        if conn == 0 and s["n"] != t["n"]:
+        offset = 0
+        if "offset" in j:               # a one_to_one at an offset: source neuron i reaches target neuron i + offset
+            offset = j["offset"]
+            who = f'{j["from"]} -> {j["to"]}'
+            if conn != 0:
+                raise ExperimentError(f'{who}: "offset" applies to one_to_one projections only')
+            if isinstance(offset, bool) or not isinstance(offset, int):
+                raise ExperimentError(f'{who}: "offset" must be a whole number (source neuron i reaches target neuron i + offset)')
+            if offset and "plasticity" in j:
+                raise ExperimentError(f'{who}: a one_to_one at an offset does not learn')
+            if offset >= t["n"] or -offset >= s["n"]:
+                raise ExperimentError(f'{who}: with "offset" {offset} no neuron of {j["from"]} ({s["n"]}) reaches one of {j["to"]} ({t["n"]})')
+        if conn == 0 and s["n"] != t["n"] and "offset" not in j:        # (an "offset", 0 too, says the sizes are meant)
             print(f"warning: one_to_one {j['from']} ({s['n']}) -> {j['to']} ({t['n']}): sizes differ", file=sys.stderr)
-        slope = 0
+        slope = offset                  # (a one_to_one's offset is where a ramp's slope is: the high half of word 3)
         if conn == 3:
             slope = int(float(j.get("slope", 0.0)) * 65536.0 + (0.5 if float(j.get("slope", 0.0)) >= 0 else -0.5))
             if not -32768 <= slope <= 32767:
@@ -1261,7 +1276,7 @@ def encode(exp):
         raise ExperimentError(f"blob is {len(words)} words; the nodes hold {lim['MAX_WORDS']}")
     words[4] = crc(words)
     per_node_limits(exp, pops, lim)
-    for why in (old_node_warning(exp, pops), range_warning(exp), reset_warning(exp), reset_weight_warning(exp)):
+    for why in (old_node_warning(exp, pops), range_warning(exp), reset_warning(exp), offset_warning(exp), reset_weight_warning(exp)):
         if why:
             print(f"warning: {why}", file=sys.stderr)
     return words
@@ -1336,6 +1351,18 @@ def reset_warning(exp):
     for j in exp.get("projections", []):
         if j.get("reset") is True:
             return (f"{j['from']} -> {j['to']} resets: that needs tile firmware at experiment level 10 or later; "
+                    f"older firmware refuses the experiment")
+    return None
+
+
+def offset_warning(exp):
+    """The first one_to_one projection at an offset (experiment level 13), or None: older tile firmware refuses
+    the experiment. Studio's layout::offset_warning, word for word."""
+    if exp.get("target", "tile") not in ("tile", "tile_psram"):
+        return None
+    for j in exp.get("projections", []):
+        if j.get("offset"):
+            return (f"{j['from']} -> {j['to']} is at an offset: that needs tile firmware at experiment level 13 or later; "
                     f"older firmware refuses the experiment")
     return None
 
@@ -1500,26 +1527,40 @@ CTRL_PID = 0x4C50          # the tile controller (firmware/src/controller): its 
 
 
 def candidate_ports():
-    """Serial ports that may be nodes; the tile controller's ports first, so a node
-    reachable both through the controller and over its own USB is used through the controller."""
+    """Serial ports that may be nodes. With a tile controller attached, its ports alone: the nodes are
+    reached through it, and no other device on the computer is sent a command (a board on the tile's
+    NIB link has a console of its own, and may act on what it is sent). With none, every port that may
+    be a node on its own USB cable."""
+    return controller_ports() or other_ports()
+
+
+def port_order(device):
+    """Ports in the order of their numbers: ttyACM9 before ttyACM10."""
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", device)]
+
+
+def other_ports():
+    """Every port that may be a node on its own USB cable, the tile controller's left out."""
     import serial.tools.list_ports
-    ports = [p for p in serial.tools.list_ports.comports()
-             if (p.vid == 0x2E8A) or "usbmodem" in p.device or "ttyACM" in p.device]
-    ports.sort(key=lambda p: (p.pid != CTRL_PID, p.device))
-    return [p.device for p in ports]
+    return sorted((p.device for p in serial.tools.list_ports.comports()
+                   if not (p.vid == 0x2E8A and p.pid == CTRL_PID)
+                   and (p.vid == 0x2E8A or "usbmodem" in p.device or "ttyACM" in p.device)), key=port_order)
 
 
 def controller_ports():
     """The controller's console and its four node ports, in that order. A sixth, the chat port
-    (plain words, for people), sorts after them and is left out."""
+    (plain words, for people), comes after them and is left out. One controller: with two attached,
+    these are the ports of the one that comes first."""
     import serial.tools.list_ports
-    return sorted(p.device for p in serial.tools.list_ports.comports() if p.vid == 0x2E8A and p.pid == CTRL_PID)[:5]
+    return sorted((p.device for p in serial.tools.list_ports.comports() if p.vid == 0x2E8A and p.pid == CTRL_PID),
+                  key=port_order)[:5]
 
 
 def find_nodes(only=None):
     """Every node that answers, as (info, Node). only: look at this port alone (--port: a tile of one
     node on its own USB cable, with another tile attached to the same computer)."""
     nodes, seen = [], set()
+    cp = controller_ports()
     for dev in ([only] if only else candidate_ports()):
         b = None
         try:
@@ -1533,11 +1574,11 @@ def find_nodes(only=None):
             if b is not None:
                 b.close()
             continue
-        if info["serial"] in seen:            # the same node on a second path (its own USB)
+        if info["serial"] in seen:            # the same node on a second port
             b.close()
             continue
         seen.add(info["serial"])
-        info["via_controller"] = dev in controller_ports()
+        info["via_controller"] = dev in cp
         nodes.append((info, b))
     return nodes
 
@@ -1555,6 +1596,9 @@ def open_root(args):
         else:
             b.close()
     if root is None:
+        if controller_ports():
+            sys.exit("no root node found through the tile controller (are the nodes powered and running picospinn_exp? "
+                     "A node on its own USB cable is named with --port)")
         sys.exit("no root node found (is the (0,0) node plugged in and running picospinn_exp?)")
     return root
 
@@ -1912,18 +1956,37 @@ def read_spikes(path):
     return rows
 
 
-def compare(hw_path, sim_path):
-    """Spike-for-spike comparison over the steps both files cover. Each node's
-    recording starts and stops at a slightly different moment, so the window is
-    the steps every node in the hardware file covers."""
+def compare(hw_path, sim_path, steps=None):
+    """Spike-for-spike comparison over the steps both files cover. With steps (a run known to be recorded from
+    its step 0 for that many steps, and simulated for as many): those steps. Without: each node's recording starts and stops at a slightly
+    different moment and the file does not say when, so the window is the steps in which every node in the
+    hardware file has a row. A node that is silent at an end of the run shortens that window; what is left out
+    is said."""
+    if steps is not None and steps < 1:
+        sys.exit("--steps: the run's number of steps, 1 or more")
     hw, sim = read_spikes(hw_path), read_spikes(sim_path)
     if not hw:
         sys.exit(f"{hw_path}: no spikes")
     nodes = {(r[1], r[2]) for r in hw}                  # rows have 5 columns (spikes) or 6 (voltages)
-    lo = max(min(r[0] for r in hw if (r[1], r[2]) == b) for b in nodes)
-    hi = min(max(r[0] for r in hw if (r[1], r[2]) == b) for b in nodes)
+    first = {b: min(r[0] for r in hw if (r[1], r[2]) == b) for b in nodes}
+    last = {b: max(r[0] for r in hw if (r[1], r[2]) == b) for b in nodes}
     sim_hi = max((s for s, *_ in sim), default=-1)
-    hi = min(hi, sim_hi)
+    note = ""
+    if steps is not None:                               # (a simulation of fewer steps shows as rows it does not have)
+        lo, hi = 0, steps - 1
+    else:
+        lo, hi = max(first.values()), min(min(last.values()), sim_hi)
+        a, b = min(first.values()), min(max(last.values()), sim_hi)
+        if hi >= lo and (lo - a) + (b - hi) > 0:
+            by_lo = next(n for n in sorted(nodes) if first[n] == lo)
+            by_hi = next((n for n in sorted(nodes) if last[n] == hi), None)
+            end = f"({by_hi[0]},{by_hi[1]})'s last row" if by_hi else "the simulation's end"
+            note = (f"  not compared: {(lo - a) + (b - hi)} steps of the recording's {b - a + 1} ({a}..{b}), outside the steps every node "
+                    f"has a row in (from ({by_lo[0]},{by_lo[1]})'s first row to {end})")
+    if hi < lo and steps is None and sim_hi >= max(first.values()):
+        late, early = max(first, key=first.get), min(last, key=last.get)
+        sys.exit(f"no step has a row from every node: ({late[0]},{late[1]})'s first is at step {first[late]} and "
+                 f"({early[0]},{early[1]})'s last at {last[early]}. If the run was recorded whole from its step 0, compare with --steps N")
     if hi < lo:
         sys.exit("the files do not overlap in time (simulate at least as many steps as were recorded)")
     hw_w = {r for r in hw if lo <= r[0] <= hi}
@@ -1932,6 +1995,8 @@ def compare(hw_path, sim_path):
     only_hw, only_sim = sorted(hw_w - sim_w), sorted(sim_w - hw_w)
     print(f"steps {lo}..{hi} ({hi - lo + 1} steps, {len(nodes)} nodes): hardware {len(hw_w)} spikes, "
           f"simulation {len(sim_w)}, identical {len(both)}")
+    if note:
+        print(note)
     if not only_hw and not only_sim:
         print("IDENTICAL: every spike on every node, at the same step, in both")
         return 0
@@ -2247,6 +2312,8 @@ def main(argv=None):
     c = sub.add_parser("ctrl", help="tile controller: status (default), or a command such as: sync on")
     c.add_argument("words", nargs="*")
     c = sub.add_parser("compare"); c.add_argument("hardware"); c.add_argument("simulation")
+    c.add_argument("--steps", type=int, help="the run was recorded whole from its step 0 for this many steps: compare them all "
+                   "(default: the steps in which every node has a row, which a node that is silent at an end shortens). For spike and voltage files, not weights")
     c = sub.add_parser("linksweep", help="measure every link at a series of bit rates")
     c.add_argument("--divs", default="50,25,20,16,12,10,8,6,5",
                    help="link clock dividers (bit rate = 50 MHz / div), slowest first")
@@ -2268,8 +2335,10 @@ def main(argv=None):
         with open(args.hardware) as f:
             head = f.readline()
         if head.startswith("step,x,y,pop,proj") or head.startswith("proj,"):
+            if args.steps is not None:
+                sys.exit("--steps is for spike and voltage files: weight files are compared over the steps both have")
             return compare_weights(args.hardware, args.simulation)
-        return compare(args.hardware, args.simulation)
+        return compare(args.hardware, args.simulation, args.steps)
 
     if args.cmd == "solo":
         try:
@@ -2313,6 +2382,8 @@ def main(argv=None):
                   + ("" if psram is None else f"  PSRAM {psram >> 20} MB" if psram else "  no PSRAM")
                   + ("  via the tile controller" if info.get("via_controller") else ""))
             b.close()
+        if controller_ports() and other_ports():
+            print("not asked, with a tile controller attached (--port names one): " + " ".join(other_ports()))
         return 0
     if args.cmd == "linksweep":
         return linksweep(args)

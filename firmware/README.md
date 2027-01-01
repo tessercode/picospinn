@@ -151,7 +151,11 @@ they happen, or, with PSRAM, keeps them in a log that is read out after the run.
   slot of its population's delay ring, which is sized for the longest delay into it: 25 bytes with
   no delay, 41 for delays of 1 to 4 steps, 1,033 for 125 to 255. `psload.py check` shows each
   node's use, and an experiment that does not fit is refused.
-- A node with PSRAM keeps its learning weights there. The results are the same either way.
+- A node with PSRAM keeps its learning weights in 32 KiB of SRAM set aside for them (room for 16,384
+  plain synapses; one that waits for a reward takes three times as much, and a projection that rewires
+  twice), and in the PSRAM only the projections that do not fit there: the PSRAM is read through a 16 KB cache,
+  and weights that outgrow it cost more to deliver (0.17 to 0.20 µs a synapse against 0.133). The
+  results are the same wherever they are.
 - **Time binds before memory does.** A step takes about 178 ns for each LIF neuron or 736 ns for
   each Izhikevich neuron, and about 130 ns more for a Poisson input. A node falls behind as soon
   as its longest step passes 1 ms, which is at **about 2,300 LIF or 900 Izhikevich neurons a

@@ -120,7 +120,7 @@ reconnected, sends one) and when its watchdog fires (§6). So neither side has t
 |---|---|
 | 1 | protocol version (1) |
 | 1 | level (0 core, 1 configurable) |
-| 2 | board kind (0 unknown, 1 RP2350 reference, 2 ESP32 reference; others as they come) |
+| 2 | board kind (0 unknown, 1 RP2350 reference, 2 ESP32 reference, 3 an RP2040 on the Pico SDK; others as they come) |
 | 2 | firmware version |
 | 2 | encoders it has, a bit each (`docs/24` §5's order); 0 at level 0 |
 | 2 | actuator kinds it has, a bit each (`docs/24` §6.3's order); 0 at level 0 |
@@ -142,7 +142,7 @@ The endpoint's answer. It tells the board the limits it works within, so no boar
 | 1 | endpoint kind | 1 tile controller | 2 host daemon |
 | 4 | step length, microseconds | 1000 | 200, 500 or 1000 |
 | 2 | input events it puts in a step, at most | 64 | §7 |
-| 2 | output events it sends for a step, at most | 64 | §7 |
+| 2 | output events it sends for a step, at most | 28 | §5, §7 |
 | 2 | steps it handles at once (`batch`) | 1 | the torus's chunk (§7) |
 | 2 | watchdog, milliseconds (§6) | from the file (20) | from the file |
 
@@ -156,7 +156,7 @@ after it went in; 100 means the loop through the network is a tenth of a second 
 
 - **`OUT`'s step** is the network's own step count, modulo 2^32 (a torus at 0.2 ms steps passes that in ten
   days). A board compares steps by their difference, never by size.
-- **One `OUT` holds a whole step**: the endpoint's limit for a step (64 on the tile) is below what a message
+- **One `OUT` holds a whole step**: the endpoint's limit for a step (28 on the tile) is below what a message
   holds (81 events).
 - **`OUT`'s dropped byte** is every output spike of that step that is not in the message, wherever it was
   lost: at a node's limit or at the endpoint's (255: that many or more).
@@ -177,7 +177,7 @@ after it went in; 100 means the loop through the network is a tenth of a second 
 | Input events a step, at the endpoint | 64 (tile) | the rest wait, in order, and are stamped with the step they do go in at |
 | Input events waiting | 2,048 (tile) | new ones are dropped and counted |
 | Output events a step, from one tile node | 32 | the rest are dropped and counted; the node's counts stay exact |
-| Output events a step, at the endpoint | 64 (tile) | the rest are dropped; `OUT` says how many and `COUNTS` gives the true counts (§4.3) |
+| Output events a step, at the endpoint | 28 (tile); in a step that has more, 25 less the number of outputs that fired | the rest are dropped; `OUT` says how many and `COUNTS` gives the true counts (§4.3) |
 | Events a step the serial link carries | about 30 | the sender's queue grows; see below |
 
 **Inputs can wait; outputs cannot.** A late input spike is still a spike, and the log records when it
@@ -185,6 +185,17 @@ really went in. An output event sent late would move a motor at the wrong time, 
 queues output behind the link: if one step's `OUT` (with `batch` over 1, one chunk's run of them) has not
 left when the next is ready, what is left of the older is dropped and counted. Within a chunk the frames
 go out in order, as fast as the transport takes them.
+
+**So a step's output is no more than the link carries in a step.** The tile's link carries 100 bytes in its
+step of 1 ms, and the controller keeps a step's messages to 96: an `OUT` of 28 events (95 bytes on the wire), or,
+in a step with more events than that or with any a node left out, an `OUT` of fewer and the step's `COUNTS` (an
+`OUT` of k events is 11 + 3 k bytes and a `COUNTS` of c outputs 10 + 3 c: 25 − c events, so 24 beside one
+output's count and 9 beside all sixteen). Every step's `OUT` has then left before the next is ready. (`WELCOME` and `RUN`,
+which come now and then, are not in the 96: in steps that are full they put the output a quarter of a
+millisecond behind for a few steps.) The limit was 64 events at first, an `OUT` that took 2 ms: the step after such a one lost its
+`OUT` (seen on the tile, 2026-12-29). What is said above about waiting output still holds, for a link that
+stalls: a waiting `OUT` is dropped when a newer one comes, and of waiting `COUNTS` the newest is kept, so a
+board may get a `COUNTS` for a step whose `OUT` it did not.
 
 **Every drop is counted and shown** (`@env live` on the tile; a status field on the host daemon), and a run with any
 is marked, as a late spike marks a run today.
@@ -226,8 +237,8 @@ As `docs/24`, with these changes (built in step P1, experiment level 12):
   step's spike masks, which it keeps anyway, so they take none of its RAM. This is the tile's own frame,
   not the event of §2. The counts feed the scripted worlds (cart-pole and the rest) as before, and `COUNTS`
   in a clipped step.
-- **The controller sends one `OUT` a step**, with the spikes in the order of node, output and neuron, 64 at
-  most, so that the order does not depend on which node's frame came first. It sends first and logs after,
+- **The controller sends one `OUT` a step**, with the spikes in the order of node, output and neuron, 28 at
+  most (§5), so that the order does not depend on which node's frame came first. It sends first and logs after,
   once the next step's inputs have left too: a print can wait for the host, and the board takes its timing
   from `OUT`.
 - **A live world's `latency_out` is 2 or 3** (the tools and the node refuse another): the controller keeps
@@ -244,7 +255,7 @@ As `docs/24`, with these changes (built in step P1, experiment level 12):
 **The controller as an endpoint** (built in step P2, tested in psim; the UART under it is P3):
 
 - It answers `HELLO` with `WELCOME`: the lower of the two versions (0 to a board of version 0), endpoint 1, a
-  step of 1,000 us, 64 events in and 64 out a step, `batch` 1, a watchdog of 20 ms. The watchdog's time is a
+  step of 1,000 us, 64 events in and 28 out a step, `batch` 1, a watchdog of 20 ms. The watchdog's time is a
   constant until an experiment can say it (the `nib` field, with level 1).
 - `RUN 1` as a live world's run begins, and at once to a board whose `HELLO` comes in the middle of one;
   `RUN 0` as it ends, is stopped, or is replaced by a new start. A run that begins with no board known sends
@@ -306,7 +317,8 @@ One portable C library, `nib/`, in integer arithmetic, with no allocation:
 boards for motors and sensors, serves either; the link is on the header's RX and TX pins on both. The
 RP2350's rule from `docs/24` still holds (erratum E9: every input uses a pull-up).
 
-Ports: the Pico SDK (the Feather RP2350, tested on the bench here) and ESP-IDF (the Feather ESP32). The library
+Ports: the Pico SDK (`nib/pico`: the Feather RP2350, and an RP2040 such as the YD-RP2040 or a Pico, which the
+core level suits as well: it needs no floating point) and ESP-IDF (the Feather ESP32). The library
 also builds as an Arduino library, which covers both chips. A host build runs the same code against the
 controller's in psim, so the protocol is tested end to end before a board exists.
 
@@ -316,7 +328,7 @@ controller's in psim, so the protocol is tested end to end before a board exists
 |---|---|---|
 | P1 | Events of 3 bytes (`SPK_IN` widened, 64 a step) and output events in psim and the controller; nodes send output spikes; `fake.py` reads `@out` | the host suite; a tile run replays identically, inputs and outputs |
 | P2 | `nib_core`, host build, against the controller's code in psim | `HELLO`, `WELCOME`, `EV`, `OUT`, the watchdog, every limit of §5 |
-| P3 | The RP2350 port on the wire (`docs/24`'s I3 and I4) | 10 min with no bad frame; the loopback delay on a scope |
+| P3 | The Pico SDK port on the wire (`docs/24`'s I3 and I4). Done 2026-12-29 with a YD-RP2040 (the test log) | 10 min with no bad frame; the loopback delay on a scope |
 | P4 | The host daemon's endpoint and the relay | the same board, unchanged, drives a network on a large host; a psim replay of the daemon's record is identical |
 | P5 | The ESP32 port | P3's test on an ESP32 |
 | P6 | `nib_codec`, level 1 | `docs/24`'s I5 to I7 |

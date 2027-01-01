@@ -56,7 +56,7 @@ EXP = {
 }
 OUTS = {(1, 1, 1): 0, (0, 1, 1): 1, (1, 1, 2): 2, (0, 1, 3): 3}
 POPS = [(0, 8, 0, 1), (1, 4, 1, 1), (2, 300, 2, 2)]       # channel, n, node, pop
-LAT_OUT, STEP_MAX, NODE_OUT, OUT_MAX = 2, 64, 32, 64
+LAT_OUT, STEP_MAX, NODE_OUT, OUT_MAX = 2, 64, livelog.NODE_OUT, livelog.OUT_MAX
 
 rng = random.Random(7)
 events = []
@@ -142,7 +142,7 @@ with tempfile.TemporaryDirectory() as d:
     want_out, want_n = {}, {}
     for s, full in by_step.items():
         full.sort()
-        sent = [e for node in range(4) for e in [f for f in full if f[0] == node][:NODE_OUT]][:OUT_MAX]
+        sent = livelog.sent_of_step(full)
         want_out[s] = (len(full) - len(sent), [(ch, n) for _, ch, n in sent])
         if len(sent) < len(full):
             want_n[s] = dict(collections.Counter(ch for _, ch, _ in full))

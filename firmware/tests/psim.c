@@ -23,7 +23,8 @@
  * rows step,x,y,pop,neuron,v_q16 (v_q16 the Q16.16 value as an integer; psload record --vcsv
  * writes the same from the hardware).
  *
- * --syn-pool keeps every node's learning weights in a second pool, as a node with PSRAM does. The
+ * --syn-pool keeps every node's learning weights out of its neuron memory, as a node with PSRAM does (a first place
+ * of a tile node's size, then a pool for what does not fit). The
  * output must be the same; psim_golden.py checks that for every experiment that learns.
  *
  * --ctrl-env runs the environment with the tile controller's own code (src/controller/env.c)

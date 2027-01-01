@@ -5,7 +5,8 @@ Copyright 2026 Lucas S. Hindman
 
 # Measurements on the tile
 
-What a PicoSpinn tile was measured to do, on 2026-12-27. The tile is the carrier board
+What a PicoSpinn tile was measured to do, on 2026-12-27 (the section on a board feeding a run and a note on a node's free
+SRAM are later, and say so). The tile is the carrier board
 (`hardware/carrier/`) with four Adafruit Feather RP2350 nodes, PSRAM on every node, a tile
 controller, and links at 5 Mbit/s. The step is 1 ms. The simulator is psim (`firmware/tests/psim.c`):
 the nodes' own code built for the host, so a run on the tile and the same run in psim can be
@@ -107,6 +108,35 @@ Every experiment file of the three notebooks, run on the tile from the Studio pa
 its book gives it: **46 of 46 identical** (Book 1's 16 files, Book 2's 13, Book 3's 17; 1,762,300
 steps in all, the longest run 240,000), and Book 1's parameter sweep 3 of 3.
 
+## A board feeding a run, for hours
+
+Measured on 2026-12-31 and 2027-01-01, on later firmware than the rest of this page (experiment level 13, and
+a node's learning weights in SRAM). A live world (`docs/25-nib-protocol.md`) with a real board on the controller's link
+sending every input event, each run recorded on the tile and compared with psim replaying the controller's log
+of those events (`tools/nib/fake.py`). Two Morse-code decoders: one fed key-down and key-up (871 neurons in 35
+populations), and network C above, fed dots and dashes (694 neurons). Run 17 was keyed by radio through a
+receiver board; in the others a board keyed text as events, 300 transmissions in each of the last six.
+
+| Run | Decoder | Steps | Spikes | Events in | Longest step, µs, on (0,0) (1,0) (0,1) (1,1) | Steps behind, at worst |
+|---|---|---|---|---|---|---|
+| 17 | key-down and key-up | 2,700,000 | 24,927,706, identical | 8,362 | 722, 576, 871, 763 | 0 |
+| 18 | key-down and key-up | 1,800,000 | 21,744,594, identical | 8,450 | 743, 693, 871, 779 | 0 |
+| A1 | key-down and key-up | 3,900,000 | 61,469,040, identical | 26,146 | 742, 693, 875, 784 | 0 |
+| A2 | key-down and key-up | 3,600,000 | 55,471,879, identical | 22,584 | 731, 704, 884, 772 | 0 |
+| A3 | key-down and key-up | 4,100,000 | 65,210,274, identical | 28,232 | 750, 804, 883, 797 | 0 |
+| B1 | dots and dashes (C) | 3,900,000 | 49,522,344, identical | 13,073 | 1,240, 610, 1,185, 1,244 | 1 |
+| B2 | dots and dashes (C) | 3,600,000 | 44,846,263, identical | 11,292 | 1,205, 608, 1,206, 1,235 | 1 |
+| B3 | dots and dashes (C) | 4,100,000 | 52,328,667, identical | 14,116 | 1,220, 613, 1,237, 1,242 | 1 |
+
+**27,700,000 steps and 375,520,767 spikes, every one at the simulator's step.** No message on the link was
+bad, late or dropped in either direction, no output spike was left out, and no node overran. What this compares
+is the tile with psim given the events at the steps the controller logged them; it says nothing of how well the
+decoders read the text.
+
+Network C's steps over 1 ms are the network's, as in the table above: each spike of its register also goes
+through a fixed all_to_all projection beside the one that learned, about 6 µs a spike to take in where the other
+decoder's take 2.
+
 ## Power
 
 The four nodes with PSRAM draw 0.10 A idle and 0.11 A at most from 5.20 V (measured 2026-12-01);
@@ -116,3 +146,7 @@ the controller draws about 0.02 A more.
 
 A node's link receive rings held 183 words of 1,024 at most, and every node had 74,312 bytes of
 SRAM free.
+
+Since then 32 KiB of the SRAM of a node with PSRAM is set aside for its learning weights, which cost up
+to half as much again to deliver from the PSRAM (`docs/13-learning.md`), and about 2 KiB has gone to later
+features: on 2027-01-01 a node has 39,624 bytes free.

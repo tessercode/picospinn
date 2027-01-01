@@ -163,7 +163,8 @@ typedef struct {
      * then the targets, group after group) */
     const ps_synidx_t *syn_index;
     uint16_t src_n;           /* source population size (0: unknown, take PS_POP_MAX) */
-    ps_q16_t slope;           /* PS_CONN_RAMP: weight step per source neuron */
+    ps_q16_t slope;           /* PS_CONN_RAMP: weight step per source neuron. PS_CONN_ONE_TO_ONE: its offset, a whole
+                               * number: source neuron i reaches target neuron i + slope, or nothing if there is none */
     /* A projection that learns (picospinn/plast.h): its state, set up by the caller for src_n
      * sources, the target population's size and its ring. One-to-one, all-to-all, or fixed
      * probability without a delay span; weight is then the most a synapse delivers. */

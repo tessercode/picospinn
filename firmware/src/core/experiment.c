@@ -149,7 +149,7 @@ PS_COLD ps_exp_status_t ps_exp_check(const uint32_t *w, uint32_t nwords) {
             uint32_t conn = b[0] >> 24, p = b[1] >> 24, delay = b[3] & 0xFFu, span = (b[3] >> 8) & 0xFFu;
             if ((b[1] & 0xFFu) >= d.w || ((b[1] >> 8) & 0xFFu) >= d.h ||
                 ((b[1] >> 16) & 0x7Fu) > PS_MC_POP_MASK ||
-                conn > PS_CONN_RAMP || ((b[3] >> 16) != 0 && conn != PS_CONN_RAMP) || delay + span >= PS_DELAY_SLOTS ||
+                conn > PS_CONN_RAMP || ((b[3] >> 16) != 0 && conn != PS_CONN_RAMP && conn != PS_CONN_ONE_TO_ONE) || delay + span >= PS_DELAY_SLOTS ||
                 (conn == PS_CONN_FIXED_PROB) != (p != 0) || (conn != PS_CONN_FIXED_PROB && span != 0))
                 return PS_EXP_ERR_RECORD;
         }
@@ -164,6 +164,7 @@ PS_COLD ps_exp_status_t ps_exp_check(const uint32_t *w, uint32_t nwords) {
         }
         if (type == PS_REC_PLAST) {                      /* right after the projection it makes learn */
             if (prev != PS_REC_PROJ || (pb[0] & 0xFFFFFFu) != (b[0] & 0xFFFFFFu) || (pb[0] >> 24) == PS_CONN_RAMP ||
+                (pb[3] >> 16) != 0 ||                           /* (a one-to-one at an offset does not learn) */
                 ((pb[3] >> 8) & 0xFFu) != 0 || (b[0] >> 24) > 31u ||
                 (b[1] & 0xFFFFu) > PS_PLAST_G1 || (b[1] >> 16) > PS_PLAST_G1 ||
                 (b[3] & 0xFFFFu) > (b[3] >> 16) || (b[3] >> 16) > PS_PLAST_G1 || b[5] > 0xFFFFu || (b[5] && !((b[0] >> 24) & PS_PLAST_REWARD)) ||
@@ -330,12 +331,15 @@ static PS_COLD ps_exp_status_t proj_from(const uint32_t *w, cur_t c, const uint3
             uint32_t hot = 4u * (store ? ps_plast_rw_hot_words(src_n, pop->n, pop->slots)
                                  : lazy ? ps_plast_lazy_hot_words(src_n, pop->n, pop->slots, reward) : PS_PLAST_HOT_WORDS(src_n, pop->n, pop->slots));
             uint32_t syn = 4u * (store ? ps_plast_rw_syn_words(pop->n, cap, reward) : PS_PLAST_SYN_WORDS(src_n, pop->n, dense, reward));
-            uint8_t *sat = (uint8_t *)local->syn_mem + local->syn_used;
-            if (local->mem_used + hot > local->mem_bytes || local->syn_used + syn > local->syn_bytes) return PS_EXP_ERR_MEMORY;
+            /* in the first place while they fit there, each projection's whole; else in the pool */
+            const bool first = local->syn_first && local->syn_first_used + syn <= local->syn_first_bytes;
+            uint8_t *sat = first ? (uint8_t *)local->syn_first + local->syn_first_used : (uint8_t *)local->syn_mem + local->syn_used;
+            if (local->mem_used + hot > local->mem_bytes || (!first && local->syn_used + syn > local->syn_bytes)) return PS_EXP_ERR_MEMORY;
             if (!(store ? ps_plast_init_rewire(pl, src_n, pop->n, pop->slots, reward, rw_k, at, hot, sat, syn)
                   : lazy ? ps_plast_init_lazy(pl, src_n, pop->n, pop->slots, reward, at, hot, sat, syn)
                          : ps_plast_init_split(pl, src_n, pop->n, pop->slots, dense, reward, at, hot, sat, syn))) return PS_EXP_ERR_MEMORY;
-            local->mem_used += hot; local->syn_used += syn;
+            local->mem_used += hot;
+            if (first) local->syn_first_used += syn; else local->syn_used += syn;
         } else {
             if (local->mem_used + need > local->mem_bytes) return PS_EXP_ERR_MEMORY;
             if (!(store ? ps_plast_init_rewire(pl, src_n, pop->n, pop->slots, reward, rw_k, at, need, 0, 0)
@@ -423,7 +427,7 @@ PS_COLD ps_exp_status_t ps_exp_build_net(const uint32_t *w, ps_coord_t here, ps_
     uint32_t type; const uint32_t *b;
     local->nstim = 0;
     local->mem_used = 0;
-    local->syn_used = 0;
+    local->syn_used = 0; local->syn_first_used = 0;
     uint32_t ordinal = 0, plast_syn = 0;               /* PLAST records so far, on any node; synapses that learn here */
 #if PS_NET_PLASTIC
     local->nplast = 0;
@@ -828,7 +832,8 @@ PS_COLD ps_exp_status_t ps_exp_extend_net(const uint32_t *old, const uint32_t *b
 }
 
 PS_COLD void ps_exp_net_mark(const ps_net_t *net, const ps_exp_local_t *local, ps_exp_mark_t *m) {
-    *m = (ps_exp_mark_t){ .nproj = net->nproj, .nplast = net->nplast, .mem_used = local->mem_used, .syn_used = local->syn_used };
+    *m = (ps_exp_mark_t){ .nproj = net->nproj, .nplast = net->nplast, .mem_used = local->mem_used, .syn_used = local->syn_used,
+                           .syn_first_used = local->syn_first_used };
     for (unsigned k = 0; k < net->npops && k < PS_EXP_MAX_POPS_PER_NODE; k++) {
         const ps_pop_t *p = &local->pops[k];
         m->pop[k].in = p->in; m->pop[k].v = p->v; m->pop[k].u = p->u; m->pop[k].refr = p->refr; m->pop[k].slots = p->slots;
@@ -851,7 +856,7 @@ PS_COLD void ps_exp_net_undo(ps_net_t *net, ps_exp_local_t *local, const ps_exp_
     net->nproj = m->nproj;                              /* growing otherwise only appends: back to the mark */
     net->nplast = m->nplast;
     local->mem_used = m->mem_used;
-    local->syn_used = m->syn_used;
+    local->syn_used = m->syn_used; local->syn_first_used = m->syn_first_used;
 #if PS_NET_PLASTIC
     local->nplast = m->local_nplast;
     local->nwprobe = m->nwprobe;

@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright 2026 Lucas S. Hindman
+
+# How to cite PicoSpinn. GitHub shows this as "Cite this repository".
+cff-version: 1.2.0
+message: "If you use PicoSpinn, please cite it with the DOI below, which stands for all of its versions."
+title: PicoSpinn
+abstract: >-
+  A small SpiNNaker-style neuromorphic computer: spiking neural networks in real time on a tile of
+  four RP2350 boards, with a bit-exact simulator, a browser-based Studio, open hardware and three
+  experiment notebooks.
+type: software
+authors:
+  - family-names: Hindman
+    given-names: Lucas S.
+    affiliation: Boise State University
+    orcid: "https://orcid.org/0009-0004-8949-9342"
+doi: 10.5281/zenodo.25735984
+url: "https://tessercode.com/picospinn/"
+repository-code: "https://github.com/tessercode/picospinn"
+# Not a choice of four: each covers a part (software, hardware, documents, notebooks). LICENSING.md says which.
+license:
+  - Apache-2.0
+  - CERN-OHL-P-2.0
+  - CC-BY-4.0
+  - CC-BY-NC-SA-4.0
+keywords:
+  - neuromorphic computing
+  - spiking neural networks
+  - SpiNNaker
+  - RP2350
+  - STDP
+  - open hardware

@@ -213,9 +213,11 @@ static void chan_tx_kick(chan_t *c) {
     chan_tx_start(c);
     restore_interrupts(s);
 }
+static void nib_tx_irq(void);                          /* (the NIB's link, below: the same interrupt) */
 static void chan_tx_irq(void) {
     for (unsigned i = 0; i < NCH; i++)
         if (dma_channel_get_irq0_status((uint)ch[i].tx_dma)) { dma_channel_acknowledge_irq0((uint)ch[i].tx_dma); chan_tx_start(&ch[i]); }
+    nib_tx_irq();
 }
 /* bytes the queue has room for */
 static uint32_t chan_tx_room(chan_t *c) {
@@ -292,10 +294,149 @@ uint32_t env_controller_step(void) { return sync_steps; }
 uint32_t env_now_us(void) { return time_us_32(); }
 bool env_has_clock(void) { return true; }
 static uint32_t env_tx_full;
-/* The NIB's link (A0/A1, docs/24 §3) comes in I3; until then its frames go nowhere and
- * the host stands in for it with `!nib ev` (tools/nib/fake.py). */
-/* (the NIB's link is not built yet, docs/25 step P3: its messages go nowhere, and nothing calls env_nib_message) */
-bool env_send_nib(uint8_t type, const uint8_t *p, size_t n) { (void)type; (void)p; (void)n; return false; }
+/* (Without a board the host stands in for it with `!nib ev`: tools/nib/fake.py.) */
+/* ---------------------------------------------------------------- the NIB's link (docs/25 §3, step P3)
+ * A UART at 1,000,000 baud on two more PIO state machines: the NIB's TX on A0 (GPIO26), its RX on A1 (GPIO27). The
+ * frames are the side channels' (picospinn/frame.h). Received bytes land in a DMA ring, as the nodes' do, and the pump
+ * takes messages out of it for env_nib_message. Messages out go by DMA, one frame at a time from a buffer of its
+ * own, as the nodes' do (a step's OUT is the NIB's clock: it must not wait for the main loop); the frames behind it
+ * wait in a queue, and the DMA's interrupt starts the next.
+ * - A0 is also the hold jumper (read once at start-up, before this takes the pin). A NIB's TX idles high, so a NIB
+ *   that is powered does not hold a deployment; one that is wired but unpowered may pull A0 low at start-up and hold it.
+ * - The link carries 100 bytes a millisecond, and env.c keeps a step's OUT and COUNTS to 96 (env.h), so each step's
+ *   has left before the next is ready. The messages that come now and then (WELCOME, RUN, WHO: 26 bytes at most
+ *   together) are not in that count: in steps that are full they put the output a quarter of a millisecond behind
+ *   for a few steps. Should the link fall a whole step behind, or stall, output must not wait
+ *   behind it (docs/25 §5): when a new OUT is queued, an OUT still waiting whole behind the frame being sent is
+ *   dropped and counted, and so is every waiting COUNTS but the newest (a clipped step's true counts are what a
+ *   board that counts needs most, and it is short). `!nib link` says how many of each were dropped.
+ * - A ring the loop did not empty for longer than it holds (10 ms of a full link) has been overwritten, and what is
+ *   read from it then is not what came. The DMA does not say so; the pump goes by the time since it last ran. */
+static void cprintf(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+#define NIB_BAUD 1000000u
+_Static_assert((uint64_t)NIB_BAUD / 10u * ENV_STEP_US / 1000000u == ENV_NIB_LINK_BYTES, "env.h's limit for a step's messages is this link's");
+#define NIB_PIN_RX 26
+#define NIB_PIN_TX 27
+#define NIB_SM_TX 1u
+#define NIB_SM_RX 2u
+#define NIB_RING_BITS 10
+#define NIB_RING (1u << NIB_RING_BITS)
+#define NIB_TXQ 768u
+static uint8_t nib_ring[NIB_RING] __attribute__((aligned(NIB_RING)));
+static int nib_dma = -1;
+static uint32_t nib_head, nib_tail;                    /* the ring: bytes written and read, free-running */
+static ps_deframer_t nib_dfr;
+/* the queue out: frames one after another, each behind its type and length (3 bytes), waiting; and the one on its
+ * way, which the DMA reads (nib_flying: it is). The interrupt takes the next from the queue, so the main loop touches
+ * the queue with interrupts off. */
+static uint8_t nib_txq[NIB_TXQ]; static volatile uint32_t nib_txn;
+static uint8_t nib_fly[PS_FR_ENCODED_MAX]; static volatile bool nib_flying;
+static int nib_tx_dma = -1;
+static uint32_t nib_rx_msgs, nib_rx_late, nib_tx_msgs, nib_tx_dropped;
+static uint32_t nib_tx_drop_out, nib_tx_drop_counts;      /* of the dropped: OUT and COUNTS overtaken while they waited */
+static bool nib_up;
+
+static void nib_link_init(void) {
+    ps_uart_tx_init(pio1, NIB_SM_TX, pio_add_program(pio1, &ps_uart_tx_program), NIB_PIN_TX, NIB_BAUD);
+    ps_uart_rx_init(pio1, NIB_SM_RX, pio_add_program(pio1, &ps_uart_rx_program), NIB_PIN_RX, NIB_BAUD);
+    ps_deframer_init(&nib_dfr);
+    nib_dma = dma_claim_unused_channel(true);
+    dma_channel_config cfg = dma_channel_get_default_config((uint)nib_dma);
+    channel_config_set_transfer_data_size(&cfg, DMA_SIZE_8);
+    channel_config_set_read_increment(&cfg, false);
+    channel_config_set_write_increment(&cfg, true);
+    channel_config_set_ring(&cfg, true, NIB_RING_BITS);
+    channel_config_set_dreq(&cfg, pio_get_dreq(pio1, NIB_SM_RX, false));
+    dma_channel_configure((uint)nib_dma, &cfg, nib_ring, (const volatile uint8_t *)&pio1->rxf[NIB_SM_RX] + 3,
+                          dma_encode_endless_transfer_count(), true);
+    nib_tx_dma = dma_claim_unused_channel(true);
+    dma_channel_config tcfg = dma_channel_get_default_config((uint)nib_tx_dma);
+    channel_config_set_transfer_data_size(&tcfg, DMA_SIZE_8);
+    channel_config_set_read_increment(&tcfg, true);
+    channel_config_set_write_increment(&tcfg, false);
+    channel_config_set_dreq(&tcfg, pio_get_dreq(pio1, NIB_SM_TX, true));
+    dma_channel_configure((uint)nib_tx_dma, &tcfg, &pio1->txf[NIB_SM_TX], nib_fly, 0, false);
+    dma_channel_set_irq0_enabled((uint)nib_tx_dma, true);    /* (DMA_IRQ_0: chan_tx_irq, with the nodes' channels) */
+    nib_up = true;
+}
+
+static void nib_tx_next(void);
+static void nib_tx_irq(void) {
+    if (nib_tx_dma >= 0 && dma_channel_get_irq0_status((uint)nib_tx_dma)) { dma_channel_acknowledge_irq0((uint)nib_tx_dma); nib_tx_next(); }
+}
+/* The next waiting frame on its way, if none is (in the interrupt, or with it held off). */
+static void nib_tx_next(void) {
+    if (nib_tx_dma < 0 || dma_channel_is_busy((uint)nib_tx_dma)) return;
+    nib_flying = false;
+    if (!nib_txn) return;
+    const uint32_t m = (uint32_t)nib_txq[1] | (uint32_t)nib_txq[2] << 8;
+    memcpy(nib_fly, nib_txq + 3, m);
+    memmove(nib_txq, nib_txq + 3u + m, nib_txn - 3u - m); nib_txn -= 3u + m;
+    nib_flying = true;
+    dma_channel_transfer_from_buffer_now((uint)nib_tx_dma, nib_fly, m);
+}
+
+bool env_send_nib(uint8_t type, const uint8_t *p, size_t n) {
+    if (!nib_up) return false;
+    uint8_t enc[PS_FR_ENCODED_MAX];
+    const size_t m = ps_frame_encode(type, p, n, enc);
+    const uint32_t irq = save_and_disable_interrupts();
+    if (type == PS_FR_NIB_OUT) {                        /* older output still waiting: it is late already */
+        uint32_t at = 0, keep = 0, last_counts = UINT32_MAX;
+        for (; at < nib_txn; at += 3u + ((uint32_t)nib_txq[at + 1] | (uint32_t)nib_txq[at + 2] << 8))
+            if (nib_txq[at] == PS_FR_NIB_COUNTS) last_counts = at;
+        at = 0;
+        while (at < nib_txn) {
+            const uint32_t len = 3u + ((uint32_t)nib_txq[at + 1] | (uint32_t)nib_txq[at + 2] << 8);
+            if (nib_txq[at] == PS_FR_NIB_OUT) { nib_tx_dropped++; nib_tx_drop_out++; }
+            else if (nib_txq[at] == PS_FR_NIB_COUNTS && at != last_counts) { nib_tx_dropped++; nib_tx_drop_counts++; }
+            else { if (keep != at) memmove(nib_txq + keep, nib_txq + at, len); keep += len; }
+            at += len;
+        }
+        nib_txn = keep;
+    }
+    const bool fits = m && nib_txn + 3u + m <= NIB_TXQ;
+    if (fits) {
+        nib_txq[nib_txn] = type; nib_txq[nib_txn + 1] = (uint8_t)m; nib_txq[nib_txn + 2] = (uint8_t)(m >> 8);
+        memcpy(nib_txq + nib_txn + 3, enc, m);
+        nib_txn += 3u + (uint32_t)m;
+        nib_tx_msgs++;
+        nib_tx_next();                                  /* on its way now, if nothing else is */
+    } else nib_tx_dropped++;
+    restore_interrupts(irq);
+    return fits;
+}
+
+static void nib_link_pump(void) {
+    if (!nib_up) return;
+    /* (out: env_send_nib starts a message on its way, and the DMA's interrupt the one behind it) */
+    /* in: whole messages to env.c. Not from inside one being handled: its print can wait, and the wait pumps. */
+    static bool busy;
+    if (busy) return;
+    busy = true;
+    const uint32_t w = (uint32_t)(dma_channel_hw_addr((uint)nib_dma)->write_addr - (uintptr_t)nib_ring);
+    nib_head = (nib_head & ~(NIB_RING - 1u)) | w;
+    if (nib_head < nib_tail) nib_head += NIB_RING;
+    /* (the ring holds NIB_RING bytes, 10.24 ms of a full link: bytes read later than that may not be what came) */
+    static uint32_t pumped_us; static bool pumped;
+    const uint32_t now_us = time_us_32();
+    if (pumped && nib_head != nib_tail && now_us - pumped_us > NIB_RING * 10u - 500u) nib_rx_late++;
+    pumped_us = now_us; pumped = true;
+    while (nib_tail != nib_head) {
+        uint8_t type; const uint8_t *p; size_t n;
+        if (!ps_deframe_push(&nib_dfr, nib_ring[nib_tail++ & (NIB_RING - 1u)], &type, &p, &n)) continue;
+        nib_rx_msgs++;
+        env_nib_message(type, p, n, cprintf);
+    }
+    busy = false;
+}
+
+static void nib_link_status(void) {
+    cprintf("@nib link %s: %lu baud, RX A0 TX A1 | in %lu messages (bad CRC %lu, bad shape %lu, read late %lu) | out %lu messages (dropped %lu: OUT %lu, COUNTS %lu; waiting %lu bytes)\r\n",
+            nib_up ? "up" : "down", (unsigned long)NIB_BAUD, (unsigned long)nib_rx_msgs, (unsigned long)nib_dfr.bad_crc, (unsigned long)nib_dfr.bad_shape,
+            (unsigned long)nib_rx_late, (unsigned long)nib_tx_msgs, (unsigned long)nib_tx_dropped, (unsigned long)nib_tx_drop_out, (unsigned long)nib_tx_drop_counts, (unsigned long)nib_txn);
+    (void)nib_flying;
+}
 bool env_send_frame(unsigned node, uint8_t type, const uint8_t *p, size_t n) {
     if (node >= NCH || !chan_send(&ch[node], type, p, n)) { env_tx_full++; return false; }
     return true;
@@ -351,7 +492,9 @@ static void mux_out(unsigned i, chan_t *c) {
 void env_flush(void) {
     for (unsigned i = 0; i < NCH; i++) chan_tx_kick(&ch[i]);
 }
+static void nib_link_pump(void);
 static void pump(void) {
+    nib_link_pump();
     for (unsigned i = 0; i < NCH; i++) {
         chan_t *c = &ch[i];
         unsigned itf = i + 1;
@@ -1246,6 +1389,7 @@ static void command(char *line) {
     else if (!strncmp(line, "!env start ", 11)) { sa_host_took_over(); env_start_command(line + 11, cprintf); }
     else if (!strcmp(line, "!env stop")) env_stop(cprintf);
     else if (!strcmp(line, "!env")) env_status(cprintf);
+    else if (!strcmp(line, "!nib link")) nib_link_status();
     else if (!strncmp(line, "!nib ", 5)) env_nib_command(line + 5, cprintf);
     else if (!strncmp(line, "!inj ", 5)) { if (strncmp(line, "!inj stop", 9)) sa_host_took_over(); env_inj_command(line + 5, cprintf); }
     else if (!strncmp(line, "!link", 5) && (line[5] == ' ' || !line[5])) link_command(line + 5);
@@ -1309,6 +1453,7 @@ int main(void) {
     sync_start();
     busy_wait_ms(2);                                    /* the pull-up settles */
     hold_at_boot = !gpio_get(PIN_HOLD);
+    nib_link_init();                                    /* (after the jumper is read: A0 is the NIB's line in from here on) */
     sa_init(to_ms_since_boot(get_absolute_time()));
 #if PICOSPINN_CHAT
     chat_init();

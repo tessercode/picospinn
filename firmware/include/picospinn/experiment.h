@@ -114,7 +114,9 @@
  *
  * A PROJ's source population may be external (pop | 0x80). conn 3 (ramp) is all-to-all with
  * source neuron i's weight = weight + i * slope; slope is word 3's high 16 bits as a signed
- * Q16.16 value (so |slope| < 0.5).
+ * Q16.16 value (so |slope| < 0.5). For conn 0 (one-to-one) the same 16 bits are a signed whole number,
+ * its offset: source neuron i reaches target neuron i + offset, and nothing where the target has no such
+ * neuron. Not with a PLAST record.
  *
  * tools/loader/psload.py writes the same format; tests/test_experiment.c checks
  * that the two agree.
@@ -180,8 +182,9 @@ extern "C" {
  *  12  the NIB protocol's tile side (docs/25): a live world has up to 16 outputs and is sent their spikes, each
  *      with its neuron, not counts; an external population has up to PS_POP_MAX neurons (EXTPOP's second word).
  *      The controller and the nodes speak new frames to each other (SPK_IN2, SPK_OUT2: picospinn/frame.h), so
- *      both must be at this level for any world or replay to run */
-#define PS_EXP_LEVEL 12u
+ *      both must be at this level for any world or replay to run
+ *  13  a one-to-one projection at an offset: the high 16 bits of a PROJ record's word 3, which were 0 for it */
+#define PS_EXP_LEVEL 13u
 
 #define PS_POP_RESETS 0x10000u          /* in a POP record's last word */
 enum { PS_REC_POP = 1, PS_REC_PROJ = 2, PS_REC_STIM = 3, PS_REC_EXTPOP = 4, PS_REC_ENV = 5, PS_REC_PROBE = 6, PS_REC_MODEL = 7,
@@ -227,6 +230,11 @@ enum { PS_REC_POP = 1, PS_REC_PROJ = 2, PS_REC_STIM = 3, PS_REC_EXTPOP = 4, PS_R
 #define PS_EXP_MAX_PLAST_SYN 16384u  /* their synapses, per node, counting twice those that wait for a reward: the tile
                                       * family's most, a node with PSRAM (docs/17, 1b) */
 #endif
+/* A tile node's first place for its weights (ps_exp_local_t.syn_first): what 16,384 plain synapses take, at 2 bytes
+ * each with each projection's rounded up to a word. A synapse that waits for a reward keeps 6 bytes and counts
+ * twice, and a projection that rewires keeps 4 bytes a synapse it holds (8 with a reward), so a node's full
+ * allowance of those takes up to 48 or 64 KiB, and the ones that do not fit here go to the pool. */
+#define PS_EXP_SYN_FIRST_BYTES ((32u << 10) + 4u * PS_EXP_MAX_PLAST)
 #define PS_EXP_SRAM_PLAST_SYN 4096u  /* ... on a node without PSRAM (ps_exp_local_t.plast_syn_max) */
 #define PS_EXP_MAX_WPROBES 8u        /* weight probes per node */
 #ifndef PS_EXP_MAX_PROBES
@@ -265,6 +273,10 @@ typedef struct {
     void    *syn_mem;                   /* optional (a node with PSRAM): where the weights that learn go ... */
     uint32_t syn_bytes;                 /* ... of this many bytes; 0 or absent: they come out of mem */
     uint32_t syn_used;                  /* set by ps_exp_build_net */
+    void    *syn_first;                 /* optional, with syn_mem: a place tried first for each projection's weights (a
+                                         * node's SRAM: memory behind a cache is slower once the weights outgrow the cache) */
+    uint32_t syn_first_bytes;           /* ... of this many bytes (a tile node: PS_EXP_SYN_FIRST_BYTES) */
+    uint32_t syn_first_used;            /* set by ps_exp_build_net */
     uint32_t plast_syn_max;             /* synapses that learn here at most (as PS_EXP_MAX_PLAST_SYN counts them);
                                          * 0: PS_EXP_MAX_PLAST_SYN. A node without PSRAM: PS_EXP_SRAM_PLAST_SYN */
     ps_stim_t stim[PS_EXP_MAX_STIM];
@@ -321,7 +333,7 @@ ps_exp_status_t ps_exp_extend_net(const uint32_t *old, const uint32_t *big, ps_c
                                   uint32_t now);
 typedef struct {
     uint8_t nproj, nplast, local_nplast, nwprobe;
-    uint32_t mem_used, syn_used;
+    uint32_t mem_used, syn_used, syn_first_used;
     struct { ps_q16_t *in, *v, *u; uint8_t *refr; uint16_t slots; } pop[PS_EXP_MAX_POPS_PER_NODE];   /* (rings grown) */
     struct { uint32_t *ring; uint16_t slots; } plast[PS_EXP_MAX_PLAST];
 } ps_exp_mark_t;

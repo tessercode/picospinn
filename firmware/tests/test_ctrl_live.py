@@ -57,8 +57,7 @@ EXP = {
 OUTS = {(1, 1, 1): 0, (0, 1, 1): 1, (1, 1, 2): 2, (0, 1, 3): 3}     # (x, y, pop) -> output channel: its place in the world's list
 LAT_OUT = 2                                     # a world's "latency_out" when the file has none
 STEP_MAX = 64                                   # env.c's NIB_STEP_MAX: the spikes put in in a step at most
-NODE_OUT = 32                                   # frame.h's PS_OUT_SPIKES_NODE: the output spikes a node reports for a step
-OUT_MAX = 64                                    # env.c's NIB_OUT_MAX: the output spikes of a step sent to the NIB
+NODE_OUT, OUT_MAX = livelog.NODE_OUT, livelog.OUT_MAX   # a node reports 32 a step; an OUT holds what a step of the link carries
 
 rng = random.Random(4)
 events = []                                     # (arrival step, channel, neuron)
@@ -136,14 +135,14 @@ with tempfile.TemporaryDirectory() as d:
     want_out, want_outn = [], []
     for s in sorted(by_step):
         full = sorted(by_step[s])
-        sent = [e for node in range(4) for e in [f for f in full if f[0] == node][:NODE_OUT]][:OUT_MAX]
+        sent = livelog.sent_of_step(full)
         want_out.extend((s, ch, n) for _, ch, n in sent)
         if len(sent) < len(full):
             want_outn.append((s, len(full) - len(sent), dict(collections.Counter(ch for _, ch, _ in full))))
     check(L.outs == want_out and len(want_out) > 1000, f"@out: {len(L.outs)} output spikes on {len(by_step)} steps, each with its channel and neuron")
     check(L.outn == want_outn and len(want_outn) == 2 and want_outn[0][1] >= 16 and want_outn[1][1] > want_outn[0][1],
-          f"@outn: two steps of over 80 spikes, of which {[w[1] for w in want_outn]} were left out (a node reports {NODE_OUT}, a step sends "
-          f"{OUT_MAX}), with the true counts {want_outn[-1][2] if want_outn else '?'}")
+          f"@outn: two steps of over 80 spikes, of which {[w[1] for w in want_outn]} were left out (a node reports {NODE_OUT}, and a step with "
+          f"more than {OUT_MAX} sends what fits beside its COUNTS), with the true counts {want_outn[-1][2] if want_outn else '?'}")
 
     # the same with the outputs a step later (latency_out 3): the same spikes, for the steps it reaches
     exp3 = dict(EXP, world=dict(EXP["world"], latency_out=3))

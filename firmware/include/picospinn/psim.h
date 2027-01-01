@@ -34,7 +34,8 @@ typedef struct psim psim_t;
 #define PSIM_REC_WEIGHTS 16u    /* keep the weight probes' samples for psim_drain_weights */
 #define PSIM_REC_TRIALS 32u      /* keep how each trial ended (a trials environment) for psim_drain_trials */
 #define PSIM_REC_WORLD  128u     /* keep what a world says of itself (its rows, and each episode's end) for psim_drain_world */
-#define PSIM_SYN_POOL   64u      /* every node keeps its learning weights in a second pool, as a node with PSRAM does:
+#define PSIM_SYN_POOL   64u      /* every node keeps its learning weights out of its neuron memory, as a node with PSRAM does (a first place
+                                  * of a tile node's size, then a pool for what does not fit):
                                   * the results must not differ */
 
 typedef enum {

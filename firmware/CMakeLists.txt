@@ -230,6 +230,19 @@ add_custom_command(TARGET picospinn_exp_solo POST_BUILD VERBATIM
     COMMAND python3 ${CMAKE_CURRENT_LIST_DIR}/boards/check_cold_strings.py ${CMAKE_OBJDUMP} $<TARGET_FILE:picospinn_exp_solo>)
 pico_add_extra_outputs(picospinn_exp_solo)
 
+# A NIB on a Feather RP2350 (docs/25, step P3): the portable board library (../nib/nib_core.c) on the Pico SDK, and a
+# bench program round it. TX GPIO0 to the controller's A0, RX GPIO1 to its A1, GND to GND. (The same program for other
+# boards, an RP2040 among them, builds by itself: ../nib/pico/CMakeLists.txt.)
+add_executable(picospinn_nib ${CMAKE_CURRENT_LIST_DIR}/../nib/pico/nib_main.c ${CMAKE_CURRENT_LIST_DIR}/../nib/nib_core.c)
+target_compile_definitions(picospinn_nib PRIVATE NIB_BOARD_FEATHER_RP2350=1)
+target_include_directories(picospinn_nib PRIVATE ${CMAKE_CURRENT_LIST_DIR}/../nib)
+pico_generate_pio_header(picospinn_nib ${CMAKE_CURRENT_LIST_DIR}/src/target/ws2812.pio)
+target_compile_options(picospinn_nib PRIVATE -Wall -Wextra)
+target_link_libraries(picospinn_nib pico_stdlib hardware_uart hardware_pio)
+pico_enable_stdio_usb(picospinn_nib 1)
+pico_enable_stdio_uart(picospinn_nib 0)
+pico_add_extra_outputs(picospinn_nib)
+
 # Phase 1.5 tile controller (docs/08-tile-controller.md): SYNC + five USB CDC ports
 # (its console and the four nodes' side channels). Runs on the spare Feather RP2350.
 # The flash helper that runs on a node during SWD programming: built freestanding for 0x20000000,

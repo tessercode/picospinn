@@ -921,7 +921,11 @@ static ps_psram_t g_psram;                               /* found at start-up, o
 static ps_exp_local_t loc = { .pops = pops };
 
 /* Where the blob buffers and the neurons go, once the PSRAM is known (before core 1 starts). The
- * buffers take the top of the PSRAM; the synapses that learn keep the rest from its base. */
+ * buffers take the top of the PSRAM. The weights that learn are in SRAM first (syn_first: room for 16,384 plain
+ * synapses; rewarded and rewiring projections take more a synapse), because the PSRAM is read through a 16 KB cache, and a node whose weights outgrew it took 0.17 to
+ * 0.20 us to deliver a synapse where 0.133 is the loop's (docs/06, 2026-12-31). The rest of the PSRAM from its
+ * base is for what does not fit there, the compiled synapses and the log. */
+static uint32_t syn_first[PS_EXP_SYN_FIRST_BYTES / 4u];
 static uint32_t psram_usable;                            /* what @info and the controller are told: 0 if too small to use */
 static NODE_COLD void place_memory(void) {
     if (g_psram.bytes >= BUF_PSRAM_BYTES + (1u << 20)) {
@@ -932,6 +936,7 @@ static NODE_COLD void place_memory(void) {
         blob_cap = PS_EXP_MAX_WORDS;
         loc.mem = pool; loc.mem_bytes = PS_EXP_NEURON_BYTES;
         loc.syn_mem = (void *)PS_PSRAM_BASE; loc.syn_bytes = g_psram.bytes - BUF_PSRAM_BYTES;
+        loc.syn_first = syn_first; loc.syn_first_bytes = sizeof syn_first;
     } else {
         exp_buf = pool; host_buf = exp_buf + PS_EXP_SRAM_WORDS; fill_buf = host_buf + PS_EXP_SRAM_WORDS;
         fill_maps = (uint8_t *)(fill_buf + PS_EXP_SRAM_WORDS);
@@ -1993,6 +1998,7 @@ int main(void) {
                    fill.session, fill.complete ? REP_NONE : " (incomplete)");
             printf("  built in %lu ms | compiled synapses %u here, %lu in PSRAM | %u projection(s) hashed\n", (unsigned long)build_ms,
                    (unsigned)net.nsyn, (unsigned long)net.ext_nsyn, hashed);
+            if (loc.syn_first) printf("  weights that learn: %lu bytes in SRAM, %lu in PSRAM\n", (unsigned long)loc.syn_first_used, (unsigned long)loc.syn_used);
             for (uint8_t k = 0; k < net.npops; k++)
                 printf("  pop %u (%u neurons, %u delay slots): spikes %lu | volleys %lu | last %lu spikes over %lu step(s) at %lu | period %lu\n",
                        loc.pop_ids[k], pops[k].n, pops[k].slots, (unsigned long)pst[k].spikes, (unsigned long)pst[k].volleys,

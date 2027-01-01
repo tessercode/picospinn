@@ -135,9 +135,11 @@ static uint32_t nib_events, nib_dropped, nib_unknown, nib_lost, nib_outs, nib_ou
 #define NIB_STEP_MAX 64u
 _Static_assert(4u + 3u * (NIB_STEP_MAX + PS_EXP_MAX_EXT) <= PS_FR_MAX, "a step's NIB spikes fit one frame");
 static struct { uint8_t node, pop; uint16_t i; } nib_in[NIB_STEP_MAX + PS_EXP_MAX_EXT];
-/* a step's output spikes to the NIB: all of them in one OUT message (docs/25 §4.3) */
-#define NIB_OUT_MAX 64u
+/* a step's output spikes to the NIB: in one OUT message (docs/25 §4.3), as many as the link carries in a step
+ * (env.h); a step that has more, or whose nodes left some out, sends fewer still, to leave room for its COUNTS */
+#define NIB_OUT_MAX ENV_NIB_OUT_MAX
 _Static_assert(5u + 3u * NIB_OUT_MAX <= PS_FR_MAX, "a step's output spikes fit one message");
+_Static_assert(ENV_NIB_OUT_BYTES(0) + ENV_NIB_COUNTS_BYTES(PS_WORLD_MAX_OUT) <= ENV_NIB_STEP_BYTES, "a step's COUNTS of every output fits a step of the link");
 static say_t say_live;
 
 static bool live(void) { return world.type == PS_WORLD_LIVE; }
@@ -444,7 +446,8 @@ static void send_inputs(uint32_t T) {
 }
 
 /* The output spikes of relative step s to the NIB (docs/25 §4.3): one OUT message, every step, with the spikes the
- * nodes reported, in the order of node, output and neuron, NIB_OUT_MAX of them at most. Its dropped byte is every
+ * nodes reported, in the order of node, output and neuron, as many as a step of the link carries (NIB_OUT_MAX, 28;
+ * fewer in a step that also sends COUNTS: 25 less the outputs that fired). Its dropped byte is every
  * spike of the step that is not in it (the counts are whole, whatever a node or this left out), and then a COUNTS
  * message gives each output's count. An output's channel is its place in the world's list.
  * The messages go first and the log after (nib_out_log, once the step's inputs have left too): a print can wait
@@ -456,12 +459,19 @@ static void nib_out(uint32_t s, const uint32_t *counts) {
     uint8_t *f = out_log.f;
     const uint32_t g = S + s;
     f[0] = (uint8_t)g; f[1] = (uint8_t)(g >> 8); f[2] = (uint8_t)(g >> 16); f[3] = (uint8_t)(g >> 24);
-    uint32_t total = 0; unsigned nev = 0; size_t n = 5;
-    for (uint8_t k = 0; k < world.nout; k++) total += counts[k];
+    uint32_t total = 0, have = 0; unsigned nev = 0, fired = 0; size_t n = 5;
+    for (uint8_t k = 0; k < world.nout; k++) { total += counts[k]; fired += counts[k] != 0; }
     const __typeof__(outs[0]) *o = &outs[s % OUT_STEPS];
-    if (o->valid && o->r == s)
+    const bool reported = o->valid && o->r == s;
+    if (reported) for (unsigned node = 0; node < 4; node++) have += o->n[node];
+    if (have > total) have = total;
+    /* All of them, if the nodes reported all and they fit a step of the link; else what fits beside the COUNTS that
+     * a step with any left out sends too. */
+    unsigned most = NIB_OUT_MAX;
+    if (have < total || total > NIB_OUT_MAX) most = (ENV_NIB_STEP_BYTES - ENV_NIB_OUT_BYTES(0) - ENV_NIB_COUNTS_BYTES(fired)) / 3u;
+    if (reported)
         for (unsigned node = 0; node < 4; node++)
-            for (unsigned k = 0; k < o->n[node] && nev < NIB_OUT_MAX && nev < total; k++, nev++) {
+            for (unsigned k = 0; k < o->n[node] && nev < most && nev < total; k++, nev++) {
                 const unsigned ch = o->pn[node][k] >> 12, neuron = o->pn[node][k] & 0xFFFu;
                 f[n++] = (uint8_t)ch; f[n++] = (uint8_t)neuron; f[n++] = (uint8_t)(neuron >> 8);
             }

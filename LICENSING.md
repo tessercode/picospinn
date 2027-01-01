@@ -9,7 +9,7 @@ except the third-party material listed below.
 | Software: the firmware, the shared core, the simulator, the board library, the tools, PicoSpinn Studio, the scripts that build the notebooks, and the experiment files (`*.json`) | `firmware/`, `nib/`, `tools/`, `studio/`, `notebook/tools/`, `.github/`, and every experiment file wherever it is | Apache License 2.0 | [`LICENSE`](LICENSE) |
 | Hardware: the carrier board's schematic, layout, generators, fabrication files and bill of materials, and the KiCad library | `hardware/` | CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P v2) | [`hardware/LICENSE`](hardware/LICENSE) |
 | The notebooks: text, figures, page designs and the built PDFs, here or copied elsewhere in the repository (`studio/testdata/booklets/`) | `notebook/` (but for its scripts and experiment files) | Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) | [`notebook/LICENSE`](notebook/LICENSE) |
-| The documents: the specification, the design notes, the test log | `docs/`, `SPEC.md`, `README.md` and the other `*.md` files outside `notebook/` | Creative Commons Attribution 4.0 International (CC BY 4.0) | [`docs/LICENSE`](docs/LICENSE) |
+| The documents: the specification, the design notes, the test log | `docs/`, `SPEC.md`, `README.md` and the other `*.md` files outside `notebook/`, and the citation data (`CITATION.cff`, `.zenodo.json`) | Creative Commons Attribution 4.0 International (CC BY 4.0) | [`docs/LICENSE`](docs/LICENSE) |
 
 In short: use, change and pass on the software, the hardware design and the documents, in teaching, research or a
 product, and keep the notices. For the documents, give credit: "PicoSpinn, Lucas S. Hindman" and a link to this
@@ -44,7 +44,7 @@ above covers them by where they are.
 
 | What | Where | Licence |
 |---|---|---|
-| The Pico SDK's import script (Raspberry Pi (Trading) Ltd.) | `firmware/pico_sdk_import.cmake` | BSD 3-Clause, in the file |
+| The Pico SDK's import script (Raspberry Pi (Trading) Ltd.) | `firmware/pico_sdk_import.cmake`, `nib/pico/pico_sdk_import.cmake` | BSD 3-Clause, in the file |
 | A 5x7 font from Adafruit_GFX (Adafruit Industries) | `firmware/src/controller/oled_font.h` | BSD, in the file |
 | The fonts Architects Daughter and Courier Prime, set into the notebooks' PDFs | `notebook/tools/fonts/` (with the notebooks' scripts: not in the published source) | SIL Open Font License 1.1 (its text is beside the fonts, and at <https://openfontlicense.org>) |
 | Footprints and symbols copied into the board files from KiCad's libraries, and the JST pad geometry in `hardware/kicad/` | inside `hardware/carrier/carrier.kicad_pcb`, `carrier.kicad_sch` and `hardware/kicad/PicoSpinn.pretty` | CC BY-SA 4.0 with KiCad's exception, which lets a design that uses them be licensed as its owner likes |

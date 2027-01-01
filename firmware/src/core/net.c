@@ -30,7 +30,7 @@ PS_COLD bool ps_net_add_proj(ps_net_t *net, const ps_proj_t *p) {
 #if PS_NET_PLASTIC
         const ps_plast_t *pl = p->plast;
         const ps_pop_t *pop = net->pops[p->target];
-        if (p->conn == PS_CONN_RAMP || p->span || pl->src_n != p->src_n || pl->tgt_n != pop->n || pl->slots != pop->slots ||
+        if (p->conn == PS_CONN_RAMP || p->span || (p->conn == PS_CONN_ONE_TO_ONE && p->slope) || pl->src_n != p->src_n || pl->tgt_n != pop->n || pl->slots != pop->slots ||
             pl->dense != (p->conn != PS_CONN_ONE_TO_ONE)) return false;
         net->nplast++;
 #else
@@ -86,7 +86,8 @@ static bool proj_input(const ps_net_t *net, const ps_proj_t *pr, ps_pop_t *pop, 
     }
 #endif
     if (pr->conn == PS_CONN_ONE_TO_ONE) {
-        if (src < pop->n) add_in(pop, place(pop, due, now, &late), src, pr->weight);
+        const uint32_t to = (uint32_t)src + (uint32_t)pr->slope;        /* (slope: its offset; below 0 or past the end reaches nothing) */
+        if (to < pop->n) add_in(pop, place(pop, due, now, &late), (uint16_t)to, pr->weight);
     } else if (pr->conn == PS_CONN_ALL_TO_ALL) {
         uint32_t w = place(pop, due, now, &late);
         for (uint16_t i = 0; i < pop->n; i++) add_in(pop, w, i, pr->weight);
@@ -396,8 +397,9 @@ static uint32_t take_in_batch(ps_net_t *net, ps_net_scratch_t *sc, const uint32_
             it->pop = pop; it->n = pop->n;
             it->due = sent + 1u + pr->delay; it->w = pr->weight; it->src = src; it->span = 0; it->proj = (uint8_t)j;
             if (pr->conn == PS_CONN_ONE_TO_ONE) {
-                if (src >= pop->n) continue;
-                it->kind = ITEM_CELL;
+                const uint32_t to = (uint32_t)src + (uint32_t)pr->slope;        /* (its offset, as in proj_input) */
+                if (to >= pop->n) continue;
+                it->kind = ITEM_CELL; it->src = (uint16_t)to;
             } else if (pr->conn == PS_CONN_ALL_TO_ALL) {
                 it->kind = ITEM_ALL;
                 any_all = true;
